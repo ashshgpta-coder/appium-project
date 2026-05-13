@@ -9,3 +9,79 @@ buildNumber.properties
 .mvn/timing.properties
 # https://github.com/takari/maven-wrapper#usage-without-binary-jar
 .mvn/wrapper/maven-wrapper.jar
+
+# Maven
+target/
+
+# Logs
+logs/
+*.log
+
+# Reports
+reports/logs/
+reports/screenshots/
+reports/ExtentReport.html
+
+# Visual Testing
+visual/node_modules/
+
+# IDE Files
+.idea/
+.vscode/
+*.iml
+
+# OS Files (Windows & macOS)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+
+# Allure
+allure-results/
+allure-report/
+
+# Test Output
+test-output/
+
+# BrowserStack
+browserstack-javaagent.log
+browserstack-javaagent.debug.log
+
+# Reports
+mySukoonMobileApp/reports/
+mySukoonMobileApp/reports/screenshots/
+mySukoonMobileApp/reports/logs/
+mySukoonMobileApp/reports/ExtentReport.html
+
+# Visual Generated Files
+mySukoonMobileApp/src/test/resources/visual/actual/
+mySukoonMobileApp/src/test/resources/visual/cropped/
+mySukoonMobileApp/src/test/resources/visual/diff/
+mySukoonMobileApp/src/test/resources/visual/normalized/
+
+# Node Modules
+mySukoonMobileApp/visual/node_modules/
+
+# Maven
+mySukoonMobileApp/target/
+
+# Logs
+mySukoonMobileApp/logs/
+*.log
+
+# Mobile Application Binaries
+*.apk
+*.app
+*.ipa
+
+# App Storage Folder
+mySukoonMobileApp/src/test/resources/apps/

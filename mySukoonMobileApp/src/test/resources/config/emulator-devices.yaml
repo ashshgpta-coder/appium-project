@@ -1,0 +1,184 @@
+# Emulator and Real Device Configurations
+# This file contains capabilities for local emulator and real device testing
+
+emulator:
+  project:
+    projectName: "My Sukoon Mobile App"
+
+  app:
+    sit:
+      android: "ae.tameen.myoic.stg"
+      ios: "com.tameen.myoic.stg"
+    uat:
+      android: "ae.tameen.myoic.uat"
+      ios: "com.tameen.myoic.uat"
+    prod:
+      android: "ae.tameen.myoic"
+      ios: "com.tameen.myoic"
+
+  devices:
+    android:
+      medium_phone_api_36:
+        deviceName: "Medium_Phone_API_36.1"
+        platformVersion: "16"
+        platformName: "android"
+        automationName: "UiAutomator2"
+        appPackage: "ae.tameen.myoic.stg"
+        appActivity: "ae.tameen.myoic.stg.MainActivity"
+        autoGrantPermissions: true
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        adbExecTimeout: 120000
+        uiautomator2ServerInstallTimeout: 120000
+        uiautomator2ServerLaunchTimeout: 120000
+        ignoreHiddenApiPolicyError: true
+        disableWindowAnimation: true
+        ensureWebviewsHavePages: true
+        nativeWebScreenshot: true
+        connectHardwareKeyboard: true
+      pixel_7_emulator:
+        deviceName: "Pixel_7_API_34"
+        platformVersion: "14"
+        platformName: "android"
+        automationName: "UiAutomator2"
+        appPackage: "ae.tameen.myoic.stg"
+        appActivity: "ae.tameen.myoic.stg.MainActivity"
+        autoGrantPermissions: true
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        adbExecTimeout: 120000
+        uiautomator2ServerInstallTimeout: 120000
+        uiautomator2ServerLaunchTimeout: 120000
+        ignoreHiddenApiPolicyError: true
+        disableWindowAnimation: true
+        ensureWebviewsHavePages: true
+        nativeWebScreenshot: true
+        connectHardwareKeyboard: true
+    ios:
+      iphone_15_simulator:
+        deviceName: "iPhone 15"
+        platformVersion: "17.0"
+        platformName: "ios"
+        automationName: "XCUITest"
+        bundleId: "com.tameen.myoic.stg"
+        autoAcceptAlerts: true
+        autoDismissAlerts: false
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        wdaLaunchTimeout: 120000
+        wdaConnectionTimeout: 120000
+        iosInstallPause: 8000
+        shouldUseSingletonTestManager: false
+        shouldUseTestManagerForVisibilityDetection: false
+      iphone_14_simulator:
+        deviceName: "iPhone 14"
+        platformVersion: "16.0"
+        platformName: "ios"
+        automationName: "XCUITest"
+        bundleId: "com.tameen.myoic.stg"
+        autoAcceptAlerts: true
+        autoDismissAlerts: false
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        wdaLaunchTimeout: 120000
+        wdaConnectionTimeout: 120000
+        iosInstallPause: 8000
+        shouldUseSingletonTestManager: false
+        shouldUseTestManagerForVisibilityDetection: false
+
+real_device:
+  project:
+    projectName: "My Sukoon Mobile App - Real Device"
+
+  app:
+    sit:
+      android: "ae.tameen.myoic.stg"
+      ios: "com.tameen.myoic.stg"
+    uat:
+      android: "ae.tameen.myoic.uat"
+      ios: "com.tameen.myoic.uat"
+    prod:
+      android: "ae.tameen.myoic"
+      ios: "com.tameen.myoic"
+
+  devices:
+    android:
+      samsung_galaxy_s24:
+        deviceName: "Samsung Galaxy S24"
+        platformVersion: "14"
+        platformName: "android"
+        automationName: "UiAutomator2"
+        appPackage: "ae.tameen.myoic.stg"
+        appActivity: "ae.tameen.myoic.stg.MainActivity"
+        autoGrantPermissions: true
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        adbExecTimeout: 120000
+        uiautomator2ServerInstallTimeout: 120000
+        uiautomator2ServerLaunchTimeout: 120000
+        ignoreHiddenApiPolicyError: true
+        disableWindowAnimation: true
+        ensureWebviewsHavePages: true
+        nativeWebScreenshot: true
+        connectHardwareKeyboard: true
+        # udid: "DEVICE_UDID_HERE" # Add actual device UDID
+      pixel_8_real:
+        deviceName: "Google Pixel 8"
+        platformVersion: "14"
+        platformName: "android"
+        automationName: "UiAutomator2"
+        appPackage: "ae.tameen.myoic.stg"
+        appActivity: "ae.tameen.myoic.stg.MainActivity"
+        autoGrantPermissions: true
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        adbExecTimeout: 120000
+        uiautomator2ServerInstallTimeout: 120000
+        uiautomator2ServerLaunchTimeout: 120000
+        ignoreHiddenApiPolicyError: true
+        disableWindowAnimation: true
+        ensureWebviewsHavePages: true
+        nativeWebScreenshot: true
+        connectHardwareKeyboard: true
+        # udid: "DEVICE_UDID_HERE" # Add actual device UDID
+    ios:
+      iphone_15_real:
+        deviceName: "iPhone 15"
+        platformVersion: "17.0"
+        platformName: "ios"
+        automationName: "XCUITest"
+        bundleId: "com.tameen.myoic.stg"
+        autoAcceptAlerts: true
+        autoDismissAlerts: false
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        wdaLaunchTimeout: 120000
+        wdaConnectionTimeout: 120000
+        iosInstallPause: 8000
+        shouldUseSingletonTestManager: false
+        shouldUseTestManagerForVisibilityDetection: false
+        # udid: "DEVICE_UDID_HERE" # Add actual device UDID
+      iphone_14_real:
+        deviceName: "iPhone 14"
+        platformVersion: "16.0"
+        platformName: "ios"
+        automationName: "XCUITest"
+        bundleId: "com.tameen.myoic.stg"
+        autoAcceptAlerts: true
+        autoDismissAlerts: false
+        noReset: true
+        fullReset: false
+        newCommandTimeout: 300
+        wdaLaunchTimeout: 120000
+        wdaConnectionTimeout: 120000
+        iosInstallPause: 8000
+        shouldUseSingletonTestManager: false
+        shouldUseTestManagerForVisibilityDetection: false
+        # udid: "DEVICE_UDID_HERE" # Add actual device UDID

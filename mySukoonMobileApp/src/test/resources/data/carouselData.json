@@ -1,0 +1,75 @@
+{
+    "carouselContent": {
+        "firstCarouselTitle": "MANAGE YOUR POLICIES INSTANTLY",
+        "firstCarouselDescription": "View your cover details, get support, and renew your policy - all in one place. Your policy, your control.",
+        "secondCarouselTitle": "TRACK YOUR CLAIMS EFFORTLESSLY",
+        "secondCarouselDescription": "Submit and monitor your claims, with real-time updates delivered straight to your phone. No chasing, no guessing.",
+        "thirdCarouselTitle": "EXPLORE RECOMMENDED PRODUCTS",
+        "thirdCarouselDescription": "As an existing customer, easily view tailored products and recommendations designed just for you.",
+        "getStartedButtonText": "GET STARTED",
+        "homePageCustomerButtonText": "I AM A SUKOON CUSTOMER"
+    },
+    "carouselValidations": {
+        "expectedElements": [
+            "carouselScreen",
+            "logoSection",
+            "carouselContainer",
+            "carouselIndicator",
+            "getStartedButton",
+            "slideTitle",
+            "slideDescription",
+            "slideIllustration"
+        ],
+        "carouselBehavior": {
+            "totalSlides": 3,
+            "autoScrollEnabled": true,
+            "autoScrollInterval": 5000,
+            "pauseOnInteraction": true,
+            "cyclicLoop": true
+        },
+        "interactionTiming": {
+            "holdDuration": 8000,
+            "autoScrollWait": 6000,
+            "transitionWait": 2000
+        }
+    },
+    "carouselMessages": {
+        "successMessages": {
+            "appLaunched": "App launched successfully",
+            "carouselDisplayed": "Onboarding carousel is displayed as first screen",
+            "firstScreenValidated": "First carousel screen content validated successfully",
+            "secondScreenValidated": "Second carousel screen content validated successfully",
+            "thirdScreenValidated": "Third carousel screen content validated successfully",
+            "illustrationDisplayed": "Static illustration is displayed correctly",
+            "visualIndicatorValidated": "Visual indicator shows correct position and total slides",
+            "layoutMatched": "Layout matches approved Figma design specifications",
+            "autoScrollValidated": "Auto-scroll behavior validated successfully",
+            "cyclicLoopValidated": "Cyclic loop from last to first slide validated",
+            "pauseOnInteractionValidated": "Auto-scroll pauses on user interaction",
+            "resumeAfterInteractionValidated": "Auto-scroll resumes after interaction ends",
+            "getStartedNavigationValidated": "Get Started button navigates to home page successfully",
+            "homePageDisplayed": "Home page with iam sukoon customer button displayed correctly"
+        },
+        "errorMessages": {
+            "appLaunchFailed": "App failed to launch properly",
+            "carouselNotDisplayed": "Onboarding carousel is not displayed after app launch",
+            "firstScreenContentMismatch": "First carousel screen content does not match expected values",
+            "secondScreenContentMismatch": "Second carousel screen content does not match expected values",
+            "thirdScreenContentMismatch": "Third carousel screen content does not match expected values",
+            "illustrationNotDisplayed": "Static illustration is not displayed",
+            "visualIndicatorMissing": "Visual indicator is missing or incorrect",
+            "layoutMismatch": "Layout does not match Figma design specifications",
+            "autoScrollNotWorking": "Auto-scroll functionality is not working",
+            "cyclicLoopFailed": "Cyclic loop from last to first slide failed",
+            "pauseOnInteractionFailed": "Auto-scroll does not pause on user interaction",
+            "resumeAfterInteractionFailed": "Auto-scroll does not resume after interaction ends",
+            "getStartedNavigationFailed": "Get Started button navigation failed",
+            "getStartedMatchFailed":"Get Started button text mismatch",
+            "homePageNotDisplayed": "Home page is not displayed after Get Started click",
+            "customerButtonMismatch":"Home page customer button text mismatch",
+            "firstVisualIndicatorNotDisplayed": "Visual indicator for slide 0 is not displayed",
+            "secondVisualIndicatorNotDisplayed":"Visual indicator for slide 1 is not displayed",
+            "thirdVisualIndicatorNotDisplayed":"Visual indicator for slide 2 is not displayed"
+        }
+    }
+}

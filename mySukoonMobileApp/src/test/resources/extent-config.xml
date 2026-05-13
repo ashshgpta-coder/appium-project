@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<extentreports>
+ 
+    <!-- Report Theme -->
+    <configuration>
+ 
+        <!-- DARK or STANDARD -->
+        <theme>DARK</theme>
+ 
+        <!-- Report Encoding -->
+        <encoding>UTF-8</encoding>
+ 
+        <!-- Protocol -->
+        <protocol>HTTPS</protocol>
+ 
+        <!-- Document Title -->
+        <documentTitle>
+            Mysukoon Automation Report
+        </documentTitle>
+ 
+        <!-- Report Name -->
+        <reportName>
+            Mobile Automation Execution Report
+        </reportName>
+ 
+        <!-- Timeline -->
+        <timelineEnabled>true</timelineEnabled>
+ 
+    </configuration>
+ 
+</extentreports>

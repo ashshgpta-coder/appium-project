@@ -1,0 +1,156 @@
+{
+  "welcome": {
+    "screenTitle": "EXPLORE RECOMMENDED PRODUCTS",
+    "description": "As an existing customer, easily view tailored products and recommendations designed just for you.",
+    "logoAltText": "Sukoon Logo",
+    "getStartedButton": "GET STARTED",
+    "slideIndicator": "Slide 3 of 3",
+    "carouselTooltip": "Swipe left or right to navigate slides"
+  },
+  "carouselContent": {
+        "firstCarouselTitle": "MANAGE YOUR POLICIES INSTANTLY",
+        "firstCarouselDescription": "View your cover details, get support, and renew your policy - all in one place. Your policy, your control.",
+        "secondCarouselTitle": "TRACK YOUR CLAIMS EFFORTLESSLY",
+        "secondCarouselDescription": "Submit and monitor your claims, with real-time updates delivered straight to your phone. No chasing, no guessing.",
+        "thirdCarouselTitle": "EXPLORE RECOMMENDED PRODUCTS",
+        "thirdCarouselDescription": "As an existing customer, easily view tailored products and recommendations designed just for you.",
+        "getStartedButtonText": "GET STARTED",
+        "homePageCustomerButtonText": "I AM A SUKOON CUSTOMER"
+    },
+  "home": {
+    "motorQuoteButton": "GET A MOTOR QUOTE",
+    "motorQuoteDescription": "We provide outstanding insurance solutions that help create and protect wealth and wellbeing.",
+    "sukoonCustomerButton": "I AM A SUKOON CUSTOMER",
+    "notCustomerButton": "I AM NOT YET A CUSTOMER",
+    "quickLinks": {
+      "title": "QUICK LINKS",
+      "link1": "Roadside Assistance",
+      "link2": "Medical Emergency",
+      "link3": "Find support",
+      "link4": "Find a branch"
+    },
+    "quickLinksTooltips": {
+      "link1": "Tap to access roadside assistance services",
+      "link2": "Tap to access medical emergency services",
+      "link3": "Tap to find customer support",
+      "link4": "Tap to find nearest branch location"
+    },
+    "expectedQuickLinksCount": 4
+  },
+  "insurance": {
+    "mainTitle": "START YOUR JOURNEY WITH SUKOON",
+    "subtitle": "Explore our products and start saving today",
+    "backButtonDescription": "Go back",
+    "tiles": {
+      "motor": "Motor",
+      "travel": "Travel",
+      "health": "Health",
+      "home": "Home",
+      "life": "Life",
+      "personalAccident": "Personal Accident"
+    },
+    "banners": {
+      "motor": "UP TO 10% OFF",
+      "travel": "UP TO 10% OFF",
+      "home": "UP TO 10% OFF"
+    },
+    "productCardDescriptions": {
+      "motor": "Product card: Motor",
+      "travel": "Product card: Travel",
+      "health": "Product card: Health",
+      "home": "Product card: Home"
+    },
+    "tooltips": {
+      "motor": "Tap to view product details",
+      "travel": "Tap to view product details",
+      "health": "Tap to view product details",
+      "home": "Tap to view product details"
+    },
+    "expectedTilesCount": 6,
+    "visibleTilesCount": 4,
+    "tilesList": [
+      "Motor",
+      "Travel",
+      "Health",
+      "Home",
+      "Life",
+      "Personal Accident"
+    ]
+  },
+  "navigation": {
+    "backButton": "Back",
+    "navigateUp": "Navigate up"
+  },
+  "validation": {
+    "messages": {
+      "welcomeScreenDisplayed": "Welcome screen should be displayed",
+      "sukoonLogoVisible": "Sukoon logo should be visible on Welcome screen",
+      "getStartedButtonVisible": "Get Started button should be visible on Welcome screen",
+      "homeScreenDisplayed": "Home screen title should be displayed",
+      "motorQuoteButtonVisible": "Get a Motor Quote button should be visible",
+      "motorQuoteButtontext": "Get a Motor Quote button text should be visible",
+      "sukoonCustomerButtonVisible": "I am a Sukoon customer button should be visible",
+      "sukoonCustomerButtontext": "I am a Sukoon customer button text should be visible",
+      "notCustomerButtonVisible": "I am not yet a customer button should be visible",
+      "notCustomerButtontext": "I am not yet a customer button text should be visible",
+      "quickLinksDisplayed": "Four quick links should be displayed",
+      "quickLinksText": "Four quick links text should be available",
+      "quickLinksCount": "Exactly four quick links should be displayed",
+      "insuranceScreenDisplayed": "Insurance screen title should be displayed",
+      "insuranceScreenTitleText": "Insurance screen title text should be displayed",
+      "allTilesDisplayed": "All six insurance tiles should be displayed",
+      "tilesCount": "Exactly six insurance tiles should be displayed",
+      "tileNavigationSuccess": "tile navigation test completed successfully",
+      "returnToInsurancePage": "Should return to insurance page after clicking",
+      "brandedIllustration": "Sukoon branded illustration should be displayed",
+      "toColoumnGridProducts": "Product cards should be displayed in two-column grid layout",
+      "arrowCTADisplayed": "Arrow CTA should be displayed in all product cards",
+      "validatePromotionalOffers": "Promotional offers validation failed"
+    }
+  },
+  "testData": {
+    "scenarios": {
+      "welcomeFlow": {
+        "name": "Welcome Flow Validation",
+        "description": "Validate Welcome Screen and Navigation to Home",
+        "priority": 1
+      },
+      "nonCustomerFlow": {
+        "name": "Non-Customer Flow Validation",
+        "description": "Validate Non-Customer Flow and Insurance Tiles",
+        "priority": 2
+      },
+      "completeFlow": {
+        "name": "Complete Flow Validation",
+        "description": "End-to-End Complete Flow Validation",
+        "priority": 3
+      }
+    }
+  },
+  "placeholders": {
+    "note": "These are placeholder values to be updated with actual content from screenshots",
+    "actualValues": {
+      "actualScreenTitle": "EXPLORE RECOMMENDED PRODUCTS",
+      "actualLogoResourceId": "OnboardingCarouselScreen-Logo",
+      "actualButtonText": "GET STARTED"
+    },
+    "home": {
+      "actualMotorButton": "GET A MOTOR QUOTE",
+      "actualCustomerButton": "I AM A SUKOON CUSTOMER",
+      "actualNotCustomerButton": "I AM NOT YET A CUSTOMER",
+      "actualQuickLinksTitle": "QUICK LINKS"
+    },
+    "insurance": {
+      "actualMainTitle": "START YOUR JOURNEY WITH SUKOON",
+      "actualSubtitle": "Explore our products and start saving today",
+      "actualTileNames": [
+        "Motor",
+        "Travel",
+        "Health",
+        "Home",
+        "Life",
+        "Personal Accident"
+      ]
+    }
+  }
+}

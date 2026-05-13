@@ -1,0 +1,24 @@
+browserstack:
+
+  project:
+    projectName: "Demo Project"
+
+  app:
+    sit: 
+      android: "bs://9bebf4852e9142daef17827da0c5c646f55dcf36"
+      ios: "bs://d2c24cc96a77cac5867278ca398d6a9d046222d3"
+    uat: 
+      android: ""
+      ios: ""
+
+  devices:
+    android:
+      pixel_8_pro:
+        deviceName: "Google Pixel 8 Pro"
+        platformVersion: "14.0"
+        platformName: "android"
+    ios:
+      iphone_15:
+        deviceName: "iPhone 15"
+        platformVersion: "17"
+        platformName: "ios"
