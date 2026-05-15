@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import framework.base.BaseTest;
 import framework.driver.DriverManager;
 import framework.pages.CarousalScreenPage;
+import framework.reports.ReportStep;
 import framework.utils.LoggerUtils;
 import io.appium.java_client.AppiumDriver;
 import org.apache.logging.log4j.Logger;

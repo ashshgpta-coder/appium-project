@@ -1,12 +1,12 @@
 browserstack:
 
   project:
-    projectName: "Demo Project"
+    projectName: "mySukoonMobile"
 
   app:
     sit: 
-      android: "bs://9bebf4852e9142daef17827da0c5c646f55dcf36"
-      ios: "bs://d2c24cc96a77cac5867278ca398d6a9d046222d3"
+      android: "bs://5c669bb68146121b9a74603072ee3315bcc4f38c"
+      ios: "bs://1da7650bc95c3c228cb41b5041019e269875d9d8"
     uat: 
       android: ""
       ios: ""
@@ -22,3 +22,17 @@ browserstack:
         deviceName: "iPhone 15"
         platformVersion: "17"
         platformName: "ios"
+    android:
+      samsung26ultra:
+        deviceName: "Samsung Galaxy S26 Ultra"
+        platformVersion: "16.0"
+        platformName: "android"
+    ios:
+      iphone17pro:
+        deviceName: "iPhone 17 Pro"
+        platformVersion: "26"
+        platformName: "ios"
+
+
+
+       

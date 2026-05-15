@@ -3,70 +3,244 @@ package framework.base;
 import framework.config.ConfigManager;
 import framework.driver.DriverFactory;
 import framework.driver.DriverManager;
-
-import io.appium.java_client.AppiumDriver;
+import framework.utils.LoggerUtils;
 import framework.validator.ConfigValidator;
 
+import io.appium.java_client.AppiumDriver;
+
+import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
 
 import java.lang.reflect.Method;
 
-import org.apache.logging.log4j.Logger;
-import framework.utils.LoggerUtils;
-
 public class BaseTest {
 
-    private static final Logger logger = LoggerUtils.getLogger(BaseTest.class);
+    private static final Logger logger =
+            LoggerUtils.getLogger(BaseTest.class);
+
+    // ============================================
+    // TEST SETUP
+    // ============================================
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method) {
+
+        logger.info("==========================================");
         logger.info("Starting test setup");
+        logger.info("==========================================");
+
+        // --------------------------------------------
+        // Validate runtime configuration
+        // --------------------------------------------
+
         ConfigValidator.validate();
 
+        // --------------------------------------------
+        // Fetch execution details
+        // --------------------------------------------
+
         String className = this.getClass().getSimpleName();
+
         String methodName = method.getName();
+
         String env = ConfigManager.getEnv();
         String device = ConfigManager.getDevice();
+        String platform = ConfigManager.getPlatform();
+        String execution = ConfigManager.getExecution();
 
-        String testName = env + "_" + className + "." + methodName + "_" + device;
-        logger.info(
-                "Creating driver session for platform: "
-                        + ConfigManager.getPlatform()
-                        + ", execution: "
-                        + ConfigManager.getExecution());
-        DriverManager.setDriver(DriverFactory.createDriver(testName));
+        // --------------------------------------------
+        // Fetch TestNG description
+        // Fallback to method name if empty
+        // --------------------------------------------
+
+        Test testAnnotation = method.getAnnotation(Test.class);
+
+        String description =
+                testAnnotation != null
+                        ? testAnnotation.description()
+                        : "";
+
+        String readableName =
+                (description != null
+                        && !description.trim().isEmpty())
+                        ? description
+                        : methodName;
+
+        // --------------------------------------------
+        // Build readable session name
+        // --------------------------------------------
+
+        String testName =
+                env + "_"
+                        + className
+                        + "."
+                        + readableName
+                        + "_"
+                        + device;
+
+        logger.info("Test Name : {}", testName);
+        logger.info("Environment : {}", env);
+        logger.info("Platform : {}", platform);
+        logger.info("Execution : {}", execution);
+        logger.info("Device : {}", device);
+
+        // --------------------------------------------
+        // Create driver session
+        // --------------------------------------------
+
+        logger.info("Creating driver session...");
+
+        DriverManager.setDriver(
+                DriverFactory.createDriver(testName));
+
+        logger.info("Driver session created successfully");
     }
+
+    // ============================================
+    // TEST TEARDOWN
+    // ============================================
 
     @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) {
 
         AppiumDriver driver = DriverManager.getDriver();
 
-        if (driver != null && ConfigManager.getExecution().equals("browserstack")) {
-            try {
-                String status = result.isSuccess() ? "passed" : "failed";
-                String reason = result.isSuccess()
-                        ? "Test passed"
-                        : result.getThrowable() != null
-                                ? result.getThrowable().getMessage()
-                                : "Test failed";
+        try {
 
-                driver.executeScript(
-                        "browserstack_executor: {\"action\": \"setSessionStatus\", \"arguments\": {\"status\":\""
-                                + status + "\", \"reason\": \"" + reason + "\"}}");
+            // --------------------------------------------
+            // Update BrowserStack session status
+            // --------------------------------------------
 
-            } catch (Exception e) {
-                System.out.println("Failed to update BrowserStack status: " + e.getMessage());
+            if (driver != null
+                    && "browserstack".equalsIgnoreCase(
+                    ConfigManager.getExecution())) {
+
+                String status =
+                        result.isSuccess() ? "passed" : "failed";
+
+                String rawReason = buildReason(result);
+
+                String safeReason =
+                        sanitizeForBrowserStack(rawReason);
+
+                logger.info(
+                        "Updating BrowserStack session status");
+
+                logger.info("Status : {}", status);
+                logger.info("Reason : {}", safeReason);
+
+                String executorCommand = String.format(
+                        "browserstack_executor: " +
+                                "{\"action\":\"setSessionStatus\"," +
+                                "\"arguments\":{" +
+                                "\"status\":\"%s\"," +
+                                "\"reason\":\"%s\"" +
+                                "}}",
+                        status,
+                        safeReason);
+
+                logger.debug(
+                        "BrowserStack Executor Command : {}",
+                        executorCommand);
+
+                driver.executeScript(executorCommand);
+
+                logger.info(
+                        "BrowserStack session status updated successfully");
             }
+
+        } catch (Exception e) {
+
+            logger.error(
+                    "Failed to update BrowserStack session status",
+                    e);
+
+        } finally {
+
+            // --------------------------------------------
+            // Always cleanup driver
+            // --------------------------------------------
+
+            logger.info("Closing driver session");
+
+            DriverManager.quitDriver();
+
+            logger.info("Driver session closed");
+
+            logger.info("==========================================");
+            logger.info("Test execution completed");
+            logger.info("==========================================");
         }
-        logger.info("Closing driver session");
-        DriverManager.quitDriver();
     }
-    // ================================
+
+    // ============================================
+    // BUILD FAILURE REASON
+    // ============================================
+
+    private String buildReason(ITestResult result) {
+
+        if (result.isSuccess()) {
+            return "Test passed";
+        }
+
+        // --------------------------------------------
+        // Prefer throwable message
+        // --------------------------------------------
+
+        if (result.getThrowable() != null) {
+
+            String message =
+                    result.getThrowable().getMessage();
+
+            if (message != null
+                    && !message.trim().isEmpty()) {
+
+                return message;
+            }
+
+            return result.getThrowable()
+                    .getClass()
+                    .getSimpleName();
+        }
+
+        return "Test failed";
+    }
+
+    // ============================================
+    // SANITIZE BROWSERSTACK MESSAGE
+    // ============================================
+
+    private String sanitizeForBrowserStack(String reason) {
+
+        if (reason == null) {
+            return "No reason provided";
+        }
+
+        reason = reason
+                .replace("\\", "\\\\")
+                .replace("\"", "'")
+                .replace("\n", " ")
+                .replace("\r", " ")
+                .trim();
+
+        // --------------------------------------------
+        // Prevent huge BrowserStack payloads
+        // --------------------------------------------
+
+        if (reason.length() > 200) {
+
+            reason = reason.substring(0, 200);
+        }
+
+        return reason;
+    }
+
+    // ============================================
     // GET DRIVER
-    // ================================
+    // ============================================
 
     public static AppiumDriver getDriver() {
 
