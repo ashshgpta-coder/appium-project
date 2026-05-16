@@ -80,30 +80,23 @@ public class InsurancePage extends BasePage {
     // IOS LOCATORS
     // ================================
 
-    private By iosScreenTitle = AppiumBy.xpath("//XCUIElementTypeStaticText[@name=\"START YOUR JOURNEY WITH SUKOON\"]");
+    private By iosScreenTitle = AppiumBy.accessibilityId("START YOUR JOURNEY WITH SUKOON");
 
-    private By iosMotorTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-motor-insurance\"]");
+    private By iosMotorTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-motor-insurance");
 
-    private By iosTravelTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-travel-insurance\"]");
+    private By iosTravelTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-travel-insurance");
 
-    private By iosHealthTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-health-insurance\"]");
+    private By iosHealthTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-health-insurance");
 
-    private By iosHomeTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-home-insurance\"]");
+    private By iosHomeTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-home-insurance");
 
-    private By iosLifeTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-life-insurance\"]");
+    private By iosLifeTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-life-insurance");
 
-    private By iosPersonalAccidentTile = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"ProductCatalogScreen-product-personal-accident\"]");
+    private By iosPersonalAccidentTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-personal-accident");
 
-    private By iosBackButton = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"primary-header-left-button\"]");
+    private By iosBackButton = AppiumBy.accessibilityId("primary-header-left-button");
 
     // IOS PROMOTIONAL OFFER LOCATORS
-
     private By iosMotorOffer = AppiumBy.xpath(
             "//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-motor-insurance-banner']");
 
@@ -114,17 +107,17 @@ public class InsurancePage extends BasePage {
             "//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-home-insurance-banner']");
 
     // IOS ARROW CTA LOCATORS - PLACEHOLDER LOCATORS
-    private By iosMotorArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_MOTOR_ARROW");
+    private By iosMotorArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_MOTOR_ARROW");
 
-    private By iosTravelArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_TRAVEL_ARROW");
+    private By iosTravelArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_TRAVEL_ARROW");
 
-    private By iosHealthArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_HEALTH_ARROW");
+    private By iosHealthArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_HEALTH_ARROW");
 
-    private By iosHomeArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_HOME_ARROW");
+    private By iosHomeArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_HOME_ARROW");
 
-    private By iosLifeArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_LIFE_ARROW");
+    private By iosLifeArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_LIFE_ARROW");
 
-    private By iosPersonalAccidentArrowCTA = AppiumBy.xpath("//PLACEHOLDER_IOS_PERSONAL_ARROW");
+    private By iosPersonalAccidentArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_PERSONAL_ARROW");
 
     // ================================
     // VALIDATIONS

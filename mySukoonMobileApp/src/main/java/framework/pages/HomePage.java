@@ -44,29 +44,69 @@ public class HomePage extends BasePage {
         private By androidQuickLink4 = AppiumBy
                         .xpath("//android.widget.TextView[@resource-id=\"quick-footer-link-3-text\"]");
 
+        private final By backButtonAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Go back\"]/com.horcrux.svg.SvgView/com.horcrux.svg.GroupView/com.horcrux.svg.PathView");
+
+        private final By welcomeTitleAndroid = AppiumBy.xpath("//android.widget.TextView[@text='WELCOME']");
+
+        private final By signInEmailButtonAndroid = AppiumBy.accessibilityId("Sign in using email");
+
+        private final By signInUaePassButtonAndroid = AppiumBy.accessibilityId("Sign in using UAE Pass");
+
+        private final By animatedImageAndroid = AppiumBy.xpath("//com.horcrux.svg.SvgView");
+
+        private By androidSukoonLogoWelcomeScreen = AppiumBy
+                        .xpath("//android.view.ViewGroup[@content-desc=\"Header center content\"]");
+
+        private By androidGetStartedButton = AppiumBy.xpath("//android.widget.Button[@content-desc=\"GET STARTED\"]");
+
+        private By androidSukoonLogo = AppiumBy.xpath("//com.horcrux.svg.SvgView");
+
+        private By androidLandingScreenTitle = AppiumBy
+                        .xpath("//android.view.View[@content-desc=\"MANAGE YOUR POLICIES INSTANTLY\"]");
+
         // ================================
         // IOS LOCATORS
         // ================================
 
         private By iosScreenTitle = AppiumBy.xpath("//XCUIElementTypeOther[@name=\"Header center content\"]");
 
-        private By iosMotorQuoteButton = AppiumBy.xpath("(//XCUIElementTypeStaticText[@name='GET A MOTOR QUOTE'])[2]");
+        private By iosMotorQuoteButton = AppiumBy.accessibilityId("get-motor-quote-card");
+        private By iosMotorQuoteButtonText = AppiumBy.name("GET A MOTOR QUOTE");
 
-        private By iosSukoonCustomerButton = AppiumBy.iOSNsPredicateString(
-                        "type == 'XCUIElementTypeStaticText' AND label == 'I AM A SUKOON CUSTOMER'");
+        private By iosSukoonCustomerButton = AppiumBy
+                        .accessibilityId("customer-type-selection-buttons-sukoon-customer");
+        private By iosSukoonCustomerButtonText = AppiumBy.accessibilityId("I AM A SUKOON CUSTOMER");
 
-        private By iosNotCustomerButton = AppiumBy.iOSNsPredicateString(
-                        "type == 'XCUIElementTypeStaticText' AND label == 'I AM NOT YET A CUSTOMER'");
+        private By iosNotCustomerButton = AppiumBy
+                        .accessibilityId("customer-type-selection-buttons-non-sukoon-customer");
+        private By iosNotCustomerButtonText = AppiumBy.accessibilityId("I AM NOT YET A CUSTOMER");
 
-        private By iosQuickLink1 = AppiumBy
-                        .xpath("//XCUIElementTypeButton[@name=\"quick-footer-card-roadside-assistance\"]");
+        private By iosQuickLink1 = AppiumBy.accessibilityId("quick-footer-card-roadside-assistance");
 
-        private By iosQuickLink2 = AppiumBy
-                        .xpath("//XCUIElementTypeButton[@name=\"quick-footer-card-medical-emergency\"]");
+        private By iosQuickLink2 = AppiumBy.accessibilityId("quick-footer-card-medical-emergency");
 
-        private By iosQuickLink3 = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"quick-footer-card-find-support\"]");
+        private By iosQuickLink3 = AppiumBy.accessibilityId("quick-footer-card-find-support");
 
-        private By iosQuickLink4 = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"quick-footer-card-find-branch\"]");
+        private By iosQuickLink4 = AppiumBy.accessibilityId("quick-footer-card-find-branch");
+
+        private final By backButtonIos = AppiumBy.accessibilityId("primary-header-left-button");
+
+        private By welcomeTitleIos = AppiumBy.name("WELCOME");
+
+        private final By signInEmailButtonIos = AppiumBy.accessibilityId("sign-in-email-button");
+
+        private final By signInUaePassButtonIos = AppiumBy.accessibilityId("sign-in-uae-pass-button");
+
+        private final By animatedImageIos = AppiumBy.xpath("//XCUIElementTypeImage[@name='Customer illustration']");
+
+        private By iosSukoonLogoWelcomeScreen = AppiumBy.accessibilityId("Header center content");
+
+        private By iosGetStartedButton = AppiumBy.accessibilityId("OnboardingCarouselScreen-GetStartedButton");
+
+        private By iosSukoonLogo = AppiumBy.accessibilityId("OnboardingCarouselScreen-Logo");
+
+        private By iosLandingScreenTitle = AppiumBy.accessibilityId("OnboardingCarouselScreen-Carousel");
 
         // ================================
         // VALIDATIONS
@@ -81,7 +121,7 @@ public class HomePage extends BasePage {
         }
 
         public String getMotorQuoteButtonText() {
-                return getText(androidMotorQuoteButton, iosMotorQuoteButton);
+                return getText(androidMotorQuoteButton, iosMotorQuoteButtonText);
         }
 
         public boolean isSukoonCustomerButtonDisplayed() {
@@ -89,7 +129,7 @@ public class HomePage extends BasePage {
         }
 
         public String getSukoonCustomerButtonText() {
-                return getText(androidSukoonCustomerButtontext, iosSukoonCustomerButton);
+                return getText(androidSukoonCustomerButtontext, iosSukoonCustomerButtonText);
         }
 
         public boolean isNotCustomerButtonDisplayed() {
@@ -97,7 +137,28 @@ public class HomePage extends BasePage {
         }
 
         public String getNotCustomerButtonText() {
-                return getText(androidNotCustomerButtontext, iosNotCustomerButton);
+                return getText(androidNotCustomerButtontext, iosNotCustomerButtonText);
+        }
+
+        public boolean isLandingScreenDisplayed() {
+                return isDisplayed(androidLandingScreenTitle, iosLandingScreenTitle);
+        }
+
+        public boolean isSukoonLogoDisplayed() {
+                return isDisplayed(androidSukoonLogo, iosSukoonLogo);
+        }
+
+        public boolean isGetStartedButtonDisplayed() {
+                return isDisplayed(androidGetStartedButton, iosGetStartedButton);
+        }
+
+        public boolean isSukoonLogoWelcomeDisplayed() {
+                return isDisplayed(androidSukoonLogoWelcomeScreen, iosSukoonLogoWelcomeScreen);
+        }
+
+        // Verify animated image is displayed
+        public boolean isAnimatedImageDisplayed() {
+                return isDisplayed(animatedImageAndroid, animatedImageIos);
         }
 
         public boolean areQuickLinksDisplayed() {
@@ -143,7 +204,6 @@ public class HomePage extends BasePage {
                 return quickLinks;
         }
 
-       
         public int getQuickLinksCount() {
                 int count = 0;
                 if (isDisplayed(androidQuickLink1, iosQuickLink1))
@@ -176,4 +236,36 @@ public class HomePage extends BasePage {
         public String getScreenTitle() {
                 return getText(androidScreenTitle, iosScreenTitle);
         }
+
+        public void clickGetStarted() {
+                click(androidGetStartedButton, iosGetStartedButton);
+        }
+
+        // Wait for welcome screen to load completely
+        public void waitForWelcomeScreenToLoad() {
+                waitUtils.waitForVisibility(getLocator(welcomeTitleAndroid, welcomeTitleIos));
+                waitUtils.waitForVisibility(getLocator(signInEmailButtonAndroid, signInEmailButtonIos));
+                waitUtils.waitForVisibility(getLocator(signInUaePassButtonAndroid, signInUaePassButtonIos));
+        }
+
+        // Helper method to get platform-specific locator
+        private By getLocator(By androidBy, By iosBy) {
+                String platform = driver.getCapabilities().getPlatformName().name();
+                return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+        }
+
+        // Click the back button to return to landing page
+        public void clickBackButton() {
+                click(backButtonAndroid, backButtonIos);
+        }
+
+        public void waitForiamSukoonCustomerScreenToLoad() {
+                waitUtils.waitForVisibility(getLocator(androidSukoonCustomerButton, iosSukoonCustomerButton));
+
+        }
+
+        public String getLandingScreenTitle() {
+                return getText(androidScreenTitle, iosScreenTitle);
+        }
+
 }
