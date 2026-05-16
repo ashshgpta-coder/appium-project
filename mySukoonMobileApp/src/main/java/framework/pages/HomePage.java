@@ -4,6 +4,8 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.AppiumBy;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.checkerframework.checker.units.qual.A;
 import org.openqa.selenium.By;
 import framework.base.BasePage;
 
@@ -17,32 +19,31 @@ public class HomePage extends BasePage {
         // ANDROID LOCATORS
         // ================================
 
-        private By androidScreenTitle = AppiumBy
-                        .xpath("//android.view.ViewGroup[@content-desc=\"Header center content\"]");
+        private By androidScreenTitle = AppiumBy.xpath("//android.widget.TextView[@resource-id=\"ProductCatalogScreen-main-title\"]");
 
-        private By androidMotorQuoteButton = AppiumBy.xpath("//android.widget.TextView[@text=\"GET A MOTOR QUOTE\"]");
+        private By androidMotorQuoteButton = AppiumBy.accessibilityId("Get a Motor Quote");
 
-        private By androidSukoonCustomerButton = AppiumBy
-                        .xpath("//android.widget.Button[@content-desc=\"I am a Sukoon customer\"]");
+        private By androidMotorQuoteButtonText = AppiumBy.xpath("//android.widget.TextView[@text='GET A MOTOR QUOTE']");
 
-        private By androidSukoonCustomerButtontext = AppiumBy.xpath(
-                        "//android.widget.TextView[@resource-id='customer-type-selection-buttons-sukoon-customer-text']");
+        private By androidSukoonCustomerButton = AppiumBy.accessibilityId("I am a Sukoon customer");    
 
-        private By androidNotCustomerButton = AppiumBy
-                        .xpath("//android.widget.Button[@content-desc=\"I am not yet a customer\"]");
+        private By androidSukoonCustomerButtontext = AppiumBy.xpath("//android.widget.TextView[@text='I AM A SUKOON CUSTOMER']");
+                       
+        private By androidNotCustomerButton = AppiumBy.accessibilityId("I am not yet a customer");
 
-        private By androidNotCustomerButtontext = AppiumBy.xpath(
-                        "//android.widget.TextView[@resource-id=\"customer-type-selection-buttons-non-sukoon-customer-text\"]");
+        private By androidNotCustomerButtontext = AppiumBy.xpath("//android.widget.TextView[@text='I AM NOT YET A CUSTOMER']");
 
-        private By androidQuickLink1 = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Roadside Assistance\"]");
+        // private By androidQuickLink1 = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Roadside Assistance\"]");
+        // private By androidQuickLink2 = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Medical Emergency\"]");
+        // private By androidQuickLink3 = AppiumBy
+        //                 .xpath("//android.widget.TextView[@resource-id=\"quick-footer-link-2-text\"]");
+        // private By androidQuickLink4 = AppiumBy
+        //                 .xpath("//android.widget.TextView[@resource-id=\"quick-footer-link-3-text\"]");
 
-        private By androidQuickLink2 = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Medical Emergency\"]");
-
-        private By androidQuickLink3 = AppiumBy
-                        .xpath("//android.widget.TextView[@resource-id=\"quick-footer-link-2-text\"]");
-
-        private By androidQuickLink4 = AppiumBy
-                        .xpath("//android.widget.TextView[@resource-id=\"quick-footer-link-3-text\"]");
+        private By androidQuickLink1 = AppiumBy.id("quick-footer-card-roadside-assistance");
+        private By androidQuickLink2 = AppiumBy.id("quick-footer-card-medical-emergency");
+        private By androidQuickLink3 = AppiumBy.id("quick-footer-card-find-support");
+        private By androidQuickLink4 = AppiumBy.id("quick-footer-card-find-branch");
 
         private final By backButtonAndroid = AppiumBy.xpath(
                         "//android.widget.Button[@content-desc=\"Go back\"]/com.horcrux.svg.SvgView/com.horcrux.svg.GroupView/com.horcrux.svg.PathView");
@@ -58,7 +59,7 @@ public class HomePage extends BasePage {
         private By androidSukoonLogoWelcomeScreen = AppiumBy
                         .xpath("//android.view.ViewGroup[@content-desc=\"Header center content\"]");
 
-        private By androidGetStartedButton = AppiumBy.xpath("//android.widget.Button[@content-desc=\"GET STARTED\"]");
+        private By androidGetStartedButton = AppiumBy.accessibilityId("Get Started");
 
         private By androidSukoonLogo = AppiumBy.xpath("//com.horcrux.svg.SvgView");
 
@@ -69,7 +70,7 @@ public class HomePage extends BasePage {
         // IOS LOCATORS
         // ================================
 
-        private By iosScreenTitle = AppiumBy.xpath("//XCUIElementTypeOther[@name=\"Header center content\"]");
+        private By iosScreenTitle = AppiumBy.accessibilityId("START YOUR JOURNEY WITH SUKOON");
 
         private By iosMotorQuoteButton = AppiumBy.accessibilityId("get-motor-quote-card");
         private By iosMotorQuoteButtonText = AppiumBy.name("GET A MOTOR QUOTE");
@@ -121,7 +122,7 @@ public class HomePage extends BasePage {
         }
 
         public String getMotorQuoteButtonText() {
-                return getText(androidMotorQuoteButton, iosMotorQuoteButtonText);
+                return getText(androidMotorQuoteButtonText, iosMotorQuoteButtonText);
         }
 
         public boolean isSukoonCustomerButtonDisplayed() {
@@ -239,6 +240,10 @@ public class HomePage extends BasePage {
 
         public void clickGetStarted() {
                 click(androidGetStartedButton, iosGetStartedButton);
+        }
+
+        public void waitForExploreProductScreenToLoad() {
+                waitUtils.waitForVisibility(getLocator(androidScreenTitle, iosScreenTitle));
         }
 
         // Wait for welcome screen to load completely

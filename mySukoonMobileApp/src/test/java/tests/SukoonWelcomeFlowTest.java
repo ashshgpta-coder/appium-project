@@ -19,7 +19,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
+        @Test(groups = { "functional0111" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
         public void testWelcomeFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -116,6 +116,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
                 // Validate AC7
                 homePage.clickNotCustomer();
+                homePage.waitForExploreProductScreenToLoad();
                 Assert.assertTrue(insurancePage.isScreenTitleDisplayed(),
                                 testData.get("validation").get("messages").get("insuranceScreenDisplayed").asText());
 
@@ -141,6 +142,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
                 // Start of AC 1
                 homePage.clickNotCustomer();
+                homePage.waitForExploreProductScreenToLoad();
 
                 Assert.assertTrue(insurancePage.isScreenTitleDisplayed(),
                                 testData.get("validation").get("messages").get("insuranceScreenDisplayed").asText());

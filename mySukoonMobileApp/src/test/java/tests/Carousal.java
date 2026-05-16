@@ -1,5 +1,6 @@
 package tests;
 
+import framework.pages.HomePage;
 import framework.pages.WelcomePage;
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
@@ -83,6 +84,49 @@ public class Carousal extends BaseVisualTest {
                  * "carousalOneAndroid"
                  * );
                  */
+        }
+
+        @Test(groups = { "visual12" }, description = "Welcome Screen")
+        public void welcomePageScreen() throws Exception {
+
+                // Normal flow
+                HomePage homePage = new HomePage(getDriver());
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+
+                // Standard visual validation
+                assertVisualMatch(
+                                "WelcomeScreenAndroid", "WelcomeScreenIos");
+        }
+
+        @Test(groups = { "visual12" }, description = "Sign-In Welcome Screen")
+        public void signInWelcomeScreen() throws Exception {
+
+                // Normal flow
+                HomePage homePage = new HomePage(getDriver());
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+                homePage.clickSukoonCustomer();
+                homePage.waitForWelcomeScreenToLoad();
+
+                // Standard visual validation
+                assertVisualMatch(
+                                "SignIn_WelcomeAndroid", "SignIn_WelcomeIos");
+        }
+
+        @Test(groups = { "visual12" }, description = "Explore Products Screen")
+        public void exploreProductsScreen() throws Exception {
+
+                // Normal flow
+                HomePage homePage = new HomePage(getDriver());
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+                homePage.clickNotCustomer();
+                homePage.waitForExploreProductScreenToLoad();
+            
+                // Standard visual validation
+                assertVisualMatch(
+                                "ExploreProductsAndroid", "ExploreProductsIos");
         }
 }
 
