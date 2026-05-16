@@ -86,7 +86,7 @@ public class Carousal extends BaseVisualTest {
                  */
         }
 
-        @Test(groups = { "visual12" }, description = "Welcome Screen")
+        @Test(groups = { "visual" }, description = "Welcome Screen")
         public void welcomePageScreen() throws Exception {
 
                 // Normal flow
@@ -99,7 +99,7 @@ public class Carousal extends BaseVisualTest {
                                 "WelcomeScreenAndroid", "WelcomeScreenIos");
         }
 
-        @Test(groups = { "visual12" }, description = "Sign-In Welcome Screen")
+        @Test(groups = { "visual" }, description = "Sign-In Welcome Screen")
         public void signInWelcomeScreen() throws Exception {
 
                 // Normal flow
@@ -114,7 +114,7 @@ public class Carousal extends BaseVisualTest {
                                 "SignIn_WelcomeAndroid", "SignIn_WelcomeIos");
         }
 
-        @Test(groups = { "visual12" }, description = "Explore Products Screen")
+        @Test(groups = { "visual" }, description = "Explore Products Screen")
         public void exploreProductsScreen() throws Exception {
 
                 // Normal flow

@@ -19,7 +19,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional0111" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
+        @Test(groups = { "functional" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
         public void testWelcomeFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
