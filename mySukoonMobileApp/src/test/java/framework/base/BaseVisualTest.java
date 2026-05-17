@@ -1,6 +1,8 @@
 package framework.base;
 
+import framework.config.VisualConfig;
 import framework.driver.DriverManager;
+import framework.model.BaselineType;
 import framework.model.VisualResult;
 import framework.reports.ExtentTestManager;
 import framework.service.ExtentAttachmentUtil;
@@ -10,134 +12,176 @@ import org.testng.Assert;
 
 public class BaseVisualTest extends BaseTest {
 
-    protected void assertVisualMatch(
-            String... baselineNames) throws Exception {
+        // =========================================
+        // DEFAULT FIGMA MODE
+        // =========================================
 
-        executeVisualValidation(
-                7.5,
-                false,
-                null,
-                baselineNames);
-    }
+        protected void assertVisualMatch(
+                        String... baselineNames) throws Exception {
 
-    protected void assertVisualMatch(
-            boolean approved,
-            String comment,
-            String... baselineNames) throws Exception {
-
-        executeVisualValidation(
-                7.5,
-                approved,
-                comment,
-                baselineNames);
-    }
-
-    protected void assertVisualMatch(
-            double customThreshold,
-            boolean approved,
-            String comment,
-            String... baselineNames) throws Exception {
-
-        executeVisualValidation(
-                customThreshold,
-                approved,
-                comment,
-                baselineNames);
-    }
-
-    private void executeVisualValidation(
-            double failThreshold,
-            boolean approved,
-            String comment,
-            String... baselineNames) throws Exception {
-
-        VisualService visualService = new VisualService();
-
-        VisualResult result = visualService.compareFullScreen(
-                DriverManager.getDriver(),
-                baselineNames);
-
-        double mismatch = result.getMismatchPercentage();
-
-        // Always attach
-
-        ExtentAttachmentUtil.attachImage(
-                ExtentTestManager.getTest(),
-                result.getBaselinePath(),
-                "Original Baseline");
-
-        ExtentAttachmentUtil.attachImage(
-                ExtentTestManager.getTest(),
-                result.getActualPath(),
-                "Actual Screenshot");
-
-        ExtentAttachmentUtil.attachImage(
-                ExtentTestManager.getTest(),
-                result.getDiffPath(),
-                "Diff Screenshot");
-
-        // Debug attachments
-
-        if (mismatch > 2.5) {
-
-            ExtentAttachmentUtil.attachImage(
-                    ExtentTestManager.getTest(),
-                    result.getCroppedPath(),
-                    "Cropped Actual");
-
-            ExtentAttachmentUtil.attachImage(
-                    ExtentTestManager.getTest(),
-                    result.getNormalizedPath(),
-                    "Resized Baseline");
+                executeVisualValidation(
+                                BaselineType.FIGMA,
+                                false,
+                                null,
+                                baselineNames);
         }
 
-        ExtentTestManager.getTest().info(
-                "Mismatch Percentage : "
-                        + mismatch
-                        + "%");
+        // =========================================
+        // REAL MODE
+        // =========================================
 
-        // Approved override
+        protected void assertVisualMatch(
+                        BaselineType baselineType,
+                        String... baselineNames) throws Exception {
 
-        if (approved) {
-
-            ExtentTestManager.getTest().pass(
-                    "Design Team Approved : "
-                            + comment);
-
-            return;
+                executeVisualValidation(
+                                baselineType,
+                                false,
+                                null,
+                                baselineNames);
         }
 
-        // PASS
+        // =========================================
+        // APPROVED OVERRIDE
+        // =========================================
 
-        if (mismatch <= 2.5) {
+        protected void assertVisualMatch(
+                        boolean approved,
+                        String comment,
+                        String... baselineNames) throws Exception {
 
-            ExtentTestManager.getTest().pass(
-                    "PASS : Visual match within acceptable range");
-
-            return;
+                executeVisualValidation(
+                                BaselineType.FIGMA,
+                                approved,
+                                comment,
+                                baselineNames);
         }
 
-        // REVIEW FAIL
+        protected void assertVisualMatch(
+                        double customThreshold,
+                        boolean approved,
+                        String comment,
+                        String... baselineNames) throws Exception {
 
-        if (mismatch <= failThreshold) {
-
-            ExtentTestManager.getTest().info(
-                    "Manual design team review needed");
-
-            Assert.fail(
-                    "Visual mismatch requires design review : "
-                            + mismatch
-                            + "%");
+                executeVisualValidation(
+                                BaselineType.FIGMA,
+                                approved,
+                                comment,
+                                baselineNames);
         }
 
-        // HARD FAIL
+        // =========================================
+        // INTERNAL EXECUTION
+        // =========================================
 
-        ExtentTestManager.getTest().fail(
-                "FAIL : Visual mismatch exceeded threshold");
+        private void executeVisualValidation(
 
-        Assert.fail(
-                "Visual mismatch too high : "
-                        + mismatch
-                        + "%");
-    }
+                        BaselineType baselineType,
+                        boolean approved,
+                        String comment,
+                        String... baselineNames) throws Exception {
+
+                VisualService visualService = new VisualService();
+
+                VisualResult result = visualService.compareFullScreen(
+
+                                DriverManager.getDriver(),
+                                baselineType,
+                                baselineNames);
+
+                double mismatch = result.getMismatchPercentage();
+
+                // =====================================
+                // ALWAYS ATTACH
+                // =====================================
+
+                ExtentAttachmentUtil.attachImage(
+
+                                ExtentTestManager.getTest(),
+                                result.getCroppedActualPath(),
+                                "Cropped Actual");
+
+                ExtentAttachmentUtil.attachImage(
+
+                                ExtentTestManager.getTest(),
+                                result.getComparisonBaselinePath(),
+
+                                baselineType == BaselineType.FIGMA
+                                                ? "Normalized Baseline"
+                                                : "Cropped Real Baseline");
+
+                ExtentAttachmentUtil.attachImage(
+
+                                ExtentTestManager.getTest(),
+                                result.getDiffPath(),
+                                "Diff Screenshot");
+
+                ExtentTestManager.getTest().info(
+
+                                "Mismatch Percentage : "
+                                                + mismatch
+                                                + "%");
+
+                // =====================================
+                // APPROVED OVERRIDE
+                // =====================================
+
+                if (approved) {
+
+                        ExtentTestManager.getTest().pass(
+
+                                        "Design Team Approved : "
+                                                        + comment);
+
+                        return;
+                }
+
+                // =====================================
+                // FIGMA MODE
+                // =====================================
+
+                if (baselineType == BaselineType.FIGMA) {
+
+                        if (mismatch <= VisualConfig.FIGMA_REVIEW_THRESHOLD) {
+
+                                ExtentTestManager.getTest().info("Review required for design team");
+
+                                return;
+                        }
+
+                        ExtentTestManager.getTest().fail(
+
+                                        "Review required for test and design team");
+
+                        Assert.fail(
+
+                                        "Visual mismatch exceeded FIGMA threshold : "
+                                                        + mismatch
+                                                        + "%");
+
+                }
+
+                // =====================================
+                // REAL MODE
+                // =====================================
+
+                if (mismatch <= VisualConfig.REAL_FAIL_THRESHOLD) {
+
+                        ExtentTestManager.getTest().pass(
+
+                                        "PASS : Real baseline validation successful");
+
+                        return;
+                }
+
+                ExtentTestManager.getTest().fail(
+
+                                "FAIL : Real baseline mismatch detected");
+
+                Assert.fail(
+
+                                "Real baseline mismatch : "
+                                                + mismatch
+                                                + "%");
+        }
 }

@@ -1,112 +1,158 @@
 package framework.utils;
- 
+
 import javax.imageio.ImageIO;
- 
+
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
- 
+
 import java.io.File;
- 
+
 public class ImageResizeUtil {
- 
+
     public static BufferedImage read(
-            String path
-    ) throws Exception {
- 
+            String path) throws Exception {
+
         return ImageIO.read(
-                new File(path)
-        );
+                new File(path));
     }
- 
+
+    // =====================================
+    // WIDTH ONLY RESIZE
+    // =====================================
+
+    public static String resizeByWidthPreservingAspectRatio(
+            String sourcePath,
+            String targetPath,
+            int targetWidth) throws Exception {
+
+        FileUtil.ensureParentDirectory(targetPath);
+
+        BufferedImage source = ImageIO.read(
+                new File(sourcePath));
+
+        int sourceWidth = source.getWidth();
+
+        int sourceHeight = source.getHeight();
+
+        // =====================================
+        // NO RESIZE REQUIRED
+        // =====================================
+
+        if (sourceWidth == targetWidth) {
+
+            ImageIO.write(
+                    source,
+                    "png",
+                    new File(targetPath));
+
+            return targetPath;
+        }
+
+        // =====================================
+        // WIDTH SCALE ONLY
+        // =====================================
+
+        double scaleFactor =
+                (double) targetWidth / sourceWidth;
+
+        int scaledHeight =
+                (int) Math.round(
+                        sourceHeight * scaleFactor);
+
+        BufferedImage resized =
+                new BufferedImage(
+                        targetWidth,
+                        scaledHeight,
+                        BufferedImage.TYPE_INT_ARGB);
+
+        Graphics2D graphics =
+                resized.createGraphics();
+
+        graphics.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION,
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+
+        graphics.setRenderingHint(
+                RenderingHints.KEY_RENDERING,
+                RenderingHints.VALUE_RENDER_QUALITY);
+
+        graphics.setRenderingHint(
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
+        graphics.drawImage(
+                source,
+                0,
+                0,
+                targetWidth,
+                scaledHeight,
+                null);
+
+        graphics.dispose();
+
+        ImageIO.write(
+                resized,
+                "png",
+                new File(targetPath));
+
+        return targetPath;
+    }
+
+    // =====================================
+    // EXACT DIMENSION NORMALIZATION
+    // =====================================
+
     public static String resizeToExact(
             String sourcePath,
             String targetPath,
             int targetWidth,
-            int targetHeight
-    ) throws Exception {
- 
+            int targetHeight) throws Exception {
+
         FileUtil.ensureParentDirectory(targetPath);
- 
-        BufferedImage source =
-                ImageIO.read(
-                        new File(sourcePath)
-                );
- 
-        int sourceWidth =
-                source.getWidth();
- 
-        int sourceHeight =
-                source.getHeight();
- 
-        double widthRatio =
-                (double) targetWidth / sourceWidth;
- 
-        double heightRatio =
-                (double) targetHeight / sourceHeight;
- 
-        // COVER FIT
-        double scale =
-                Math.max(widthRatio, heightRatio);
- 
-        int scaledWidth =
-                (int) (sourceWidth * scale);
- 
-        int scaledHeight =
-                (int) (sourceHeight * scale);
- 
+
+        BufferedImage source = ImageIO.read(
+                new File(sourcePath));
+
         BufferedImage resized =
                 new BufferedImage(
                         targetWidth,
                         targetHeight,
-                        BufferedImage.TYPE_INT_ARGB
-                );
- 
+                        BufferedImage.TYPE_INT_ARGB);
+
         Graphics2D graphics =
                 resized.createGraphics();
- 
+
         graphics.setRenderingHint(
                 RenderingHints.KEY_INTERPOLATION,
-                RenderingHints.VALUE_INTERPOLATION_BICUBIC
-        );
- 
+                RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+
         graphics.setRenderingHint(
                 RenderingHints.KEY_RENDERING,
-                RenderingHints.VALUE_RENDER_QUALITY
-        );
- 
+                RenderingHints.VALUE_RENDER_QUALITY);
+
         graphics.setRenderingHint(
                 RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON
-        );
- 
-        // CENTER CROP POSITION
-        int x =
-                (targetWidth - scaledWidth) / 2;
- 
-        int y =
-                (targetHeight - scaledHeight) / 2;
- 
+                RenderingHints.VALUE_ANTIALIAS_ON);
+
         graphics.drawImage(
                 source,
-                x,
-                y,
-                scaledWidth,
-                scaledHeight,
-                null
-        );
- 
+                0,
+                0,
+                targetWidth,
+                targetHeight,
+                null);
+
         graphics.dispose();
- 
+
         ImageIO.write(
                 resized,
                 "png",
-                new File(targetPath)
-        );
- 
+                new File(targetPath));
+
         return targetPath;
     }
- 
+
     private ImageResizeUtil() {
     }
 }

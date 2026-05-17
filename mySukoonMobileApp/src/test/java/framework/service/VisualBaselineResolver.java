@@ -2,21 +2,26 @@ package framework.service;
 
 import framework.config.ConfigManager;
 import framework.config.VisualConfig;
+import framework.model.BaselineType;
 
 import java.io.File;
 
 public class VisualBaselineResolver {
 
     public static String resolve(
+            BaselineType baselineType,
             String... baselineNames) {
 
         validateArguments(baselineNames);
 
-        String platform = ConfigManager.getPlatform().toLowerCase();
+        String platform = ConfigManager
+                .getPlatform()
+                .toLowerCase();
 
         String baselineName;
 
         // Single file mode
+
         if (baselineNames.length == 1) {
 
             baselineName = baselineNames[0];
@@ -24,6 +29,7 @@ public class VisualBaselineResolver {
         }
 
         // Two file mode
+
         else {
 
             baselineName = platform.equals("android")
@@ -34,10 +40,20 @@ public class VisualBaselineResolver {
         if (baselineName == null
                 || baselineName.isBlank()) {
 
-            throw new RuntimeException("Baseline name cannot be empty");
+            throw new RuntimeException(
+                    "Baseline name cannot be empty");
         }
 
-        return VisualConfig.BASELINE_DIR + "/" + platform + "/"
+        String modeFolder = baselineType == BaselineType.REAL
+                ? "real"
+                : "figma";
+
+        return VisualConfig.BASELINE_DIR
+                + "/"
+                + platform
+                + "/"
+                + modeFolder
+                + "/"
                 + baselineName
                 + ".png";
     }
@@ -51,13 +67,11 @@ public class VisualBaselineResolver {
                 .getPlatform()
                 .toLowerCase();
 
-        // Single file mode
         if (baselineNames.length == 1) {
 
             return baselineNames[0];
         }
 
-        // Two file mode
         return platform.equals("android")
                 ? baselineNames[0]
                 : baselineNames[1];

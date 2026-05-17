@@ -1,12 +1,12 @@
 browserstack:
 
   project:
-    projectName: "mySukoonMobile"
+    projectName: "Demo Project"
 
   app:
     sit: 
-      android: "bs://5c669bb68146121b9a74603072ee3315bcc4f38c"
-      ios: "bs://1da7650bc95c3c228cb41b5041019e269875d9d8"
+      android: "bs://80c7403bb813246bc6028e0c638e38fcc69388d3"
+      ios: "bs://725c0403ae24d54ef3c9c947ef42319046215df7"
     uat: 
       android: ""
       ios: ""
