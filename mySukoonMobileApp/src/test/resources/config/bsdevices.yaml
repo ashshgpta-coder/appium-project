@@ -1,17 +1,27 @@
 browserstack:
-
+ 
   project:
     projectName: "Demo Project"
-
+ 
   app:
-    sit: 
+    sit:
       android: "bs://80c7403bb813246bc6028e0c638e38fcc69388d3"
-      ios: "bs://1da7650bc95c3c228cb41b5041019e269875d9d8"
-    uat: 
+      ios: "bs://725c0403ae24d54ef3c9c947ef42319046215df7"
+    uat:
       android: ""
       ios: ""
-
+ 
   devices:
+    android:
+      pixel_8_pro:
+        deviceName: "Google Pixel 8 Pro"
+        platformVersion: "14.0"
+        platformName: "android"
+    ios:
+      iphone_15:
+        deviceName: "iPhone 15"
+        platformVersion: "17"
+        platformName: "ios"
     android:
       samsung26ultra:
         deviceName: "Samsung Galaxy S26 Ultra"
@@ -22,7 +32,3 @@ browserstack:
         deviceName: "iPhone 17 Pro"
         platformVersion: "26"
         platformName: "ios"
-
-
-
-       
