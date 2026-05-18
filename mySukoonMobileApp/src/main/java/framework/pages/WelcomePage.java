@@ -17,11 +17,10 @@ public class WelcomePage extends BasePage {
 
     private By androidSukoonLogo = AppiumBy.xpath("//com.horcrux.svg.SvgView");
     private By androidSukoonLogoWelcomeScreen = AppiumBy
-            .xpath("//android.view.ViewGroup[@content-desc=\"Header center content\"]");
+            .xpath("//com.horcrux.svg.SvgView[@content-desc=\"Sukoon bank logo\"]/com.horcrux.svg.GroupView");
 
-    private By androidGetStartedButton = AppiumBy.xpath("//android.widget.Button[@content-desc=\"GET STARTED\"]");
-    private By androidScreenTitle = AppiumBy
-            .xpath("//android.view.View[@content-desc=\"MANAGE YOUR POLICIES INSTANTLY\"]");
+    private By androidGetStartedButton = AppiumBy.accessibilityId("Get Started");
+    private By androidScreenTitle = AppiumBy.accessibilityId("MANAGE YOUR POLICIES INSTANTLY");
 
     // ================================
     // IOS LOCATORS
@@ -71,15 +70,13 @@ public class WelcomePage extends BasePage {
     // ================================
 
     // IamSukoonCustmerPage
-    private final By androidSukoonCustomerButton = AppiumBy
-            .xpath("//android.widget.Button[@content-desc=\"I am a Sukoon customer\"]");
+    private final By androidSukoonCustomerButton = AppiumBy.accessibilityId("I am a Sukoon customer");
 
     private final By iosSukoonCustomerButton = AppiumBy
             .xpath("//XCUIElementTypeButton[@name=\"customer-type-selection-buttons-sukoon-customer\"]");
 
     // Back Button
-    private final By backButtonAndroid = AppiumBy.xpath(
-            "//android.widget.Button[@content-desc=\"Go back\"]/com.horcrux.svg.SvgView/com.horcrux.svg.GroupView/com.horcrux.svg.PathView");
+    private final By backButtonAndroid = AppiumBy.accessibilityId("Go back");
     private final By backButtonIos = AppiumBy.accessibilityId("primary-header-left-button");
 
     // Welcome Title
@@ -88,7 +85,7 @@ public class WelcomePage extends BasePage {
             .xpath("//XCUIElementTypeOther[@name='sign-in-title'][@label='WELCOME']");
 
     // Animated Image/Illustration
-    private final By animatedImageAndroid = AppiumBy.xpath("//com.horcrux.svg.SvgView");
+    private final By animatedImageAndroid = AppiumBy.accessibilityId("Customer illustration");
     private final By animatedImageIos = AppiumBy.xpath("//XCUIElementTypeImage[@name='Customer illustration']");
 
     // Subtitle Text
