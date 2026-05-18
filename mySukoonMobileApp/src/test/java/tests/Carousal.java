@@ -4,10 +4,11 @@ import framework.pages.HomePage;
 import framework.pages.WelcomePage;
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
+import framework.model.BaselineType;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
@@ -23,11 +24,11 @@ public class Carousal extends BaseVisualTest {
                 // true,
                 // "Design team approved",
                 // "carousalOneAndroid", "carousalOneIos");
-                assertVisualMatch(
-                                "carousalOneAndroid", "carousalOneIos");
+                assertVisualMatch("onboardingCarousal1Android", "onboardingCarousal1Ios");
+                //assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android", "onboardingCarousal1Ios");
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Two")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
@@ -35,16 +36,16 @@ public class Carousal extends BaseVisualTest {
                 WelcomePage welcomePage = new WelcomePage(
                                 getDriver());
 
-                welcomePage.staticWait(8);
+                welcomePage.staticWait(7);
 
                 // Standard visual validation
 
                 assertVisualMatch(
-                                "carousalTwoAndroid", "carousalTwoIos");
+                                "onboardingCarousal2Android", "onboardingCarousal2Ios");
 
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Three")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Three")
         public void carousalThree() throws Exception {
 
                 // Normal flow
@@ -52,12 +53,12 @@ public class Carousal extends BaseVisualTest {
                 WelcomePage welcomePage = new WelcomePage(
                                 getDriver());
 
-                welcomePage.staticWait(12);
+                welcomePage.staticWait(13);
 
                 // Standard visual validation
 
                 assertVisualMatch(
-                                "carousalThreeAndroid", "carousalThreeIos");
+                                "onboardingCarousal3Android", "onboardingCarousal3Ios");
 
                 // Future examples
 

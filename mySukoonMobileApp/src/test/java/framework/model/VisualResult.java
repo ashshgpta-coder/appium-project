@@ -6,9 +6,9 @@ public class VisualResult {
 
     private final String actualPath;
 
-    private final String croppedPath;
+    private final String croppedActualPath;
 
-    private final String normalizedPath;
+    private final String comparisonBaselinePath;
 
     private final String diffPath;
 
@@ -17,8 +17,8 @@ public class VisualResult {
     public VisualResult(
             String baselinePath,
             String actualPath,
-            String croppedPath,
-            String normalizedPath,
+            String croppedActualPath,
+            String comparisonBaselinePath,
             String diffPath,
             double mismatchPercentage) {
 
@@ -26,9 +26,9 @@ public class VisualResult {
 
         this.actualPath = actualPath;
 
-        this.croppedPath = croppedPath;
+        this.croppedActualPath = croppedActualPath;
 
-        this.normalizedPath = normalizedPath;
+        this.comparisonBaselinePath = comparisonBaselinePath;
 
         this.diffPath = diffPath;
 
@@ -43,13 +43,14 @@ public class VisualResult {
         return actualPath;
     }
 
-    public String getCroppedPath() {
-        return croppedPath;
+    public String getCroppedActualPath() {
+        return croppedActualPath;
     }
 
-    public String getNormalizedPath() {
-        return normalizedPath;
-    }
+   public String getComparisonBaselinePath() {
+ 
+    return comparisonBaselinePath;
+}
 
     public String getDiffPath() {
         return diffPath;
