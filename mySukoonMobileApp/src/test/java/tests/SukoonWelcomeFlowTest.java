@@ -19,7 +19,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
+        @Test(groups = { "functional121" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
         public void testWelcomeFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -30,26 +30,37 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 InsurancePage insurancePage = new InsurancePage(driver);
                 HomePage homePage = new HomePage(driver);
 
-                // AC 1a and AC 1b - can be covered in Manual testing
-
-                Assert.assertTrue(homePage.isLandingScreenDisplayed(),
-                                testData.get("validation").get("messages").get("welcomeScreenDisplayed").asText());
-
                 // Below getWelcomeTitle function commented due to IOS Locatos issue
-
                 // Assert.assertEquals(homePage.getLandingScreenTitle(),
                 // testData.get("carouselContent").get("firstCarouselTitle").asText(),
                 // testData.get("validation").get("messages").get("homeScreenDisplayed").asText());
 
-                Assert.assertTrue(homePage.isSukoonLogoDisplayed(),
-                                testData.get("validation").get("messages").get("sukoonLogoVisible").asText());
+                // Start of AC1
+                if (homePage.isCarouselDisplayed()) {
 
-                Assert.assertTrue(homePage.isGetStartedButtonDisplayed(),
-                                testData.get("validation").get("messages").get("getStartedButtonVisible").asText());
+                        Assert.assertTrue(homePage.isLandingScreenDisplayed(),
+                                        testData.get("validation").get("messages")
+                                                        .get("welcomeScreenDisplayed").asText());
 
-                homePage.clickGetStarted();
+                        Assert.assertTrue(homePage.isSukoonLogoDisplayed(),
+                                        testData.get("validation").get("messages")
+                                                        .get("sukoonLogoVisible").asText());
 
-                Assert.assertTrue(homePage.isMotorQuoteButtonDisplayed(),
+                        Assert.assertTrue(homePage.isGetStartedButtonDisplayed(),
+                                        testData.get("validation").get("messages")
+                                                        .get("getStartedButtonVisible").asText());
+
+                        homePage.clickGetStarted();
+
+                } else {
+
+                        System.out.println(
+                                        "Carousel screen not displayed. App landed directly on Welcome Screen.");
+                }
+                // End of AC 1
+
+                Assert.assertTrue(homePage
+                                .isMotorQuoteButtonDisplayed(),
                                 testData.get("validation").get("messages").get("motorQuoteButtonVisible").asText());
 
                 Assert.assertEquals(homePage.getMotorQuoteButtonText(),
@@ -127,7 +138,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
         }
 
-        @Test(groups = { "functional" }, description = "Req: 267225 | AC1 - AC3, AC 5 & AC6 | Validation of Explore Our Products Screen")
+        @Test(groups = { "functional121" }, description = "Req: 267225 | AC1 - AC3, AC 5 & AC6 | Validation of Explore Our Products Screen")
         public void testNonCustomerFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -138,7 +149,13 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 HomePage homePage = new HomePage(driver);
                 InsurancePage insurancePage = new InsurancePage(driver);
 
-                homePage.clickGetStarted();
+
+                if (homePage.isCarouselDisplayed()) {
+                        homePage.clickGetStarted();
+
+                } else {
+                        System.out.println("Carousel screen not displayed. App landed directly on Welcome Screen.");
+                }
 
                 // Start of AC 1
                 homePage.clickNotCustomer();

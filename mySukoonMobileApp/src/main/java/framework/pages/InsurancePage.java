@@ -2,16 +2,17 @@ package framework.pages;
 
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.AppiumBy;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.openqa.selenium.By;
 import framework.base.BasePage;
 import framework.driver.DriverManager;
 import framework.utils.LoggerUtils;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.Point;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 import browserstack.shaded.com.google.common.collect.ImmutableMap;
 
@@ -29,23 +30,20 @@ public class InsurancePage extends BasePage {
     // ANDROID LOCATORS
     // ================================
 
-    private By androidScreenTitle = AppiumBy
-            .xpath("//android.widget.TextView[contains(@resource-id,'ProductCatalogScreen-main-title')]");
+    // private By androidScreenTitle = AppiumBy
+    // .xpath("//android.widget.TextView[contains(@resource-id,'ProductCatalogScreen-main-title')]");
 
-    private By androidMotorTile = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Product card: Motor\"]");
+    private By androidProductExploreScreenTitle = AppiumBy.androidUIAutomator(
+            "new UiSelector().textContains(\"START YOUR JOURNEY\")");
 
-    private By androidTravelTile = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Product card: Travel\"]");
+    private By androidMotorTile = AppiumBy.accessibilityId("Product card: Motor");
+    private By androidTravelTile = AppiumBy.accessibilityId("Product card: Travel");
+    private By androidHealthTile = AppiumBy.accessibilityId("Product card: Health");
+    private By androidHomeTile = AppiumBy.accessibilityId("Product card: Home");
+    private By androidLifeTile = AppiumBy.accessibilityId("Product card: Life");
+    private By androidPersonalAccidentTile = AppiumBy.accessibilityId("Product card: Personal accident");
 
-    private By androidHealthTile = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Product card: Health\"]");
-
-    private By androidHomeTile = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Product card: Home\"]");
-
-    private By androidLifeTile = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Product card: Life\"]");
-
-    private By androidPersonalAccidentTile = AppiumBy
-            .xpath("//android.widget.Button[@content-desc=\"Product card: Personal accident\"]");
-
-    private By androidBackButton = AppiumBy.xpath("//android.widget.Button[@content-desc=\"Go back\"]");
+    private By androidBackButton = AppiumBy.accessibilityId("Go back");
 
     // ANDROID PROMOTIONAL OFFER LOCATORS
     private By androidMotorOffer = AppiumBy.xpath(
@@ -80,43 +78,30 @@ public class InsurancePage extends BasePage {
     // IOS LOCATORS
     // ================================
 
-    private By iosScreenTitle = AppiumBy.accessibilityId("START YOUR JOURNEY WITH SUKOON");
+    private By iosProductExploreScreenTitle = AppiumBy.iOSNsPredicateString("label CONTAINS 'START YOUR JOURNEY'");
 
     private By iosMotorTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-motor-insurance");
-
     private By iosTravelTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-travel-insurance");
-
     private By iosHealthTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-health-insurance");
-
     private By iosHomeTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-home-insurance");
-
     private By iosLifeTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-life-insurance");
-
     private By iosPersonalAccidentTile = AppiumBy.accessibilityId("ProductCatalogScreen-product-personal-accident");
-
     private By iosBackButton = AppiumBy.accessibilityId("primary-header-left-button");
 
     // IOS PROMOTIONAL OFFER LOCATORS
-    private By iosMotorOffer = AppiumBy.xpath(
-            "//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-motor-insurance-banner']");
-
-    private By iosTravelOffer = AppiumBy.xpath(
-            "//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-travel-insurance-banner']");
-
-    private By iosHomeOffer = AppiumBy.xpath(
-            "//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-home-insurance-banner']");
+    private By iosMotorOffer = AppiumBy
+            .xpath("//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-motor-insurance-banner']");
+    private By iosTravelOffer = AppiumBy
+            .xpath("//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-travel-insurance-banner']");
+    private By iosHomeOffer = AppiumBy
+            .xpath("//XCUIElementTypeStaticText[@name='ProductCatalogScreen-product-home-insurance-banner']");
 
     // IOS ARROW CTA LOCATORS - PLACEHOLDER LOCATORS
     private By iosMotorArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_MOTOR_ARROW");
-
     private By iosTravelArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_TRAVEL_ARROW");
-
     private By iosHealthArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_HEALTH_ARROW");
-
     private By iosHomeArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_HOME_ARROW");
-
     private By iosLifeArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_LIFE_ARROW");
-
     private By iosPersonalAccidentArrowCTA = AppiumBy.accessibilityId("//PLACEHOLDER_IOS_PERSONAL_ARROW");
 
     // ================================
@@ -124,11 +109,32 @@ public class InsurancePage extends BasePage {
     // ================================
 
     public boolean isScreenTitleDisplayed() {
-        return isDisplayed(androidScreenTitle, iosScreenTitle);
+
+        try {
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+            String platform = driver.getCapabilities().getPlatformName().toString();
+
+            if (platform.equalsIgnoreCase("android")) {
+
+                wait.until(ExpectedConditions.visibilityOfElementLocated(androidProductExploreScreenTitle));
+
+            } else {
+
+                wait.until(ExpectedConditions.visibilityOfElementLocated(iosProductExploreScreenTitle));
+            }
+
+            return isDisplayed(androidProductExploreScreenTitle,iosProductExploreScreenTitle);
+
+        } catch (Exception e) {
+
+            return false;
+        }
     }
 
     public String getScreenTitleText() {
-        return getText(androidScreenTitle, iosScreenTitle);
+        return getText(androidProductExploreScreenTitle, iosProductExploreScreenTitle);
     }
 
     public boolean isMotorTileDisplayed() {
@@ -307,7 +313,7 @@ public class InsurancePage extends BasePage {
     }
 
     public String getScreenTitle() {
-        return getText(androidScreenTitle, iosScreenTitle);
+        return getText(androidProductExploreScreenTitle, iosProductExploreScreenTitle);
     }
 
     // ================================
@@ -367,17 +373,11 @@ public class InsurancePage extends BasePage {
         try {
 
             boolean motor = isElementDisplayedWithScroll(androidMotorArrowCTA, iosMotorArrowCTA, "Motor");
-
             boolean travel = isElementDisplayedWithScroll(androidTravelArrowCTA, iosTravelArrowCTA, "Travel");
-
             boolean health = isElementDisplayedWithScroll(androidHealthArrowCTA, iosHealthArrowCTA, "Health");
-
             boolean home = isElementDisplayedWithScroll(androidHomeArrowCTA, iosHomeArrowCTA, "Home");
-
             boolean life = isElementDisplayedWithScroll(androidLifeArrowCTA, iosLifeArrowCTA, "Life");
-
-            boolean personal = isElementDisplayedWithScroll(androidPersonalAccidentArrowCTA,
-                    iosPersonalAccidentArrowCTA, "Personal");
+            boolean personal = isElementDisplayedWithScroll(androidPersonalAccidentArrowCTA,iosPersonalAccidentArrowCTA, "Personal");
 
             return motor &&
                     travel &&
@@ -522,10 +522,8 @@ public class InsurancePage extends BasePage {
 
             Point motor = find(androidMotorTile, iosMotorTile).getLocation();
             Point travel = find(androidTravelTile, iosTravelTile).getLocation();
-
             Point health = find(androidHealthTile, iosHealthTile).getLocation();
             Point home = find(androidHomeTile, iosHomeTile).getLocation();
-
             Point life = find(androidLifeTile, iosLifeTile).getLocation();
             Point personalAccident = find(androidPersonalAccidentTile, iosPersonalAccidentTile).getLocation();
 
@@ -533,9 +531,7 @@ public class InsurancePage extends BasePage {
 
             // Same row validation
             boolean row1 = Math.abs(motor.getY() - travel.getY()) <= tolerance;
-
             boolean row2 = Math.abs(health.getY() - home.getY()) <= tolerance;
-
             boolean row3 = Math.abs(life.getY() - personalAccident.getY()) <= tolerance;
 
             // Left column validation
