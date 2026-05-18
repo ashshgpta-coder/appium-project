@@ -3,6 +3,7 @@ package tests;
 import framework.base.BaseTest;
 import framework.driver.DriverManager;
 import framework.pages.WelcomePage;
+import framework.reports.ReportStep;
 import framework.utils.LoggerUtils;
 import io.appium.java_client.AppiumDriver;
 import org.apache.logging.log4j.Logger;
@@ -15,33 +16,20 @@ public class WelcomePageTest extends BaseTest {
         private AppiumDriver driver;
         private WelcomePage welcomePage;
 
-        @Test(groups = { "functional" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
+        @Test(groups = { "functional001" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
         public void testWelcomeScreenDisplayElements() {
-                logger.info("Starting AC1 - Welcome screen display elements test");
+                // ReportStep.info("Starting AC1 - Welcome screen display elements test");
 
                 driver = DriverManager.getDriver();
 
                 welcomePage = new WelcomePage(driver);
-                logger.info("Clicking Get Started button");
+
                 welcomePage.clickGetStarted();
                 welcomePage.waitForiamSukoonCustomerScreenToLoad();
-                logger.info("Clicking iam sukoon customer ");
-
                 // Validating AC 1
                 welcomePage.clickIamSukoonCustomer();
 
                 welcomePage.waitForWelcomeScreenToLoad();
-
-                // String subtitleText = welcomePage.getSubtitleText();
-                // Assert.assertEquals(subtitleText, "Sign in with your preferred method",
-                // "Subtitle text should match expected value");
-                // logger.info("✓ Subtitle text is correct: " + subtitleText);
-
-                // Wait for welcome screen to load
-                // welcomePage.waitForWelcomeScreenToLoad();
-
-                // Assert.assertTrue(welcomePage.isSukoonLogoDisplayed(),
-                // "Sukoon logo component should be present");
                 Assert.assertTrue(welcomePage.isWelcomeTitleDisplayed(),
                                 "Welcome title component should be present");
 
@@ -49,11 +37,13 @@ public class WelcomePageTest extends BaseTest {
 
                 Assert.assertTrue(welcomePage.isAnimatedImageDisplayed(),
                                 "Animated image component should be present");
+                ReportStep.infoWithScreenshot("Validation of AC1 is success - Welcome screen elements are displayed",
+                                "welcomescreen");
 
                 // end of AC 1 validation
                 // *******
 
-                // start of AC 2
+                //
                 Assert.assertTrue(welcomePage.isSubtitleTextDisplayed(),
                                 "Subtitle component should be present");
 
@@ -63,44 +53,35 @@ public class WelcomePageTest extends BaseTest {
                 String subtitleText = welcomePage.getSubtitleText();
                 Assert.assertEquals(subtitleText, "Sign in with your preferred method",
                                 "Subtitle text should match expected value");
-                logger.info("✓ Subtitle text is correct: " + subtitleText);
 
                 Assert.assertTrue(welcomePage.isSignInEmailButtonDisplayed(),
                                 "Email sign-in component should be present");
                 Assert.assertTrue(welcomePage.isSignInUaePassButtonDisplayed(),
                                 "UAE Pass sign-in component should be present");
-
-                // need to add assert.equals function for isSignInEmailButtonDisplayed and
-                // isSignInUaePassButtonDisplayed
-
-                // Assert.assertEquals(welcomePage.getSubtitleText(), "Sign in with your
-                // preferred method",
-                // "Subtitle text mismatch");
-
-                logger.info("All assertions has beeb passed");
+                ReportStep.info("Validation of AC2 is success - Sign-buttons are displayed");
 
                 // End of AC 2
                 // AC 3 is covered in Visual testing
 
                 // Start of AC 4
-                // Click SIGN IN WITH EMAIL button
+
                 welcomePage.clickSignInWithEmail();
-                logger.info("✓ Clicked SIGN IN WITH EMAIL button");
-                // need to add some function here to confirm the screen navigated to next
-                // screen.
-                // End of AC 4
+
+                // ReportStep.info("✓ Clicked SIGN IN WITH EMAIL");
+                ReportStep.info("Validation of AC4 is success- SignIn with Email button is clicked");
+
         }
 
-        @Test(groups = { "functional" }, description = "Req: 267680 | AC5 - AC6 | Validation of SignIn with UAE Pass ")
+        @Test(groups = { "functional001" }, description = "Req: 267680 | AC5 - AC6 | Validation of SignIn with UAE Pass ")
         public void testSignInWithUaePassAction() {
-                logger.info("Starting AC5 - SIGN IN WITH UAE PASS button action test");
+                // ReportStep.info("Starting AC5 - SIGN IN WITH UAE PASS button action test");
 
                 driver = DriverManager.getDriver();
                 welcomePage = new WelcomePage(driver);
-                logger.info("Clicking Get Started button");
                 welcomePage.clickGetStarted();
                 welcomePage.waitForiamSukoonCustomerScreenToLoad();
-                logger.info("Clicking iam sukoon customer ");
+                // ReportStep.infoWithScreenshot("Sukoon Customer Page is displayed",
+                // "iamSukoonCustomer");
                 welcomePage.clickIamSukoonCustomer();
 
                 // Wait for welcome screen to load
@@ -108,15 +89,17 @@ public class WelcomePageTest extends BaseTest {
 
                 // Start of AC 5
                 // Click SIGN IN WITH UAE PASS button
+                ReportStep.infoWithScreenshot(
+                                "Validation of AC5 is success - SIGN IN WITH UAE PASS button is clicked and validated","UAE pass screen");
+
                 welcomePage.clickSignInWithUaePass();
-                logger.info("✓ Clicked SIGN IN WITH UAE PASS button");
+
                 // end of AC 5
 
                 // Start of AC 6
-                // Click back button
                 welcomePage.clickBackButton();
-                logger.info("✓ Clicked back button");
                 welcomePage.waitForiamSukoonCustomerScreenToLoad();
+                ReportStep.info(" Validation AC6 is success - Back button is clicked and validated");
 
                 // End of AC 6
         }

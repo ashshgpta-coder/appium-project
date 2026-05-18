@@ -55,15 +55,12 @@ public class CarousalScreenPage extends BasePage {
             "//android.widget.ImageView[@content-desc=\"Illustration showing product recommendations\"]/com.horcrux.svg.SvgView/com.horcrux.svg.GroupView/com.horcrux.svg.GroupView");
 
     // Carousel indicator and dots
-    private By carouselIndicatorAndroid = AppiumBy.accessibilityId("Slide 1 of 3");
-    private By indicatorDot0Android = AppiumBy.accessibilityId("Active slide");
-    private By indicatorDot1Android = By
-            .xpath("//android.view.View[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator-Dot-1\"]");
-    private By indicatorDot2Android = By
-            .xpath("//android.view.View[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator-Dot-2\"]");
-
+    private By carouselIndicatorAndroid = AppiumBy.xpath("//android.view.ViewGroup[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator\"]");
+    private By indicatorDot0Android = AppiumBy.xpath("//android.view.ViewGroup[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator-Dot-0\"]");
+    private By indicatorDot1Android = AppiumBy.xpath("//android.view.ViewGroup[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator-Dot-1\"]");
+    private By indicatorDot2Android = AppiumBy.xpath("//android.view.ViewGroup[@resource-id=\"OnboardingCarouselScreen-Carousel-Indicator-Dot-2\"]");
     // Get Started button
-    private By getStartedButtonAndroid = AppiumBy.accessibilityId("GET STARTED");
+    private By getStartedButtonAndroid =AppiumBy.xpath("//android.widget.Button[@content-desc=\"Get Started\"]");
     private By getStartedButtonTextAndroid = By.id("OnboardingCarouselScreen-GetStartedButton-text");
 
     // Home page elements (after Get Started navigation)
@@ -99,9 +96,11 @@ public class CarousalScreenPage extends BasePage {
             .accessibilityId("customer-type-selection-buttons-sukoon-customer-text");
 
     // Legacy locators for backward compatibility
-    public By firstScreen = AppiumBy.accessibilityId("MANAGE YOUR POLICIES INSTANTLY");
-    public By secondScreen = AppiumBy.accessibilityId("TRACK YOUR CLAIMS EFFORTLESSLY");
-    public By thirdScreen = AppiumBy.accessibilityId("EXPLORE RECOMMENDED PRODUCTS");
+    public By firstSlideTitleIOS = AppiumBy.accessibilityId("MANAGE YOUR POLICIES INSTANTLY");
+    public By secondSlideTitleIOS = AppiumBy.accessibilityId("TRACK YOUR CLAIMS EFFORTLESSLY");
+    public By thirdSlideTitleIOS = AppiumBy.accessibilityId("EXPLORE RECOMMENDED PRODUCTS");
+
+    public By getFirstSlideDecsrpitonIOS=AppiumBy.accessibilityId("MANAGE YOUR POLICIES INSTANTLY");
 
     // ================================
     // VALIDATION METHODS
@@ -149,8 +148,7 @@ public class CarousalScreenPage extends BasePage {
      */
     public String getFirstSlideTitle() {
         try {
-            return getText(firstSlideTitleAndroid,
-                    AppiumBy.xpath("//XCUIElementTypeStaticText[contains(@value,'MANAGE YOUR POLICIES INSTANTLY')]"));
+            return getText(firstSlideTitleAndroid,firstSlideTitleIOS);
         } catch (Exception e) {
             // Fallback to page source check
             if (pageSourceContains("MANAGE YOUR POLICIES INSTANTLY")) {
@@ -165,8 +163,7 @@ public class CarousalScreenPage extends BasePage {
      */
     public String getFirstSlideDescription() {
         try {
-            return getText(firstSlideDescriptionAndroid,
-                    By.id("OnboardingCarouselScreen-Carousel-Slide-0-Description"));
+            return getText(firstSlideDescriptionAndroid,getFirstSlideDecsrpitonIOS);
         } catch (Exception e) {
             return "";
         }
