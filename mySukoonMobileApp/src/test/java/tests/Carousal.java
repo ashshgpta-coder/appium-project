@@ -1,47 +1,36 @@
 package tests;
 
+import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
-import framework.pages.WelcomePage;
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
-import framework.model.BaselineType;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visualdebug1" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
                 // Normal flow
-
-                WelcomePage welcomePage = new WelcomePage(
-                                getDriver());
-
-                welcomePage.staticWait(3);
+                CarousalScreenPage carousalScreenPage = new CarousalScreenPage(getDriver());
+                carousalScreenPage.waitForSlideTransition();
 
                 // Standard visual validation
-                // assertVisualMatch(
-                // true,
-                // "Design team approved",
-                // "carousalOneAndroid", "carousalOneIos");
+                // assertVisualMatch(true,"Design team approved","carousalOneAndroid","carousalOneIos");
+
                 assertVisualMatch("onboardingCarousal1Android", "onboardingCarousal1Ios");
-                //assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android", "onboardingCarousal1Ios");
+                // assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android","onboardingCarousal1Ios");
         }
 
         @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
-
-                WelcomePage welcomePage = new WelcomePage(
-                                getDriver());
-
-                welcomePage.staticWait(7);
-
+                CarousalScreenPage carousalScreenPage = new CarousalScreenPage(getDriver());
+                carousalScreenPage.waitForAutoScrollTransition();
                 // Standard visual validation
 
-                assertVisualMatch(
-                                "onboardingCarousal2Android", "onboardingCarousal2Ios");
+                assertVisualMatch("onboardingCarousal2Android", "onboardingCarousal2Ios");
 
         }
 
@@ -49,16 +38,12 @@ public class Carousal extends BaseVisualTest {
         public void carousalThree() throws Exception {
 
                 // Normal flow
-
-                WelcomePage welcomePage = new WelcomePage(
-                                getDriver());
-
-                welcomePage.staticWait(13);
-
+                CarousalScreenPage carousalScreenPage = new CarousalScreenPage(getDriver());
+                carousalScreenPage.waitForAutoScrollTransition();
+                carousalScreenPage.waitForAutoScrollTransition();
                 // Standard visual validation
 
-                assertVisualMatch(
-                                "onboardingCarousal3Android", "onboardingCarousal3Ios");
+                assertVisualMatch("onboardingCarousal3Android", "onboardingCarousal3Ios");
 
                 // Future examples
 
@@ -96,8 +81,7 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch(
-                                "WelcomeScreenAndroid", "WelcomeScreenIos");
+                assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
         }
 
         @Test(groups = { "visual" }, description = "Sign-In Welcome Screen")
@@ -111,8 +95,7 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForWelcomeScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch(
-                                "SignIn_WelcomeAndroid", "SignIn_WelcomeIos");
+                assertVisualMatch("SignIn_WelcomeAndroid", "SignIn_WelcomeIos");
         }
 
         @Test(groups = { "visual" }, description = "Explore Products Screen")
@@ -124,10 +107,9 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
                 homePage.clickNotCustomer();
                 homePage.waitForExploreProductScreenToLoad();
-            
+
                 // Standard visual validation
-                assertVisualMatch(
-                                "ExploreProductsAndroid", "ExploreProductsIos");
+                assertVisualMatch("ExploreProductsAndroid", "ExploreProductsIos");
         }
 }
 
