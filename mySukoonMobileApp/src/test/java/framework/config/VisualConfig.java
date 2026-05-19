@@ -38,7 +38,7 @@ public class VisualConfig {
 
     public static final int ACTUAL_TOP_CROP_ANDROID = 85;
 
-    public static final int ACTUAL_BOTTOM_CROP_ANDROID = 130;
+    public static final int ACTUAL_BOTTOM_CROP_ANDROID = 135;
 
     // iOS
 
