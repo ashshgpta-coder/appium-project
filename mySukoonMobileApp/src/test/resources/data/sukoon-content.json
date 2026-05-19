@@ -105,8 +105,35 @@
       "brandedIllustration": "Sukoon branded illustration should be displayed",
       "toColoumnGridProducts": "Product cards should be displayed in two-column grid layout",
       "arrowCTADisplayed": "Arrow CTA should be displayed in all product cards",
-      "validatePromotionalOffers": "Promotional offers validation failed"
+      "validatePromotionalOffers": "Promotional offers validation failed",
+      "roadsideAssistanceTitleDisplayed": "Roadside Assistance title should be displayed",
+      "descriptionDisplayed": "Description should be displayed",
+      "uaeCardDisplayed": "UAE card should be displayed",
+      "outsideUaeCardDisplayed": "Outside UAE card should be displayed",
+      "bothCardsClickable": "Both cards should be clickable",
+      "nativeDialerOpened": "Native dialer should be opened",
+      "numberPrePopulated": "Phone number should be pre-populated in dialer",
+      "loaderDisplayed": "Loader should be displayed before navigation",
+      "navigationSuccessful": "Navigation to Roadside Assistance screen should be successful"
     }
+  },
+
+  "roadsideAssistance": {
+    "title": "Roadside Assistance",
+    "description": "For any emergency roadside assistance, please call",
+    "uaeCard": {
+      "label": "UAE : 8006565",
+      "number": "8006565",
+      "accessibilityLabel": "Call UAE roadside assistance at 8 0 0 6 5 6 5"
+    },
+    "outsideUaeCard": {
+      "label": "OUTSIDE UAE : +971 4 387 6649",
+      "number": "+971 4 387 6649",
+      "accessibilityLabel": "Call international roadside assistance at +971 4 387 6649"
+    }
+  },
+  "quickLinks": {
+    "roadsideAssistance": "Roadside\nAssistance"
   },
   "testData": {
     "scenarios": {
