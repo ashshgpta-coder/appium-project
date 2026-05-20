@@ -111,6 +111,11 @@ public class BrowserStackFAQNavigationTest extends BaseTest {
                 "Browse FAQs"
         );
         Thread.sleep(8000);
+         Assert.assertTrue(
+                supportPage.webViewScreenDisplayed(),
+                "webViewScreen not displayed"
+        );
+        
 
         
         supportPage.navigateBack();
