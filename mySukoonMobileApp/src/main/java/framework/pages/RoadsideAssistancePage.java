@@ -83,9 +83,37 @@ public class RoadsideAssistancePage extends BasePage {
 
     private By iosDialerCancelButton = AppiumBy.accessibilityId("Cancel");
 
+    private By iosDialerUaeCallButton =
+        AppiumBy.accessibilityId("Call 8006565");
+
+    private By iosDialerOutsideUaeCallButton =
+        AppiumBy.accessibilityId("Call +971 4 387 6649");
+
     // ================================
     // VALIDATIONS
     // ================================
+
+    public boolean isIosDialerPopupDisplayed() {
+
+    String platform = driver.getCapabilities().getPlatformName().name();
+
+    if (platform.equalsIgnoreCase("ios")) {
+
+        return isDisplayed(androidBottomSheetTitle, iosDialerCancelButton);
+        }
+
+        return true;
+    }
+
+    public boolean isUaeDialerNumberDisplayed() {
+
+        return isDisplayed(androidBottomSheetTitle, iosDialerUaeCallButton);
+    }
+
+    public boolean isOutsideUaeDialerNumberDisplayed() {
+
+    return isDisplayed(androidBottomSheetTitle, iosDialerOutsideUaeCallButton);
+    }
 
     public void clickRoadsideAssistanceQuickLink() {
         click(androidQuickLink1, iosQuickLink1);
@@ -172,6 +200,11 @@ public class RoadsideAssistancePage extends BasePage {
         click(androidUaeButton, iosUaeButton);
     }
 
+    //click on call UAE number button from native dialler popup
+    public void clickuaeNumber(){
+        click(androidBottomSheetTitle, iosDialerUaeCallButton);
+    }
+
     /**
      * Clicks on Outside UAE call button
      */
@@ -179,11 +212,14 @@ public class RoadsideAssistancePage extends BasePage {
         click(androidOutsideUaeButton, iosOutsideUaeButton);
     }
 
+        //click on call OutSide UAE number button from native dialler popup
+     public void clickOutsideuaeNumber() {
+        click(androidBottomSheetTitle, iosDialerOutsideUaeCallButton);
+    }
+
     public void clickCloseButton() {
         click(androidCloseButton, iosCloseButton);
     }
-
-    
 
     public void closeIosDialer() {
         driver.findElement(iosCloseButtoncancel).click();
@@ -202,19 +238,8 @@ public class RoadsideAssistancePage extends BasePage {
         return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
     }
 
-    /**
-     * Click UAE call button and wait explicitly for 2 seconds
-     * 
-     * @return RoadsideAssistancePage instance for method chaining
-     */
-    public RoadsideAssistancePage clickUaeButtonAndWaitForDialer() {
-        clickUaeButton();
-        try {
-            Thread.sleep(2000); // 2 seconds wait
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-        return this;
+    public void WaitForDialer() throws InterruptedException {
+            Thread.sleep(1000);  
     }
 
     public void iosoutsideUaeButtoncall() {
@@ -231,9 +256,41 @@ public class RoadsideAssistancePage extends BasePage {
 
             driver.navigate().back();
 
-        } else {
+        } 
+        // else {
 
-            driver.findElement(iosDialerCancelButton).click();
+        //     driver.findElement(iosDialerCancelButton).click();
+
+        // }
+    }
+
+    public void waitForUaeDialerPopup() throws InterruptedException {
+
+        String platform = driver.getCapabilities()
+            .getPlatformName()
+            .name();
+
+        if (platform.equalsIgnoreCase("ios")) {
+
+        waitUtils.waitForVisibility(iosDialerUaeCallButton);
+        }
+        else{ this.WaitForDialer();
+
+        }
+    }
+
+    public void waitForOutsideUaeDialerPopup() throws InterruptedException {
+
+        String platform = driver.getCapabilities()
+            .getPlatformName()
+            .name();
+
+        if (platform.equalsIgnoreCase("ios")) {
+
+        waitUtils.waitForVisibility(iosDialerOutsideUaeCallButton);
+        }
+        else{
+            this.WaitForDialer();
         }
     }
 

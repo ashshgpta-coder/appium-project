@@ -53,6 +53,7 @@ public class RoadsideAssistanceTest extends BaseTest {
 ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Options are visible");
                     
                 roadsidePage.clickRoadsideAssistanceQuickLink();
+                roadsidePage.waitForRoadsideAssistanceScreenToLoad();
 
                 ReportStep.infoWithScreenshot("Navigated to Roadside Assistance screen", "roadsideAssistanceScreen");
 
@@ -63,14 +64,14 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
 
                 Assert.assertEquals(roadsidePage.getRoadsideAssistanceTitle(),
                                 testData.get("roadsideAssistance").get("title").asText(),
-                                "Roadside Assistance title should match expected value");
+                                testData.get("validation").get("messages").get("roadsideAssistanceTitleDisplayed").asText());
 
                 // Validate description
                 Assert.assertTrue(roadsidePage.isDescriptionDisplayed(),
                                 testData.get("validation").get("messages").get("descriptionDisplayed").asText());
                 Assert.assertTrue(roadsidePage.getDescriptionText().contains(
                                 testData.get("roadsideAssistance").get("description").asText()),
-                                "Description should contain expected text");
+                                testData.get("validation").get("messages").get("descriptionDisplayed").asText());
 
                 // Validate UAE card
                 Assert.assertTrue(roadsidePage.isUaeButtonDisplayed(),
@@ -86,11 +87,32 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
 
                 ReportStep.info("All Roadside Assistance screen elements validated successfully");
                 
+                Assert.assertEquals(roadsidePage.getUaeButtonText(),
+                testData.get("roadsideAssistance").get("uaeCard").get("label").asText(),
+                                testData.get("validation").get("messages").get("uaeCardDisplayed").asText());
+
                 // AC 2 will be covered in Visual test
                 roadsidePage.clickUaeButton();
 
-                Thread.sleep(400);
-                ReportStep.infoWithScreenshot("AC 3: Native dialer opened for UAE number with Pre-filled", "uaeDialer");
+                roadsidePage.waitForUaeDialerPopup();
+
+                ReportStep.infoWithScreenshot("IOS Dialler popup is visible for UAE and validated successfully", "uaeDialer");
+
+                        String platform = driver.getCapabilities().getPlatformName().name();
+
+                if(platform.equalsIgnoreCase("ios")) {
+
+                        Assert.assertTrue(roadsidePage.isIosDialerPopupDisplayed(),
+                        testData.get("validation").get("messages").get("nativeDialerOpened").asText());
+
+                        Assert.assertTrue(roadsidePage.isUaeDialerNumberDisplayed(),
+                        testData.get("validation").get("messages").get("nativeDialerOpened").asText());
+
+                        ReportStep.info("IOS dialler with UAE number is displayed");
+
+                        roadsidePage.clickuaeNumber();
+                        ReportStep.info("clicked on 'Call UAE Number'");
+                }
 
                 roadsidePage.closeNativeDialer();
                 ReportStep.info("Native Dialer has been closed");
@@ -130,17 +152,38 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
                 }
 
                 roadsidePage.clickRoadsideAssistanceQuickLink();
+                roadsidePage.waitForRoadsideAssistanceScreenToLoad();
+
                 ReportStep.infoWithScreenshot("Navigated to Roadside Assistance screen", "roadsideAssistanceScreen");
 
                 // Validate title
                 Assert.assertTrue(roadsidePage.isRoadsideAssistanceTitleDisplayed(),
                                 testData.get("validation").get("messages").get("roadsideAssistanceTitleDisplayed").asText());
 
-                roadsidePage.waitForRoadsideAssistanceScreenToLoad();
+                Assert.assertEquals(roadsidePage.getOutsideUaeButtonText(),
+                        testData.get("roadsideAssistance").get("outsideUaeCard").get("label").asText(),
+                                testData.get("validation").get("messages").get("outsideUaeCardDisplayed").asText());
 
                 roadsidePage.clickOutsideUaeButton();
 
-                Thread.sleep(400);
+                roadsidePage.waitForOutsideUaeDialerPopup();
+
+                ReportStep.infoWithScreenshot("IOS Dialler popup is visible for Outside UAE and validated successfully", "OutsideuaeDialer");
+
+
+                String platform = driver.getCapabilities().getPlatformName().name();
+
+                if(platform.equalsIgnoreCase("ios")) {
+
+                        Assert.assertTrue(roadsidePage.isIosDialerPopupDisplayed(),testData.get("validation").get("messages").get("nativeDialerOpened").asText());
+
+                        Assert.assertTrue(roadsidePage.isOutsideUaeDialerNumberDisplayed(),testData.get("validation").get("messages").get("numberPrePopulated").asText());
+
+                        ReportStep.info("IOS dialler with Outside UAE number is displayed");
+
+                        roadsidePage.clickOutsideuaeNumber();
+                        }
+
                 ReportStep.infoWithScreenshot("AC 4: Native dialer opened for Outside UAE : +971 4 387 6649", "outsideUaeDialer");
                 
                 ReportStep.info("AC 5: Tap on Close button and user return back to Previous screen");
