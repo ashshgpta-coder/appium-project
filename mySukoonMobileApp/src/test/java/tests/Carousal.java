@@ -2,12 +2,15 @@ package tests;
 
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
+import framework.pages.RoadsideAssistancePage;
+import framework.pages.SupportPage;
+
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "visualdebug1" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
@@ -22,7 +25,7 @@ public class Carousal extends BaseVisualTest {
                 // assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android","onboardingCarousal1Ios");
         }
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Two")
+        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
@@ -34,7 +37,7 @@ public class Carousal extends BaseVisualTest {
 
         }
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Three")
+        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Three")
         public void carousalThree() throws Exception {
 
                 // Normal flow
@@ -111,6 +114,38 @@ public class Carousal extends BaseVisualTest {
                 // Standard visual validation
                 assertVisualMatch("ExploreProductsAndroid", "ExploreProductsIos");
         }
+
+        @Test(groups = { "visual" }, description = "Roadside Assistance Screen")
+        public void roadsideAssistanceScreen() throws Exception {
+
+                // Normal flow
+                HomePage homePage = new HomePage(getDriver());
+                RoadsideAssistancePage roadsidePage = new RoadsideAssistancePage(getDriver());
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+                roadsidePage.clickRoadsideAssistanceQuickLink();
+
+                // Standard visual validation
+                assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
+        }
+
+        @Test(groups = { "visual" }, description = "Find Support Screen")
+        public void findSupportScreen() throws Exception {
+
+                // Normal flow
+                HomePage homePage = new HomePage(getDriver());
+                SupportPage supportPage =new SupportPage(getDriver());
+                
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+
+                supportPage.clickFindSupport();
+                Thread.sleep(10000);
+
+                // Standard visual validation
+                assertVisualMatch("FindSupportAndroid", "FindSupportIOS");
+        }
+
 }
 
 /*
