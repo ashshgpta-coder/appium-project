@@ -10,7 +10,7 @@ import framework.base.BaseVisualTest;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
@@ -75,7 +75,7 @@ public class Carousal extends BaseVisualTest {
                  */
         }
 
-        @Test(groups = { "visual" }, description = "Welcome Screen")
+        @Test(groups = { "visualdebug" }, description = "Welcome Screen")
         public void welcomePageScreen() throws Exception {
 
                 // Normal flow
@@ -84,10 +84,10 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
+                assertVisualMatch("welcomeScreenAndroid", "welcomeScreenIos");
         }
 
-        @Test(groups = { "visual" }, description = "Sign-In Welcome Screen")
+        @Test(groups = { "visualdebug" }, description = "Sign-In Welcome Screen")
         public void signInWelcomeScreen() throws Exception {
 
                 // Normal flow
@@ -98,10 +98,10 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForWelcomeScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch("SignIn_WelcomeAndroid", "SignIn_WelcomeIos");
+                assertVisualMatch("signinWelcomeAndroid", "signinWelcomeIos");
         }
 
-        @Test(groups = { "visual" }, description = "Explore Products Screen")
+        @Test(groups = { "visualdebug" }, description = "Explore Products Screen")
         public void exploreProductsScreen() throws Exception {
 
                 // Normal flow
@@ -112,7 +112,7 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForExploreProductScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch("ExploreProductsAndroid", "ExploreProductsIos");
+                assertVisualMatch("exploreProductsAndroid", "exploreProductsIos");
         }
 
         @Test(groups = { "visual" }, description = "Roadside Assistance Screen")
