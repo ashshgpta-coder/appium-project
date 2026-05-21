@@ -6,7 +6,11 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.remote.SupportsContextSwitching;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 public class SupportPage extends BasePage {
@@ -25,7 +29,7 @@ public class SupportPage extends BasePage {
         private final By getInTouchTitleAndroid = AppiumBy.androidUIAutomator(
                         "new UiSelector().textContains(\"GET IN TOUCH\")");
 
-        private final By browseFaqsButtonAndroid = AppiumBy.xpath(
+        public final By browseFaqsButtonAndroid = AppiumBy.xpath(
                         "//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
 
         private final By faqHeaderAndroid = AppiumBy.androidUIAutomator(
@@ -38,26 +42,29 @@ public class SupportPage extends BasePage {
                         "//android.widget.Button[@content-desc=\"Website. https://www.sukoon.com\"]/android.view.ViewGroup");
 
         private final By webViewAndroid = AppiumBy.accessibilityId(
-                "Frequently asked questions web view"
-        );
-        //AppiumBy.id("find-support-faq-webview");
+                        "Frequently asked questions web view");
+        // AppiumBy.id("find-support-faq-webview");
 
         // Contact Options - Android
-        private final By callUaeTollFreeAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CALL_UAE_TOLL_FREE");
-        private final By callOutsideUaeTollFreeAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CALL_OUTSIDE_UAE_TOLL_FREE");
-        private final By chatWithUsAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CHAT_WITH_US");
-        private final By emailAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_EMAIL");
-        
+        private final By callUaeTollFreeAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Call UAE Toll Free. 800 SUKOON (785666)\"]/android.view.ViewGroup");
+        private final By callOutsideUaeTollFreeAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Call Outside UAE Toll Free. +971 4 230 2599\"]/android.view.ViewGroup");
+        private final By chatWithUsAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Chat With Us. Mon - Fri 8:30am - 8pm\"]/android.view.ViewGroup");
+        private final By emailAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Email. service@sukoon.com\"]/android.view.ViewGroup");
+
         // Working Hours - Android
-        private final By workingHoursTextAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_WORKING_HOURS");
-        
+        private final By workingHoursTextAndroid = AppiumBy.xpath(
+                        "//android.widget.TextView[@text=\"Our working hours are 8:00 AM to 8:00 PM Monday to Friday and 8:00 AM to 5:00 PM on Saturday. We are closed on Sunday.\"]");
+
         // Got Questions Section - Android
-        private final By browseFaqsCardAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BROWSE_FAQS_CARD");
-        private final By browseFaqsDescriptionAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BROWSE_FAQS_DESCRIPTION");
-        
+        private final By browseFaqsCardAndroid = AppiumBy.xpath(
+                        "//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
+
         // Back Button - Android
         private final By backButtonAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BACK_BUTTON");
-
 
         // ================================
         // IOS LOCATORS
@@ -83,17 +90,20 @@ public class SupportPage extends BasePage {
 
         // Contact Options - iOS
         private final By callUaeTollFreeIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CALL_UAE_TOLL_FREE");
-        private final By callOutsideUaeTollFreeIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CALL_OUTSIDE_UAE_TOLL_FREE");
+        private final By callOutsideUaeTollFreeIos = AppiumBy
+                        .accessibilityId("TODO_FIND_SUPPORT_CALL_OUTSIDE_UAE_TOLL_FREE");
         private final By chatWithUsIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CHAT_WITH_US");
         private final By emailIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_EMAIL");
-        
+
         // Working Hours - iOS
         private final By workingHoursTextIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_WORKING_HOURS");
-        
+
         // Got Questions Section - iOS
-        private final By browseFaqsCardIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BROWSE_FAQS_CARD");
-        private final By browseFaqsDescriptionIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BROWSE_FAQS_DESCRIPTION");
-        
+        private final By browseFaqsCardIos = AppiumBy.xpath(
+                        "T//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
+        private final By browseFaqsDescriptionIos = AppiumBy
+                        .xpath("//android.widget.TextView[@text=\"Answers to all your insurance queries\"]");
+
         // Back Button - iOS
         private final By backButtonIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BACK_BUTTON");
 
@@ -106,6 +116,12 @@ public class SupportPage extends BasePage {
 
         private final By loaderIos = AppiumBy.iOSClassChain(
                         "**/XCUIElementTypeActivityIndicator");
+
+        private final By browseFaqsDescriptionAndroid = AppiumBy
+                        .xpath("//android.widget.TextView[@text=\"Answers to all your insurance queries\"]");
+
+        private final By websiteWebViewAndroid = AppiumBy.xpath(
+                        "(//android.widget.TextView[@text=\"WE STAND BY THE UAE TODAY. TOMORROW. ALWAYS. \"])[2]");
 
         // ================================
         // VALIDATIONS
@@ -345,32 +361,101 @@ public class SupportPage extends BasePage {
 
         /**
          * Validates that all contact options are displayed on Find Support screen
+         * 
          * @return true if all contact options are visible
          */
         public boolean areAllContactOptionsDisplayed() {
 
                 return isCallUaeTollFreeDisplayed() &&
-                       isCallOutsideUaeTollFreeDisplayed() &&
-                       isChatWithUsDisplayed() &&
-                       isEmailDisplayed() &&
-                       isWebsiteDisplayed();
+                                isCallOutsideUaeTollFreeDisplayed() &&
+                                isChatWithUsDisplayed() &&
+                                isEmailDisplayed() &&
+                                isWebsiteDisplayed();
         }
 
         /**
          * Validates that loader is displayed and then disappears
+         * 
          * @param timeoutSeconds maximum time to wait for loader to disappear
          * @return true if loader was displayed and then disappeared
          */
         public boolean validateLoaderBehavior(int timeoutSeconds) {
 
                 boolean loaderDisplayed = isLoaderDisplayed();
-                
+
                 if (loaderDisplayed) {
                         return waitForInvisibility(
                                         loaderAndroid,
                                         loaderIos);
                 }
-                
+
                 return true; // If loader not displayed, content loaded immediately
         }
+
+        public void scrollToElement(AppiumDriver driver, WebElement element) {
+                Map<String, Object> params = new HashMap<>();
+                params.put("direction", "down");
+                params.put("percent", 0.8);
+                // params.put("elementId", ((RemoteWebElement) element).getId());
+
+                driver.executeScript("mobile: scrollGesture", params);
+        }
+
+        public void scrollToText(String text) {
+
+                try {
+
+                        driver.findElement(
+                                        AppiumBy.androidUIAutomator(
+                                                        "new UiScrollable(new UiSelector().scrollable(true))"
+                                                                        + ".scrollIntoView(new UiSelector().textContains(\""
+                                                                        + text + "\"))"));
+                        Thread.sleep(5000);
+
+                } catch (Exception e) {
+
+                        System.out.println("Unable to scroll to text: " + text);
+                }
+        }
+
+        public boolean isCallUaeTollFreeClicked() {
+
+                click(
+                                callUaeTollFreeAndroid,
+                                callUaeTollFreeIos);
+                return true;
+
+        }
+
+        public boolean isCallOutsideUaeTollFreeClicked() {
+                // TODO Auto-generated method stub
+                click(
+                                callOutsideUaeTollFreeAndroid,
+                                callOutsideUaeTollFreeIos);
+                return true;
+
+        }
+
+        public boolean isWebsiteWebViewScreenDisplayed() {
+
+                return isDisplayed(
+                                websiteWebViewAndroid,
+                                webViewIos);
+        }
+
+        public void scrollUpToText(String text) {
+                try {
+                        driver.findElement(
+                                        AppiumBy.androidUIAutomator(
+                                                        "new UiScrollable(new UiSelector().scrollable(true))"
+                                                                        + ".setAsVerticalList()"
+                                                                        + ".scrollBackward()" // scroll up
+                                                                        + ".scrollIntoView(new UiSelector().textContains(\""
+                                                                        + text + "\"))"));
+                        Thread.sleep(2000);
+                } catch (Exception e) {
+                        System.out.println("Unable to scroll up to text: " + text);
+                }
+        }
+
 }
