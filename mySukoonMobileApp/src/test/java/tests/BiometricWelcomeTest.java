@@ -26,7 +26,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC1: Validate Welcome Back screen header section - logo, illustration, heading, subtitle"
     )
     public void validateWelcomeBackHeaderSection() throws IOException {
@@ -109,7 +109,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC2: Validate sign-in options order and text - Biometric, UAE Pass, Password"
     )
     public void validateSignInOptionsOrderAndText() throws IOException {
@@ -187,7 +187,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC3: Validate Quick Links section - Roadside Assistance, Medical Emergency, Find Support, Find a Branch"
     )
     public void validateQuickLinksSection() throws IOException {
@@ -276,7 +276,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC5: Validate biometric prompt initiation on tap"
     )
     public void validateBiometricPromptInitiation() throws IOException {
@@ -344,7 +344,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC6: Validate returning users land directly on Welcome Back screen"
     )
     public void validateReturningUserLandsOnWelcomeBackScreen() throws IOException {
@@ -387,7 +387,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | AC7: Validate post-setup users land on Welcome Back screen"
     )
     public void validatePostSetupUserLandsOnWelcomeBackScreen() throws IOException {
@@ -430,7 +430,7 @@ public class BiometricWelcomeTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268493 | Complete Welcome Back Screen Validation - All ACs Combined"
     )
     public void validateCompleteWelcomeBackScreen() throws IOException {

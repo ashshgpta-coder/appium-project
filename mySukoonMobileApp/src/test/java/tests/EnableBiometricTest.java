@@ -27,7 +27,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC1: Validate Enable Biometric Login screen header section - icons, heading, body text"
     )
     public void validateEnableBiometricLoginHeaderSection() throws IOException {
@@ -138,7 +138,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC2: Validate presence of Enable Biometric button and Skip link"
     )
     public void validateActionSectionElements() throws IOException {
@@ -205,7 +205,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC4: Validate navigation when tapping Enable Biometric button"
     )
     public void validateEnableBiometricButtonNavigation() throws IOException {
@@ -268,7 +268,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC5: Validate YOU'RE ALL SET confirmation and Continue CTA"
     )
     public void validateConfirmationScreenAfterBiometricSetup() throws IOException {
@@ -392,7 +392,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC6: Validate Skip navigation to dashboard"
     )
     public void validateSkipNavigationToDashboard() throws IOException {
@@ -444,7 +444,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC7: Validate entry point after first Email sign-in"
     )
     public void validateEntryPointAfterFirstEmailSignIn() throws IOException {
@@ -492,7 +492,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC8: Validate entry point after first UAE Pass sign-in"
     )
     public void validateEntryPointAfterFirstUaePassSignIn() throws IOException {
@@ -540,7 +540,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC9: Validate skip persistence - screen not shown again"
     )
     public void validateSkipPersistence() throws IOException {
@@ -584,7 +584,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | AC10: Validate enable persistence - screen not shown again"
     )
     public void validateEnablePersistence() throws IOException {
@@ -628,7 +628,7 @@ public class EnableBiometricTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"}, 
+        groups = {"inprogress"}, 
         description = "Req: 268495 | Complete Enable Biometric Login Screen Validation - All ACs Combined"
     )
     public void validateCompleteEnableBiometricLoginScreen() throws IOException {

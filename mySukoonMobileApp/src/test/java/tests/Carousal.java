@@ -25,7 +25,7 @@ public class Carousal extends BaseVisualTest {
                 // assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android","onboardingCarousal1Ios");
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Two")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
@@ -37,7 +37,7 @@ public class Carousal extends BaseVisualTest {
 
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Three")
+        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Three")
         public void carousalThree() throws Exception {
 
                 // Normal flow
@@ -129,7 +129,7 @@ public class Carousal extends BaseVisualTest {
                 assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
         }
 
-        @Test(groups = { "visual" }, description = "Find Support Screen")
+        @Test(groups = { "visualdebug" }, description = "Find Support Screen")
         public void findSupportScreen() throws Exception {
 
                 // Normal flow

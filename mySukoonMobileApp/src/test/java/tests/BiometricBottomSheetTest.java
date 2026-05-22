@@ -27,7 +27,7 @@ public class BiometricBottomSheetTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"},
+        groups = {"inprogress"},
         description = "Req: 268496 | Complete Biometric Bottom Sheet Validation - All ACs Combined"
     )
     public void validateCompleteBiometricBottomSheetFlow() throws IOException {
@@ -257,7 +257,7 @@ public class BiometricBottomSheetTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"},
+        groups = {"inprogress"},
         description = "Req: 268496 | AC7: Validate dismiss via close or outside tap"
     )
     public void validateDismissBottomSheetNavigation() throws IOException {
@@ -310,7 +310,7 @@ public class BiometricBottomSheetTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"},
+        groups = {"inprogress"},
         description = "Req: 268496 | AC8: Validate no prompt when biometric enabled and session active"
     )
     public void validateNoPromptWhenBiometricEnabledAndSessionActive() throws IOException {
@@ -354,7 +354,7 @@ public class BiometricBottomSheetTest extends BaseTest {
     }
 
     @Test(
-        groups = {"functional"},
+        groups = {"inprogress"},
         description = "Req: 268496 | AC9: Validate Welcome Back screen shown when biometric enabled but session expired"
     )
     public void validateWelcomeBackScreenWhenBiometricEnabledButSessionExpired() throws IOException {

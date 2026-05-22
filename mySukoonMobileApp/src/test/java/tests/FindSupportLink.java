@@ -215,7 +215,7 @@ public class FindSupportLink extends BaseTest {
         // // );
         // }
 
-        @Test(groups = { "functiona" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
+        @Test(groups = { "functional" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
         public void validateFindSupportScreenComponents() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
