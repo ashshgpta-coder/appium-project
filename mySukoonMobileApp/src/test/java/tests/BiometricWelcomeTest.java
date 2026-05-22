@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 
 import java.io.File;
 import java.io.IOException;
-public class BiometricTest extends BaseTest {
+public class BiometricWelcomeTest extends BaseTest {
 
     private JsonNode testData;
     private BiometricPage biometricPage;
