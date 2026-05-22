@@ -3,7 +3,7 @@ package tests;
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
 import framework.pages.RoadsideAssistancePage;
-import framework.pages.SupportPage;
+import framework.pages.FindSupportPage;
 
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
@@ -134,7 +134,7 @@ public class Carousal extends BaseVisualTest {
 
                 // Normal flow
                 HomePage homePage = new HomePage(getDriver());
-                SupportPage supportPage =new SupportPage(getDriver());
+                FindSupportPage supportPage =new FindSupportPage(getDriver());
                 
                 homePage.clickGetStarted();
                 homePage.waitForiamSukoonCustomerScreenToLoad();
