@@ -16,6 +16,7 @@ buildNumber.properties
 .idea/
 .vscode/
 *.iml
+.slingshot
  
 # OS Files
 .DS_Store
