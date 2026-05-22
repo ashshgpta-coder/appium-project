@@ -179,5 +179,75 @@
         "Personal Accident"
       ]
     }
+  },
+  "findSupport": {
+    "screenTitle": "GET IN TOUCH",
+    "workingHours": "Our working hours are 8:00 AM to 8:00 PM - Monday to Friday and 8:00 AM to 5:00 PM on Saturday. We are closed on Sunday.",
+    "contactOptions": {
+      "callUaeTollFree": {
+        "title": "Call UAE Toll Free",
+        "number": "800 Sukoon (785666)"
+      },
+      "callOutsideUaeTollFree": {
+        "title": "Call Outside UAE Toll Free",
+        "number": "+971 4 230 2599"
+      },
+      "chatWithUs": {
+        "title": "Chat With Us",
+        "hours": "Mon - Fri 8:30am - 8pm"
+      },
+      "email": {
+        "title": "Email",
+        "address": "service@sukoon.com"
+      },
+      "website": {
+        "title": "Website",
+        "url": "https://www.sukoon.com"
+      }
+    },
+    "gotQuestions": {
+      "title": "GOT QUESTIONS?",
+      "browseFaqsTitle": "Browse FAQs",
+      "browseFaqsDescription": "Answers to all your insurance queries"
+    },
+    "validationMessages": {
+      "screenTitleDisplayed": "GET IN TOUCH screen title should be displayed",
+      "workingHoursDisplayed": "Working hours text should be displayed",
+      "callUaeTollFreeDisplayed": "Call UAE Toll Free option should be displayed",
+      "callOutsideUaeTollFreeDisplayed": "Call Outside UAE Toll Free option should be displayed",
+      "chatWithUsDisplayed": "Chat With Us option should be displayed",
+      "emailDisplayed": "Email option should be displayed",
+      "websiteDisplayed": "Website option should be displayed",
+      "browseFaqsCardDisplayed": "Browse FAQs card should be displayed",
+      "browseFaqsDescriptionDisplayed": "Browse FAQs description should be displayed",
+      "allContactOptionsDisplayed": "All contact options should be displayed on Find Support screen",
+      "loaderDisplayedAndDisappeared": "Loader should be displayed and then disappear after content loads",
+      "dialerOpenedWithUaeNumber": "Device dialer should open with UAE toll free number pre-filled",
+      "dialerOpenedWithOutsideUaeNumber": "Device dialer should open with Outside UAE number pre-filled",
+      "chatExperienceOpened": "Genesis chat experience should be opened",
+      "emailClientOpenedWithAddress": "Default email client should open with Sukoon support email pre-filled",
+      "websiteOpenedInBrowser": "Sukoon website should open in external browser",
+      "faqWebViewOpened": "FAQ screen should open in in-app WebView",
+      "backNavigationSuccessful": "Should successfully navigate back to previous screen",
+      "entryPointAccessible": "Find Support screen should be accessible from Dashboard",
+      "emptyFieldsHidden": "Empty or null fields should be hidden from display"
+    },
+    "logMessages": {
+      "ac1Validation": "AC1: Validating screen title, working hours, contact options, and FAQs card",
+      "ac2Validation": "AC2: Validating loader display for dynamic content",
+      "ac4Validation": "AC4: Validating empty/null fields are hidden",
+      "ac5Validation": "AC5: Validating Call UAE Toll Free action - dialer opens with UAE number",
+      "ac6Validation": "AC6: Validating Call Outside UAE Toll Free action - dialer opens with Outside UAE number",
+      "ac7Validation": "AC7: Validating Chat With Us action - redirects to Genesis chat",
+      "ac8Validation": "AC8: Validating Email action - email client opens with support email",
+      "ac9Validation": "AC9: Validating Website action - Sukoon website opens in browser",
+      "ac10Validation": "AC10: Validating Browse FAQs action - FAQ screen opens in WebView",
+      "ac11Validation": "AC11: Validating back navigation returns to previous screen",
+      "ac12Validation": "AC12: Validating entry point from Dashboard for logged-in and guest users",
+      "findSupportScreenDisplayed": "Find Support screen displayed successfully",
+      "contactOptionClicked": "Contact option clicked successfully",
+      "externalAppValidation": "Validating external app/browser launch",
+      "platformRestrictionNote": "Note: Platform restrictions may limit validation of external app behavior"
+    }
   }
 }
