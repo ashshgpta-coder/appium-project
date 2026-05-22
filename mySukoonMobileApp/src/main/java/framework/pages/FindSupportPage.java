@@ -13,9 +13,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-public class SupportPage extends BasePage {
+public class FindSupportPage extends BasePage {
 
-        public SupportPage(AppiumDriver driver) {
+        public FindSupportPage(AppiumDriver driver) {
 
                 super(driver);
         }
@@ -428,7 +428,7 @@ public class SupportPage extends BasePage {
         }
 
         public boolean isCallOutsideUaeTollFreeClicked() {
-                // TODO Auto-generated method stub
+                
                 click(
                                 callOutsideUaeTollFreeAndroid,
                                 callOutsideUaeTollFreeIos);
