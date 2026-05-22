@@ -4,15 +4,12 @@ import framework.base.BaseTest;
 import framework.driver.DriverManager;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
-import framework.utils.LoggerUtils;
 import io.appium.java_client.AppiumDriver;
-import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class WelcomePageTest extends BaseTest {
 
-        private static final Logger logger = LoggerUtils.getLogger(WelcomePageTest.class);
         private AppiumDriver driver;
         private WelcomePage welcomePage;
 

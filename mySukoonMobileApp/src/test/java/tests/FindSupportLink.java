@@ -9,12 +9,7 @@ import framework.pages.FindSupportPage;
 import framework.reports.ReportStep;
 
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.android.AndroidDriver;
-
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.WebDriver.Navigation;
 import org.testng.Assert;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.io.File;
