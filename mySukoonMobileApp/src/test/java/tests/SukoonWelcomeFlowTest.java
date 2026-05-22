@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 public class SukoonWelcomeFlowTest extends BaseTest {
 
@@ -149,7 +150,6 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 HomePage homePage = new HomePage(driver);
                 InsurancePage insurancePage = new InsurancePage(driver);
 
-
                 if (homePage.isCarouselDisplayed()) {
                         homePage.clickGetStarted();
 
@@ -210,9 +210,48 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                                 testData.get("validation").get("messages").get("validatePromotionalOffers").asText());
 
                 ReportStep.info("Validation of AC6 : Promotional Offers are verfied in all Product cards");
+
                 // end of AC 6
                 // AC 7 is missing in the story
                 // AC 8 will be covered in Visual test
-        }
 
+                String platform = driver.getCapabilities()
+                                .getPlatformName()
+                                .toString();
+
+                Map<String, String> products =
+
+                                platform.equalsIgnoreCase("android")
+
+                                                ? Map.of(
+                                                                "Motor", "car-insurance",
+                                                                "Travel", "travel-insurance",
+                                                                "Health", "sukoon-purple",
+                                                                "Home", "home-insurance",
+                                                                "Life", "life-insurance",
+                                                                "Personal Accident", "personal-accident")
+
+                                                : Map.of(
+                                                                "Motor", "car insurance",
+                                                                "Travel", "travel insurance",
+                                                                // "Health", "tailor-made",
+                                                                "Health", "purple",
+                                                                "Home", "home insurance",
+                                                                "Life", "life insurance",
+                                                                "Personal Accident", "personal accident");
+
+                products.forEach((productName, expectedKeyword) -> {
+
+                        boolean isOpened = insurancePage.clickProductAndValidateWebView(
+                                        productName,expectedKeyword);
+
+                        Assert.assertTrue(isOpened,productName + " webpage validation failed");
+
+                        ReportStep.infoWithScreenshot("Validated that "+ productName+ " product card opened successfully in mobile browser",
+                        "Screenshot of "+ productName+ " browser view");
+
+                        insurancePage.navigateBackFromWebView();
+                });
+
+        }
 }

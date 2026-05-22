@@ -3,7 +3,10 @@ package framework.pages;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.AppiumBy;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import org.openqa.selenium.By;
 import framework.base.BasePage;
 import framework.driver.DriverManager;
@@ -13,7 +16,6 @@ import org.openqa.selenium.Point;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
-
 import browserstack.shaded.com.google.common.collect.ImmutableMap;
 
 public class InsurancePage extends BasePage {
@@ -125,7 +127,7 @@ public class InsurancePage extends BasePage {
                 wait.until(ExpectedConditions.visibilityOfElementLocated(iosProductExploreScreenTitle));
             }
 
-            return isDisplayed(androidProductExploreScreenTitle,iosProductExploreScreenTitle);
+            return isDisplayed(androidProductExploreScreenTitle, iosProductExploreScreenTitle);
 
         } catch (Exception e) {
 
@@ -377,7 +379,8 @@ public class InsurancePage extends BasePage {
             boolean health = isElementDisplayedWithScroll(androidHealthArrowCTA, iosHealthArrowCTA, "Health");
             boolean home = isElementDisplayedWithScroll(androidHomeArrowCTA, iosHomeArrowCTA, "Home");
             boolean life = isElementDisplayedWithScroll(androidLifeArrowCTA, iosLifeArrowCTA, "Life");
-            boolean personal = isElementDisplayedWithScroll(androidPersonalAccidentArrowCTA,iosPersonalAccidentArrowCTA, "Personal");
+            boolean personal = isElementDisplayedWithScroll(androidPersonalAccidentArrowCTA,
+                    iosPersonalAccidentArrowCTA, "Personal");
 
             return motor &&
                     travel &&
@@ -553,6 +556,175 @@ public class InsurancePage extends BasePage {
 
             return false;
         }
+    }
+
+    // ================================
+    // WAIT FOR EXPLORE PRODUCTS SCREEN
+    // ================================
+
+    public void waitForExploreProductsScreenToLoad() {
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                getLocator(
+                        androidProductExploreScreenTitle,
+                        iosProductExploreScreenTitle)));
+    }
+
+    // ================================
+    // WAIT FOR WEBVIEW PAGE LOAD
+    // ================================
+
+    public void waitForWebPageToLoad() {
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        wait.until(driver -> {
+
+            String pageSource = driver.getPageSource().toLowerCase();
+
+            return pageSource.contains("sukoon")
+                    || pageSource.contains("insurance");
+        });
+    }
+
+    public boolean isExpectedWebPageOpened(
+            String expectedKeyword) {
+
+        try {
+
+            if (platform.equalsIgnoreCase("android")) {
+
+                By chromeUrlBar = AppiumBy.id("com.android.chrome:id/url_bar");
+
+                String currentUrl = driver.findElement(chromeUrlBar)
+                        .getAttribute("text");
+
+                return currentUrl.toLowerCase()
+                        .contains(expectedKeyword.toLowerCase());
+
+            } else {
+
+                String pageSource = driver.getPageSource().toLowerCase();
+
+                return pageSource.contains(
+                        expectedKeyword.toLowerCase());
+            }
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "Unable to validate webpage");
+
+            return false;
+        }
+    }
+
+    // ================================
+    // NAVIGATE BACK FROM Browser to Sukoon App
+    // ================================
+
+    public void navigateBackFromWebView() {
+
+        if (platform.equalsIgnoreCase("ios")) {
+
+            // Open App Switcher
+            Map<String, Object> params = new HashMap<>();
+            params.put("direction", "right");
+
+            driver.executeScript(
+                    "mobile: swipe",
+                    params);
+
+            // Activate Sukoon app again
+            Map<String, Object> activateAppParams = new HashMap<>();
+
+            activateAppParams.put(
+                    "bundleId",
+                    "ae.tameen.myoic.stg");
+
+            driver.executeScript(
+                    "mobile: activateApp",
+                    activateAppParams);
+
+        } else {
+
+            driver.navigate().back();
+        }
+
+        WebDriverWait wait = new WebDriverWait(driver,
+                Duration.ofSeconds(20));
+
+        wait.until(driver -> {
+
+            try {
+
+                return driver.getPageSource()
+                        .contains("START YOUR JOURNEY");
+
+            } catch (Exception e) {
+
+                return false;
+            }
+        });
+    }
+
+    // ================================
+    // CLICK PRODUCT + VALIDATE WEBVIEW
+    // ================================
+
+    public boolean clickProductAndValidateWebView(
+            String productName,
+            String expectedUrlKeyword) {
+
+        switch (productName.toLowerCase()) {
+
+            case "motor":
+                clickMotorTile();
+                break;
+
+            case "travel":
+                clickTravelTile();
+                break;
+
+            case "health":
+                clickHealthTile();
+                break;
+
+            case "home":
+                clickHomeTile();
+                break;
+
+            case "life":
+                scrollToText("Life");
+                clickLifeTile();
+                break;
+
+            case "personal accident":
+                scrollToText("Personal");
+                clickPersonalAccidentTile();
+                break;
+
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid product name : " + productName);
+        }
+
+        waitForWebPageToLoad();
+
+        return isExpectedWebPageOpened(expectedUrlKeyword);
+    }
+
+    // ================================
+    // PLATFORM HELPER
+    // ================================
+
+    private By getLocator(By androidBy, By iosBy) {
+
+        return platform.equalsIgnoreCase("android")
+                ? androidBy
+                : iosBy;
     }
 
 }
