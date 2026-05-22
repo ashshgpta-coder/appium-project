@@ -95,6 +95,7 @@ public class WelcomePageTest extends BaseTest {
 
                 // Start of AC 6
                 welcomePage.clickBackButton();
+                welcomePage.clickBackButton();
                 welcomePage.waitForiamSukoonCustomerScreenToLoad();
                 ReportStep.info(" Validation AC6 is success - Back button is clicked and validated");
 

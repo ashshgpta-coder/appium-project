@@ -143,7 +143,7 @@ public class Carousal extends BaseVisualTest {
                 Thread.sleep(10000);
 
                 // Standard visual validation
-                assertVisualMatch("FindSupportAndroid", "FindSupportIOS");
+                assertVisualMatch("findSupportAndroid", "findSupportIOS");
         }
 
 }
