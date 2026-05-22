@@ -6,16 +6,13 @@ import framework.base.BaseTest;
 import framework.driver.DriverManager;
 import framework.pages.CarousalScreenPage;
 import framework.reports.ReportStep;
-import framework.utils.LoggerUtils;
 import io.appium.java_client.AppiumDriver;
-import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import java.io.File;
 
 public class OnboardingCarouselTest extends BaseTest {
 
-        private static final Logger logger = LoggerUtils.getLogger(OnboardingCarouselTest.class);
         private CarousalScreenPage carouselPage;
         private JsonNode testData;
 
