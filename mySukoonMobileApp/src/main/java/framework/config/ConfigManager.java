@@ -61,6 +61,10 @@ public class ConfigManager {
         return getRawOrEnv("bs.key", "BROWSERSTACK_ACCESS_KEY");
     }
 
+    public static String getBrowserStackLocalIdentifier() {
+        return getRaw("browserstack.localIdentifier", null);
+    }
+
     // -------- CORE HELPERS --------
 
     private static String getRaw(String key, String defaultValue) {
@@ -85,5 +89,11 @@ public class ConfigManager {
         }
 
         return value;
+    }
+
+    public static boolean isBrowserStackLocal() {
+
+        return Boolean.parseBoolean(
+                System.getProperty("local", "false"));
     }
 }

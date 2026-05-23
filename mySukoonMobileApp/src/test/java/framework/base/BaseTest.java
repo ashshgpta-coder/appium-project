@@ -5,6 +5,9 @@ import framework.driver.DriverFactory;
 import framework.driver.DriverManager;
 import framework.utils.LoggerUtils;
 import framework.validator.ConfigValidator;
+import framework.browserstack.BrowserStackLocalManager;
+import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.AfterSuite;
 
 import io.appium.java_client.AppiumDriver;
 
@@ -24,6 +27,16 @@ public class BaseTest {
     // ============================================
     // TEST SETUP
     // ============================================
+
+    @BeforeSuite(alwaysRun = true)
+    public void beforeSuite() {
+
+            if ("browserstack".equalsIgnoreCase(
+                            ConfigManager.getExecution())) {
+
+                    BrowserStackLocalManager.startLocal();
+            }
+    }
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method) {
@@ -174,7 +187,18 @@ public class BaseTest {
             logger.info("Test execution completed");
             logger.info("==========================================");
         }
-    }
+
+}
+
+@AfterSuite(alwaysRun = true)
+public void afterSuite() {
+
+        if ("browserstack".equalsIgnoreCase(
+                        ConfigManager.getExecution())) {
+
+                BrowserStackLocalManager.stopLocal();
+        }
+}
 
     // ============================================
     // BUILD FAILURE REASON
