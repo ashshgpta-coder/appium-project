@@ -17,6 +17,7 @@ buildNumber.properties
 .vscode/
 *.iml
 .slingshot
+.slingshot.config.js
  
 # OS Files
 .DS_Store
