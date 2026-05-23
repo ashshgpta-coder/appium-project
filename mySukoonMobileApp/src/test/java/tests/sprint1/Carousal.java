@@ -1,4 +1,4 @@
-package tests;
+package tests.sprint1;
 
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
@@ -10,8 +10,17 @@ import framework.base.BaseVisualTest;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "otp" })
+        @Test(groups = { "otp", "ptp"})
         public void testEmailGeneration() {
+                String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
+                System.out.println("Fetched OTP : " + otp);
+                String email = EmailUtils.generateRandomEmail();
+                System.out.println(email);
+                UserDataUtils.saveUser(email);
+        }
+
+        @Test(groups = { "otp" })
+        public void testEmailGeneration1() {
                 String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
                 System.out.println("Fetched OTP : " + otp);
                 String email = EmailUtils.generateRandomEmail();

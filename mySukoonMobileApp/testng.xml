@@ -1,11 +1,22 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-
-<suite name="BrowserStack Suite">
+ 
+<suite name="Mobile Automation Suite">
+ 
     <listeners>
-        <listener class-name="framework.reports.TestListener" />
+ 
+        <listener
+                class-name="framework.reports.TestListener" />
+ 
     </listeners>
-
+ 
     <test name="Appium Tests">
-        <packages>      <package name="tests"/>    </packages>
+ 
+        <packages>
+ 
+            <package name="tests.*" />
+ 
+        </packages>
+ 
     </test>
+ 
 </suite>
