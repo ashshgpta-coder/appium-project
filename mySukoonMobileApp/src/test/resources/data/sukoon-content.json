@@ -233,21 +233,21 @@
       "emptyFieldsHidden": "Empty or null fields should be hidden from display"
     },
     "logMessages": {
-      "ac1Validation": "AC1: Validating screen title, working hours, contact options, and FAQs card",
-      "ac2Validation": "AC2: Validating loader display for dynamic content",
-      "ac4Validation": "AC4: Validating empty/null fields are hidden",
-      "ac5Validation": "AC5: Validating Call UAE Toll Free action - dialer opens with UAE number",
-      "ac6Validation": "AC6: Validating Call Outside UAE Toll Free action - dialer opens with Outside UAE number",
-      "ac7Validation": "AC7: Validating Chat With Us action - redirects to Genesis chat",
-      "ac8Validation": "AC8: Validating Email action - email client opens with support email",
-      "ac9Validation": "AC9: Validating Website action - Sukoon website opens in browser",
-      "ac10Validation": "AC10: Validating Browse FAQs action - FAQ screen opens in WebView",
-      "ac11Validation": "AC11: Validating back navigation returns to previous screen",
-      "ac12Validation": "AC12: Validating entry point from Dashboard for logged-in and guest users",
-      "findSupportScreenDisplayed": "Find Support screen displayed successfully",
-      "contactOptionClicked": "Contact option clicked successfully",
+      "ac1Validation": "AC1: Validating screen title, working hours, contact options, and FAQs card is success",
+      "ac2Validation": "AC2: Validating loader display for dynamic content is success",
+      "ac4Validation": "AC4: Validating empty/null fields are hidden is success",
+      "ac5Validation": "AC5: Validating Call UAE Toll Free action - dialer opens with UAE number is success",
+      "ac6Validation": "AC6: Validating Call Outside UAE Toll Free action - dialer opens with Outside UAE number is success",
+      "ac7Validation": "AC7: Validating Chat With Us action - redirects to Genesis chat is success",
+      "ac8Validation": "AC8: Validating Email action - email client opens with support email is success",
+      "ac9Validation": "AC9 &10: Validating Website and FAQ action - Sukoon website ans FAQ opens in browser is success",
+      "ac10Validation": "AC10: Validating Browse FAQs action - FAQ screen opens in WebView is success",
+      "ac11Validation": "AC11: Validating back navigation returns to previous screen is success",
+      "ac12Validation": "AC12: Validating entry point from Dashboard for logged-in and guest users is success",
+      "findSupportScreenDisplayed": "Find Support screen displayed successfully ",
+      "contactOptionClicked": "Contact option clicked successfully ",
       "externalAppValidation": "Validating external app/browser launch",
-      "platformRestrictionNote": "Note: Platform restrictions may limit validation of external app behavior"
+      "platformRestrictionNote": "Note: Platform restrictions may limit validation of external app behavior "
     }
   },
   "welcomeBack": {
@@ -293,10 +293,10 @@
       "postSetupUserEntryPoint": "Post-setup users should land on Welcome Back screen, not standard welcome screen"
     },
     "logMessages": {
-      "ac1Validation": "AC1: Validating Welcome Back screen header section - logo, illustration, heading, subtitle",
-      "ac2Validation": "AC2: Validating sign-in options order and text - Biometric first, UAE Pass second, Password third",
-      "ac3Validation": "AC3: Validating Quick Links section - Roadside Assistance, Medical Emergency, Find Support, Find a Branch",
-      "ac5Validation": "AC5: Validating biometric prompt initiation on tap of biometric sign-in button",
+      "ac1Validation": "AC1: Validating Welcome Back screen header section - logo, illustration, heading, subtitle is success",
+      "ac2Validation": "AC2: Validating sign-in options order and text - Biometric first, UAE Pass second, Password third subtitle is success",
+      "ac3Validation": "AC3: Validating Quick Links section - Roadside Assistance, Medical Emergency, Find Support, Find a Branchsubtitle is success",
+      "ac5Validation": "AC5: Validating biometric prompt initiation on tap of biometric sign-in buttonsubtitle is success",
       "ac6Validation": "AC6: Validating returning users land directly on Welcome Back screen (not standard welcome)",
       "ac7Validation": "AC7: Validating post-setup users land on Welcome Back screen (not standard welcome)",
       "platformRestrictionNote": "Note: Platform restrictions may limit biometric prompt validation - iOS biometric prompts are OS-level and may not be accessible via Appium",

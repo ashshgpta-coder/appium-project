@@ -41,8 +41,8 @@ public class FindSupportPage extends BasePage {
         private final By websiteButtonAndroid = AppiumBy.xpath(
                         "//android.widget.Button[@content-desc=\"Website. https://www.sukoon.com\"]/android.view.ViewGroup");
 
-        private final By webViewAndroid = AppiumBy.accessibilityId(
-                        "Frequently asked questions web view");
+        private final By webViewAndroid = AppiumBy.xpath("//android.widget.Button[@text='Our Entities']");
+
         // AppiumBy.id("find-support-faq-webview");
 
         // Contact Options - Android
@@ -70,12 +70,13 @@ public class FindSupportPage extends BasePage {
         // IOS LOCATORS
         // ================================
 
+         private  final By buyOnlineIos=AppiumBy.accessibilityId("BUY ONLINE");
+
         private final By findSupportIos = AppiumBy.accessibilityId("quick-footer-card-find-support");
 
-        private final By getInTouchTitleIos = AppiumBy.iOSNsPredicateString(
-                        "label CONTAINS 'GET IN TOUCH'");
+        private final By getInTouchTitleIos = AppiumBy.id("get-in-touch-title");
 
-        private final By browseFaqsButtonIos = AppiumBy.accessibilityId("Browse FAQs");
+        private final By browseFaqsButtonIos = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"find-support-faq\"]");
 
         private final By faqHeaderIos = AppiumBy.iOSNsPredicateString(
                         "label CONTAINS 'FREQUENTLY ASKED QUESTIONS'");
@@ -83,29 +84,24 @@ public class FindSupportPage extends BasePage {
         private final By acceptAndCloseButtonIos = AppiumBy.iOSNsPredicateString(
                         "label CONTAINS 'ACCEPT & CLOSE'");
         // Temp change
-        private final By websiteButtonIOS = AppiumBy.xpath(
-                        "//android.widget.Button[@content-desc=\"Website. https://www.sukoon.com\"]/android.view.ViewGroup");
+        private final By websiteButtonIOS = AppiumBy.id("find-support-website");
 
-        private final By webViewIos = AppiumBy.id("find-support-faq-webview");
+        private final By webViewIos = AppiumBy.accessibilityId("Burger Menu");
 
         // Contact Options - iOS
-        private final By callUaeTollFreeIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CALL_UAE_TOLL_FREE");
-        private final By callOutsideUaeTollFreeIos = AppiumBy
-                        .accessibilityId("TODO_FIND_SUPPORT_CALL_OUTSIDE_UAE_TOLL_FREE");
-        private final By chatWithUsIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_CHAT_WITH_US");
-        private final By emailIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_EMAIL");
-
+        private final By callUaeTollFreeIos = AppiumBy.id("find-support-phone-0");
+        private final By callOutsideUaeTollFreeIos = AppiumBy.id("find-support-phone-1");
+        private final By chatWithUsIos = AppiumBy.id("find-support-chat");
+        private final By emailIos = AppiumBy.id("find-support-email");
         // Working Hours - iOS
-        private final By workingHoursTextIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_WORKING_HOURS");
+        private final By workingHoursTextIos = AppiumBy.id("get-in-touch-description");
 
         // Got Questions Section - iOS
-        private final By browseFaqsCardIos = AppiumBy.xpath(
-                        "T//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
-        private final By browseFaqsDescriptionIos = AppiumBy
-                        .xpath("//android.widget.TextView[@text=\"Answers to all your insurance queries\"]");
+        private final By browseFaqsCardIos = AppiumBy.id("find-support-faq");
+        private final By browseFaqsDescriptionIos = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"find-support-faq\"]");
 
         // Back Button - iOS
-        private final By backButtonIos = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BACK_BUTTON");
+        private final By backButtonIos = AppiumBy.id("primary-header-left-button");
 
         // ================================
         // LOADER LOCATORS
@@ -121,7 +117,10 @@ public class FindSupportPage extends BasePage {
                         .xpath("//android.widget.TextView[@text=\"Answers to all your insurance queries\"]");
 
         private final By websiteWebViewAndroid = AppiumBy.xpath(
-                        "(//android.widget.TextView[@text=\"WE STAND BY THE UAE TODAY. TOMORROW. ALWAYS. \"])[2]");
+                        "(//android.widget.TextView[@text=\"THROUGH EVERY DOOR, BREATH AND JOURNEY \"])[2]");
+         private final By buyOnlineAndroid=AppiumBy.xpath("//android.widget.Button[@text='BUY ONLINE']");
+
+        
 
         // ================================
         // VALIDATIONS
@@ -403,6 +402,8 @@ public class FindSupportPage extends BasePage {
 
         public void scrollToText(String text) {
 
+                
+
                 try {
 
                         driver.findElement(
@@ -441,6 +442,13 @@ public class FindSupportPage extends BasePage {
                 return isDisplayed(
                                 websiteWebViewAndroid,
                                 webViewIos);
+        }
+
+        public boolean isBuyOnlineDisplayed() {
+
+                return isDisplayed(
+                                buyOnlineAndroid,
+                                buyOnlineIos);
         }
 
         public void scrollUpToText(String text) {
