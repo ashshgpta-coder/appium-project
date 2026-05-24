@@ -8,7 +8,7 @@ import framework.utils.UserDataUtils;
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
 
-public class Carousal extends BaseVisualTest {
+public class SampleCarousal extends BaseVisualTest {
 
         @Test(groups = { "otp", "ptp"}, description = "Skipping ON IOS")
         public void testEmailGeneration() {
