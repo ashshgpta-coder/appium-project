@@ -1,4 +1,5 @@
 package framework.reports;
+import framework.utils.TestNameBuilder;
  
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
@@ -11,6 +12,7 @@ import io.appium.java_client.AppiumDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+import org.testng.SkipException;
  
 public class TestListener implements ITestListener {
  
@@ -32,9 +34,8 @@ public void onTestStart(ITestResult result) {
  
     ExtentTestManager.setTest(
  
-            ExtentManager.getInstance()
-                    .createTest(testName)
-    );
+            //ExtentManager.getInstance().createTest(testName)
+            ExtentManager.getInstance().createTest(TestNameBuilder.build(result)));
 }
 
 //     @Override
@@ -119,7 +120,7 @@ public void onTestStart(ITestResult result) {
                         "Test Skipped"
                 );
     }
- 
+
     // ================================
     // FINISH
     // ================================

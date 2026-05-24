@@ -3,7 +3,9 @@ package framework.base;
 import framework.config.ConfigManager;
 import framework.driver.DriverFactory;
 import framework.driver.DriverManager;
+import framework.reports.ExtentTestManager;
 import framework.utils.LoggerUtils;
+import framework.utils.TestNameBuilder;
 import framework.validator.ConfigValidator;
 import framework.browserstack.BrowserStackLocalManager;
 import org.testng.annotations.BeforeSuite;
@@ -13,6 +15,7 @@ import io.appium.java_client.AppiumDriver;
 
 import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -64,6 +67,7 @@ public class BaseTest {
         String platform = ConfigManager.getPlatform();
         String execution = ConfigManager.getExecution();
 
+
         // --------------------------------------------
         // Fetch TestNG description
         // Fallback to method name if empty
@@ -86,13 +90,15 @@ public class BaseTest {
         // Build readable session name
         // --------------------------------------------
 
-        String testName =
+        /*String testName =
                 env + "_"
                         + className
                         + "."
                         + readableName
                         + "_"
-                        + device;
+                        + device;*/
+        
+        String testName = TestNameBuilder.build(method);
 
         logger.info("Test Name : {}", testName);
         logger.info("Environment : {}", env);
@@ -270,4 +276,28 @@ public void afterSuite() {
 
         return DriverManager.getDriver();
     }
+
+// ============================================
+// PLATFORM SKIP HELPERS
+// ============================================
+ 
+protected void skipOnIos() {
+
+        if ("ios".equalsIgnoreCase(ConfigManager.getPlatform())) {
+                logger.info("Skipping test execution on iOS platform");
+                ExtentTestManager.getTest().info("Skipping test execution on iOS platform");
+                throw new SkipException("Skipping on iOS");
+        }
+}
+
+protected void skipOnAndroid() {
+
+        if ("android".equalsIgnoreCase(ConfigManager.getPlatform())) {
+                logger.info("Skipping test execution on Android platform");
+                ExtentTestManager.getTest().info("Skipping test execution on Android platform");
+                throw new SkipException("Skipping on Android");
+        }
+       
+}
+
 }

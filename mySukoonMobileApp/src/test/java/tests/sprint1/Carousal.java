@@ -10,8 +10,9 @@ import framework.base.BaseVisualTest;
 
 public class Carousal extends BaseVisualTest {
 
-        @Test(groups = { "otp", "ptp"})
+        @Test(groups = { "otp", "ptp"}, description = "Skipping ON IOS")
         public void testEmailGeneration() {
+                skipOnIos();
                 String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
                 System.out.println("Fetched OTP : " + otp);
                 String email = EmailUtils.generateRandomEmail();
@@ -21,6 +22,7 @@ public class Carousal extends BaseVisualTest {
 
         @Test(groups = { "otp" })
         public void testEmailGeneration1() {
+                skipOnAndroid();
                 String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
                 System.out.println("Fetched OTP : " + otp);
                 String email = EmailUtils.generateRandomEmail();
