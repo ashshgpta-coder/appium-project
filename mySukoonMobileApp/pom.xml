@@ -23,6 +23,7 @@
     <debug>true</debug>
     <video>true</video>
     <networkLogs>true</networkLogs>
+    <groups></groups>
   </properties>
 
   <!-- ===================== -->
@@ -94,6 +95,13 @@
       <version>2.21.0</version>
     </dependency>
 
+
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20251224</version>
+    </dependency>
+
   </dependencies>
 
   <!-- ===================== -->
@@ -113,6 +121,7 @@
           <suiteXmlFiles>
             <suiteXmlFile>testng.xml</suiteXmlFile>
           </suiteXmlFiles>
+          <groups>${groups}</groups>
 
           <!-- Pass all runtime params -->
           <systemPropertyVariables>

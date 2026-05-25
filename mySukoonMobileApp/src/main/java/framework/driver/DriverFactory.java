@@ -1,46 +1,44 @@
 package framework.driver;
 
 import framework.config.ConfigManager;
-
 import framework.resolver.DeviceConfigResolver;
-
 import framework.resolver.ResolvedConfig;
-
 import framework.utils.LoggerUtils;
 
 import io.appium.java_client.AppiumDriver;
-
+import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
-
+import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
 
 import org.apache.logging.log4j.Logger;
 
 import java.io.File;
-
 import java.net.URL;
-
 import java.time.Duration;
-
 import java.util.HashMap;
-
 import java.util.Map;
 
 public class DriverFactory {
 
-        // Logger
+        // ============================================
+        // LOGGER
+        // ============================================
 
-        private static final Logger logger =
+        private static final Logger logger = LoggerUtils.getLogger(DriverFactory.class);
 
-                        LoggerUtils.getLogger(DriverFactory.class);
+        // ============================================
+        // ONE BUILD PER RUN
+        // ============================================
 
-        // ONE build per run
+        private static final String BUILD_NAME = "build-"
+                        + ConfigManager.getEnv()
+                        + "-"
+                        + System.currentTimeMillis();
 
-        private static final String BUILD_NAME =
-
-                        "build-" + ConfigManager.getEnv()
-
-                                        + "-" + System.currentTimeMillis();
+        // ============================================
+        // CREATE DRIVER
+        // ============================================
 
         public static AppiumDriver createDriver(String testName) {
 
@@ -50,741 +48,552 @@ public class DriverFactory {
 
                 String execution = ConfigManager.getExecution();
 
-                boolean debug =
+                boolean debug = Boolean.parseBoolean(
+                                System.getProperty(
+                                                "debug",
+                                                "true"));
 
-                                Boolean.parseBoolean(
+                boolean video = Boolean.parseBoolean(
+                                System.getProperty(
+                                                "video",
+                                                "true"));
 
-                                                System.getProperty("debug", "true")
-
-                                );
-
-                boolean video =
-
-                                Boolean.parseBoolean(
-
-                                                System.getProperty("video", "true")
-
-                                );
-
-                boolean networkLogs =
-
-                                Boolean.parseBoolean(
-
-                                                System.getProperty("networkLogs", "true")
-
-                                );
+                boolean networkLogs = Boolean.parseBoolean(
+                                System.getProperty(
+                                                "networkLogs",
+                                                "true"));
 
                 try {
 
                         logger.info(
-
-                                        "Execution type: " + execution
-
-                        );
+                                        "Execution type: {}",
+                                        execution);
 
                         logger.info(
-
-                                        "Platform: " + config.getPlatformName()
-
-                        );
+                                        "Platform: {}",
+                                        config.getPlatformName());
 
                         logger.info(
+                                        "Device: {}",
+                                        config.getDeviceName());
 
-                                        "Device: " + config.getDeviceName()
-
-                        );
-
-                        // ================================
-
+                        // ============================================
                         // ANDROID
-
-                        // ================================
+                        // ============================================
 
                         if (config.getPlatformName()
-
                                         .equalsIgnoreCase("Android")) {
 
-                                logger.info("Creating Android driver");
+                                logger.info(
+                                                "Creating Android driver");
 
-                                UiAutomator2Options options =
+                                UiAutomator2Options options = new UiAutomator2Options();
 
-                                                new UiAutomator2Options();
+                                // --------------------------------------------
+                                // CORE CAPS
+                                // --------------------------------------------
 
-                                // Core caps
-
-                                options.setPlatformName("Android");
+                                options.setPlatformName(
+                                                "Android");
 
                                 options.setDeviceName(
-
-                                                config.getDeviceName()
-
-                                );
+                                                config.getDeviceName());
 
                                 options.setPlatformVersion(
-
-                                                config.getPlatformVersion()
-
-                                );
+                                                config.getPlatformVersion());
 
                                 options.setAutomationName(
+                                                "UiAutomator2");
 
-                                                "UiAutomator2"
+                                // IMPORTANT
+                                // App should ONLY be set for BrowserStack uploaded app
+                                // OR local execution using apk path
 
-                                );
+                                options.setApp(
+                                                config.getApp());
 
-                                options.setApp(config.getApp());
-
-                                // Reset & common
+                                // --------------------------------------------
+                                // COMMON CAPS
+                                // --------------------------------------------
 
                                 options.setCapability(
-
                                                 "noReset",
-
-                                                false
-
-                                );
+                                                false);
 
                                 options.setCapability(
-
                                                 "fullReset",
+                                                false);
 
-                                                false
-
-                                );
+                                options.setCapability(
+                                                "autoGrantPermissions",
+                                                true);
 
                                 options.setNewCommandTimeout(
+                                                Duration.ofSeconds(300));
 
-                                                Duration.ofSeconds(300)
-
-                                );
-
-                                options.setCapability(
-
-                                                "autoGrantPermissions",
-
-                                                true
-
-                                );
-
-                                // Hybrid / WebView support
+                                // --------------------------------------------
+                                // WEBVIEW SUPPORT
+                                // --------------------------------------------
 
                                 options.setCapability(
-
                                                 "fullContextList",
+                                                true);
 
-                                                true
+                                options.setCapability(
+                                                "nativeWebScreenshot",
+                                                true);
 
-                                );
+                                // ============================================
+                                // LOCAL EXECUTION ONLY
+                                // ============================================
 
-                                String udid =
+                                if ("local".equalsIgnoreCase(
+                                                execution)) {
 
-                                                ConfigManager.getUdid();
+                                        String udid = ConfigManager.getUdid();
 
-                                if (udid != null
-                                                && !udid.isEmpty()) {
+                                        if (udid != null
+                                                        && !udid.isEmpty()) {
 
-                                        options.setCapability(
+                                                options.setCapability(
+                                                                "udid",
+                                                                udid);
+                                        }
 
-                                                        "udid",
-
-                                                        udid
-
-                                        );
-
-                                }
-
-                                // ---------- BrowserStack ----------
-
-                                if ("browserstack".equalsIgnoreCase(execution)) {
-
-                                        logger.info(
-
-                                                        "Connecting to BrowserStack Android session"
-
-                                        );
-
-                                        logger.info("Build Name : {}", BUILD_NAME);
-
-                                        logger.info("Session Name : {}", testName);
-
-                                        Map<String, Object> bstackOptions =
-
-                                                        new HashMap<>();
-
-                                        bstackOptions.put(
-
-                                                        "projectName",
-
-                                                        config.getProjectName()
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "buildName",
-
-                                                        BUILD_NAME
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "sessionName",
-
-                                                        testName
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "debug",
-
-                                                        debug
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "video",
-
-                                                        video
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "networkLogs",
-
-                                                        networkLogs
-
-                                        );
-
-                                        options.setCapability(
-
-                                                        "bstack:options",
-
-                                                        bstackOptions
-
-                                        );
-
-                                        String user =
-
-                                                        ConfigManager.getBrowserStackUser();
-
-                                        String key =
-
-                                                        ConfigManager.getBrowserStackKey();
-
-                                        AppiumDriver driver =
-
-                                                        new AppiumDriver(
-
-                                                                        new URL(
-
-                                                                                        "https://"
-
-                                                                                                        + user
-
-                                                                                                        + ":"
-
-                                                                                                        + key
-
-                                                                                                        + "@hub.browserstack.com/wd/hub"
-
-                                                                        ),
-
-                                                                        options
-
-                                                        );
-
-                                        logger.info(
-
-                                                        "BrowserStack Android driver created successfully"
-
-                                        );
-
-                                        return driver;
-
-                                } else {
-
-                                        // ---------- Local ----------
-
-                                        logger.info(
-
-                                                        "Connecting to local Android Appium server"
-
-                                        );
-
-                                        // Apply additional capabilities from device config if available
+                                        // Apply additional local caps
 
                                         if (config.getDeviceConfig() != null) {
 
-                                                applyDeviceCapabilities(options, config.getDeviceConfig());
-
+                                                applyDeviceCapabilities(
+                                                                options,
+                                                                config.getDeviceConfig());
                                         }
 
-                                        AppiumDriver driver =
+                                        logger.info(
+                                                        "Connecting to local Android Appium server");
 
-                                                        new AppiumDriver(
+                                        AndroidDriver driver = new AndroidDriver(
 
-                                                                        new URL(
+                                                        new URL(
+                                                                        "http://127.0.0.1:4723"),
 
-                                                                                        "http://127.0.0.1:4723"
-
-                                                                        ),
-
-                                                                        options
-
-                                                        );
+                                                        options);
 
                                         logger.info(
-
-                                                        "Local Android driver created successfully"
-
-                                        );
+                                                        "Local Android driver created successfully");
 
                                         return driver;
+                                }
+                                // ============================================
+                                // BROWSERSTACK EXECUTION
+                                // ============================================
 
+                                logger.info(
+                                                "Connecting to BrowserStack Android session");
+
+                                logger.info(
+                                                "Build Name : {}",
+                                                BUILD_NAME);
+
+                                logger.info(
+                                                "Session Name : {}",
+                                                testName);
+
+                                // --------------------------------------------
+                                // BROWSERSTACK OPTIONS
+                                // --------------------------------------------
+
+                                Map<String, Object> bstackOptions = new HashMap<>();
+
+                                bstackOptions.put(
+                                                "projectName",
+                                                config.getProjectName());
+
+                                bstackOptions.put(
+                                                "buildName",
+                                                BUILD_NAME);
+
+                                bstackOptions.put(
+                                                "sessionName",
+                                                testName);
+
+                                bstackOptions.put(
+                                                "debug",
+                                                debug);
+
+                                bstackOptions.put(
+                                                "video",
+                                                video);
+
+                                bstackOptions.put(
+                                                "networkLogs",
+                                                networkLogs);
+
+                                // ============================================
+                                // BROWSERSTACK LOCAL
+                                // ============================================
+
+                                if (ConfigManager.isBrowserStackLocal()) {
+
+                                        bstackOptions.put(
+                                                        "local",
+                                                        true);
+
+                                        String localIdentifier = System.getProperty(
+                                                        "browserstack.localIdentifier");
+
+                                        if (localIdentifier != null
+                                                        && !localIdentifier.isEmpty()) {
+
+                                                bstackOptions.put(
+                                                                "localIdentifier",
+                                                                localIdentifier);
+                                        }
+
+                                        logger.info(
+                                                        "BrowserStack Local enabled");
                                 }
 
+                                // ============================================
+                                // RESIGN APP
+                                // ============================================
+
+                                bstackOptions.put(
+                                                "resignApp",
+                                                false);
+
+                                logger.info(
+                                                "BrowserStack resignApp disabled");
+
+                                // --------------------------------------------
+                                // ATTACH BSTACK OPTIONS
+                                // --------------------------------------------
+
+                                options.setCapability(
+                                                "bstack:options",
+                                                bstackOptions);
+
+                                // IMPORTANT
+                                // DO NOT SET:
+                                // browserstack.local
+                                // browserstack.resignApp
+                                // udid
+                                // bundleId
+                                // bundleID
+                                // for BrowserStack Android cloud sessions
+
+                                String user = ConfigManager.getBrowserStackUser();
+
+                                String key = ConfigManager.getBrowserStackKey();
+
+                                AndroidDriver driver = new AndroidDriver(
+
+                                                new URL(
+                                                                "https://"
+                                                                                + user
+                                                                                + ":"
+                                                                                + key
+                                                                                + "@hub.browserstack.com/wd/hub"),
+
+                                                options);
+
+                                logger.info(
+                                                "BrowserStack Android driver created successfully");
+
+                                return driver;
                         }
 
-                        // ================================
-
+                        // ============================================
                         // IOS
-
-                        // ================================
+                        // ============================================
 
                         else {
 
-                                logger.info("Creating iOS driver");
+                                logger.info(
+                                                "Creating iOS driver");
 
-                                XCUITestOptions options =
+                                XCUITestOptions options = new XCUITestOptions();
 
-                                                new XCUITestOptions();
+                                // --------------------------------------------
+                                // CORE CAPS
+                                // --------------------------------------------
 
-                                // Core caps
-
-                                options.setPlatformName("iOS");
+                                options.setPlatformName(
+                                                "iOS");
 
                                 options.setDeviceName(
-
-                                                config.getDeviceName()
-
-                                );
+                                                config.getDeviceName());
 
                                 options.setPlatformVersion(
-
-                                                config.getPlatformVersion()
-
-                                );
+                                                config.getPlatformVersion());
 
                                 options.setAutomationName(
+                                                "XCUITest");
 
-                                                "XCUITest"
-
-                                );
-
-                                // Hybrid / WebView support
+                                // --------------------------------------------
+                                // WEBVIEW SUPPORT
+                                // --------------------------------------------
 
                                 options.setCapability(
-
                                                 "includeSafariInWebviews",
-
                                                 true);
 
                                 options.setCapability(
-
                                                 "fullContextList",
-
                                                 true);
 
                                 options.setCapability(
-
                                                 "webkitResponseTimeout",
-
                                                 20000);
 
                                 options.setCapability(
-
                                                 "nativeWebTap",
-
                                                 true);
 
-                                // ================================
+                                // ============================================
+                                // LOCAL IOS
+                                // ============================================
 
-                                // IOS LOCAL REAL DEVICE SUPPORT
-
-                                // ================================
-
-                                String executionType = ConfigManager.getExecution();
-
-                                if ("local".equalsIgnoreCase(executionType)) {
+                                if ("local".equalsIgnoreCase(
+                                                execution)) {
 
                                         logger.info(
-
                                                         "Using installed iOS app via bundleId");
 
                                         options.setBundleId(
-
                                                         "ae.tameen.myoic.stg");
 
                                         options.setUdid(
-
                                                         ConfigManager.getUdid());
 
-                                        options.setDeviceName(
-
-                                                        config.getDeviceName());
-
-                                        options.setPlatformVersion(
-
-                                                        config.getPlatformVersion());
-
                                         options.setCapability(
-
                                                         "xcodeSigningId",
-
                                                         "iPhone Developer");
 
                                         options.setCapability(
-
                                                         "autoAcceptAlerts",
-
                                                         true);
 
-                                } else {
-
-                                        // BrowserStack / uploaded app
-
-                                        options.setApp(config.getApp());
-
-                                }
-
-                                // Reset & common
-
-                                options.setCapability(
-
-                                                "noReset",
-
-                                                false
-
-                                );
-
-                                options.setCapability(
-
-                                                "fullReset",
-
-                                                false
-
-                                );
-
-                                options.setNewCommandTimeout(
-
-                                                Duration.ofSeconds(300)
-
-                                );
-
-                                String udid =
-
-                                                ConfigManager.getUdid();
-
-                                if (udid != null
-                                                && !udid.isEmpty()) {
+                                        options.setCapability(
+                                                        "noReset",
+                                                        false);
 
                                         options.setCapability(
-
-                                                        "udid",
-
-                                                        udid
-
-                                        );
-
-                                }
-
-                                // ---------- BrowserStack ----------
-
-                                if ("browserstack".equalsIgnoreCase(execution)) {
-
-                                        logger.info(
-
-                                                        "Connecting to BrowserStack iOS session"
-
-                                        );
-
-                                        logger.info("Build Name : {}", BUILD_NAME);
-
-                                        logger.info("Session Name : {}", testName);
-
-                                        Map<String, Object> bstackOptions =
-
-                                                        new HashMap<>();
-
-                                        bstackOptions.put(
-
-                                                        "projectName",
-
-                                                        config.getProjectName()
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "buildName",
-
-                                                        BUILD_NAME
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "sessionName",
-
-                                                        testName
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "debug",
-
-                                                        debug
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "video",
-
-                                                        video
-
-                                        );
-
-                                        bstackOptions.put(
-
-                                                        "networkLogs",
-
-                                                        networkLogs
-
-                                        );
-
-                                        options.setCapability(
-
-                                                        "bstack:options",
-
-                                                        bstackOptions
-
-                                        );
-
-                                        String user =
-
-                                                        ConfigManager.getBrowserStackUser();
-
-                                        String key =
-
-                                                        ConfigManager.getBrowserStackKey();
-
-                                        AppiumDriver driver =
-
-                                                        new AppiumDriver(
-
-                                                                        new URL(
-
-                                                                                        "https://"
-
-                                                                                                        + user
-
-                                                                                                        + ":"
-
-                                                                                                        + key
-
-                                                                                                        + "@hub.browserstack.com/wd/hub"
-
-                                                                        ),
-
-                                                                        options
-
-                                                        );
-
-                                        logger.info(
-
-                                                        "BrowserStack iOS driver created successfully"
-
-                                        );
-
-                                        return driver;
-
-                                } else {
-
-                                        // ---------- Local ----------
-
-                                        logger.info(
-
-                                                        "Connecting to local iOS Appium server"
-
-                                        );
-
-                                        // Apply additional capabilities from device config if available
+                                                        "fullReset",
+                                                        false);
+
+                                        options.setNewCommandTimeout(
+                                                        Duration.ofSeconds(300));
 
                                         if (config.getDeviceConfig() != null) {
 
-                                                applyDeviceCapabilities(options, config.getDeviceConfig());
-
+                                                applyDeviceCapabilities(
+                                                                options,
+                                                                config.getDeviceConfig());
                                         }
 
-                                        AppiumDriver driver =
+                                        logger.info(
+                                                        "Connecting to local iOS Appium server");
 
-                                                        new AppiumDriver(
+                                        IOSDriver driver = new IOSDriver(
 
-                                                                        new URL(
+                                                        new URL(
+                                                                        "http://127.0.0.1:4723"),
 
-                                                                                        "http://127.0.0.1:4723"
-
-                                                                        ),
-
-                                                                        options
-
-                                                        );
+                                                        options);
 
                                         logger.info(
-
-                                                        "Local iOS driver created successfully"
-
-                                        );
+                                                        "Local iOS driver created successfully");
 
                                         return driver;
-
                                 }
 
+                                // ============================================
+                                // BROWSERSTACK IOS
+                                // ============================================
+
+                                options.setApp(
+                                                config.getApp());
+
+                                options.setCapability(
+                                                "noReset",
+                                                false);
+
+                                options.setCapability(
+                                                "fullReset",
+                                                false);
+
+                                options.setNewCommandTimeout(
+                                                Duration.ofSeconds(300));
+
+                                logger.info(
+                                                "Connecting to BrowserStack iOS session");
+
+                                logger.info(
+                                                "Build Name : {}",
+                                                BUILD_NAME);
+
+                                logger.info(
+                                                "Session Name : {}",
+                                                testName);
+
+                                Map<String, Object> bstackOptions = new HashMap<>();
+
+                                bstackOptions.put(
+                                                "projectName",
+                                                config.getProjectName());
+
+                                bstackOptions.put(
+                                                "buildName",
+                                                BUILD_NAME);
+
+                                bstackOptions.put(
+                                                "sessionName",
+                                                testName);
+
+                                bstackOptions.put(
+                                                "debug",
+                                                debug);
+
+                                bstackOptions.put(
+                                                "video",
+                                                video);
+
+                                bstackOptions.put(
+                                                "networkLogs",
+                                                networkLogs);
+
+                                if (ConfigManager.isBrowserStackLocal()) {
+
+                                        bstackOptions.put(
+                                                        "local",
+                                                        true);
+
+                                        String localIdentifier = System.getProperty(
+                                                        "browserstack.localIdentifier");
+
+                                        if (localIdentifier != null
+                                                        && !localIdentifier.isEmpty()) {
+
+                                                bstackOptions.put(
+                                                                "localIdentifier",
+                                                                localIdentifier);
+                                        }
+
+                                        logger.info(
+                                                        "BrowserStack Local enabled");
+                                }
+
+                                //bstackOptions.put(
+                                                //"resignApp",
+                                                //false);
+
+                                options.setCapability(
+                                                "bstack:options",
+                                                bstackOptions);
+
+                                String user = ConfigManager.getBrowserStackUser();
+
+                                String key = ConfigManager.getBrowserStackKey();
+
+                                IOSDriver driver = new IOSDriver(
+
+                                                new URL(
+                                                                "https://"
+                                                                                + user
+                                                                                + ":"
+                                                                                + key
+                                                                                + "@hub.browserstack.com/wd/hub"),
+
+                                                options);
+
+                                logger.info(
+                                                "BrowserStack iOS driver created successfully");
+
+                                return driver;
                         }
 
                 } catch (Exception e) {
 
                         logger.error(
-
                                         "Driver creation failed",
-
-                                        e
-
-                        );
+                                        e);
 
                         throw new RuntimeException(
-
                                         "Driver creation failed",
-
-                                        e
-
-                        );
-
+                                        e);
                 }
-
         }
 
+        // ============================================
+        // VALIDATE CONFIG
+        // ============================================
+
         private static void validateConfig(
-
-                        ResolvedConfig config
-
-        ) {
+                        ResolvedConfig config) {
 
                 if (config.getPlatformName() == null
-
                                 || config.getPlatformName().isEmpty()) {
 
                         throw new RuntimeException(
-
-                                        "platformName missing"
-
-                        );
-
+                                        "platformName missing");
                 }
 
                 if (config.getDeviceName() == null
-
                                 || config.getDeviceName().isEmpty()) {
 
                         throw new RuntimeException(
-
-                                        "deviceName missing"
-
-                        );
-
+                                        "deviceName missing");
                 }
 
                 if (config.getApp() == null
-
                                 || config.getApp().isEmpty()) {
 
                         throw new RuntimeException(
-
-                                        "app missing"
-
-                        );
-
+                                        "app missing");
                 }
 
-                String execution =
+                String execution = ConfigManager.getExecution();
 
-                                ConfigManager.getExecution();
+                if ("browserstack".equalsIgnoreCase(
+                                execution)) {
 
-                if ("browserstack".equalsIgnoreCase(execution)) {
+                        String user = ConfigManager.getBrowserStackUser();
 
-                        String user =
+                        String key = ConfigManager.getBrowserStackKey();
 
-                                        ConfigManager.getBrowserStackUser();
-
-                        String key =
-
-                                        ConfigManager.getBrowserStackKey();
-
-                        if (user == null || user.isEmpty()) {
+                        if (user == null
+                                        || user.isEmpty()) {
 
                                 throw new RuntimeException(
-
-                                                "BrowserStack username missing"
-
-                                );
-
+                                                "BrowserStack username missing");
                         }
 
-                        if (key == null || key.isEmpty()) {
+                        if (key == null
+                                        || key.isEmpty()) {
 
                                 throw new RuntimeException(
-
-                                                "BrowserStack accessKey missing"
-
-                                );
-
+                                                "BrowserStack accessKey missing");
                         }
-
                 }
 
-                if (!config.getApp().startsWith("bs://")) {
+                if (!config.getApp()
+                                .startsWith("bs://")) {
 
-                        File file =
-
-                                        new File(config.getApp());
+                        File file = new File(config.getApp());
 
                         if (!file.exists()) {
 
                                 throw new RuntimeException(
-
                                                 "App file not found: "
-
-                                                                + config.getApp()
-
-                                );
-
+                                                                + config.getApp());
                         }
-
                 }
-
         }
 
-        /**
-         * 
-         * Apply additional device capabilities from emulator/real device configuration
-         * 
-         */
+        // ============================================
+        // APPLY DEVICE CAPS
+        // ============================================
 
         private static void applyDeviceCapabilities(
 
@@ -792,7 +601,8 @@ public class DriverFactory {
 
                         Map<String, Object> deviceConfig) {
 
-                logger.info("Applying additional device capabilities from configuration");
+                logger.info(
+                                "Applying additional device capabilities from configuration");
 
                 for (Map.Entry<String, Object> entry : deviceConfig.entrySet()) {
 
@@ -800,70 +610,66 @@ public class DriverFactory {
 
                         Object value = entry.getValue();
 
-                        // Skip standard capabilities that are already set
-
                         if (key.equals("deviceName")
-
                                         || key.equals("platformName")
-
                                         || key.equals("platformVersion")
-
                                         || key.equals("automationName")) {
 
                                 continue;
+                        }
 
+                        if ("browserstack".equalsIgnoreCase(
+                                        ConfigManager.getExecution())) {
+
+                                if (key.equals("udid")
+                                                || key.equals("bundleId")
+                                                || key.equals("bundleID")
+                                                || key.equals("appPackage")
+                                                || key.equals("appActivity")
+                                                || key.equals("skipServerInstallation")
+                                                || key.equals("systemPort")
+                                                || key.equals("chromedriverPorts")) {
+
+                                        logger.info(
+                                                        "Skipping local-only capability for BrowserStack: {}",
+                                                        key);
+
+                                        continue;
+                                }
                         }
 
                         try {
 
                                 if (options instanceof UiAutomator2Options) {
 
-                                        UiAutomator2Options androidOptions =
+                                        UiAutomator2Options androidOptions = (UiAutomator2Options) options;
 
-                                                        (UiAutomator2Options) options;
-
-                                        androidOptions.setCapability(key, value);
+                                        androidOptions.setCapability(
+                                                        key,
+                                                        value);
 
                                 } else if (options instanceof XCUITestOptions) {
 
-                                        XCUITestOptions iosOptions =
+                                        XCUITestOptions iosOptions = (XCUITestOptions) options;
 
-                                                        (XCUITestOptions) options;
-
-                                        iosOptions.setCapability(key, value);
-
+                                        iosOptions.setCapability(
+                                                        key,
+                                                        value);
                                 }
 
                                 logger.info(
-
-                                                "Applied capability: "
-
-                                                                + key
-
-                                                                + " = "
-
-                                                                + value);
+                                                "Applied capability: {} = {}",
+                                                key,
+                                                value);
 
                         } catch (Exception e) {
 
                                 logger.warn(
-
-                                                "Failed to apply capability: "
-
-                                                                + key
-
-                                                                + " = "
-
-                                                                + value
-
-                                                                + ". Error: "
-
-                                                                + e.getMessage());
-
+                                                "Failed to apply capability: {} = {}",
+                                                key,
+                                                value,
+                                                e);
                         }
-
                 }
-
         }
-
 }
