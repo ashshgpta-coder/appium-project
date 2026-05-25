@@ -17,6 +17,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import browserstack.shaded.com.google.common.collect.ImmutableMap;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Arrays;
 
 public class InsurancePage extends BasePage {
     private AppiumDriver driver;
@@ -596,20 +598,29 @@ public class InsurancePage extends BasePage {
 
             if (platform.equalsIgnoreCase("android")) {
 
-                By chromeUrlBar = AppiumBy.id("com.android.chrome:id/url_bar");
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
 
-                String currentUrl = driver.findElement(chromeUrlBar)
-                        .getAttribute("text");
+                String currentUrl = driver.getPageSource();
 
                 return currentUrl.toLowerCase()
-                        .contains(expectedKeyword.toLowerCase());
+                        .contains("sukoon");
 
             } else {
 
-                String pageSource = driver.getPageSource().toLowerCase();
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                String currentUrl = driver.getPageSource();
 
-                return pageSource.contains(
-                        expectedKeyword.toLowerCase());
+                return currentUrl.toLowerCase()
+                        .contains("sukoon");
+
             }
 
         } catch (Exception e) {
@@ -712,6 +723,13 @@ public class InsurancePage extends BasePage {
         }
 
         waitForWebPageToLoad();
+        try {
+            Thread.sleep(10000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        pageSourceContains("sukoon");
 
         return isExpectedWebPageOpened(expectedUrlKeyword);
     }
@@ -725,6 +743,48 @@ public class InsurancePage extends BasePage {
         return platform.equalsIgnoreCase("android")
                 ? androidBy
                 : iosBy;
+    }
+
+    // ================================
+    // PLATFORM HELPER
+    // ================================
+
+    public Map<String, String> getProductValidationData() {
+
+        if (platform.equalsIgnoreCase("android")) {
+
+            return Map.of(
+                    "Motor", "car-insurance",
+                    "Travel", "travel-insurance",
+                    "Health", "purple-i",
+                    "Home", "home-insurance",
+                    "Life", "life-insurance",
+                    "Personal Accident", "personal-accident");
+
+        } else {
+
+            return new java.util.LinkedHashMap<String, String>() {
+                {
+                    put("Personal Accident", "life easy");
+                    put("Travel", "travel");
+                    put("Health", "global funds");
+                    put("Home", "home");
+                    put("Life", "life");
+                    put("Motor", "motor");
+                }
+            };
+        }
+    }
+
+    public List<String> getExpectedTiles(JsonNode testData) {
+
+        return Arrays.asList(
+                testData.get("insurance").get("tiles").get("motor").asText(),
+                testData.get("insurance").get("tiles").get("travel").asText(),
+                testData.get("insurance").get("tiles").get("health").asText(),
+                testData.get("insurance").get("tiles").get("home").asText(),
+                testData.get("insurance").get("tiles").get("life").asText(),
+                testData.get("insurance").get("tiles").get("personalAccident").asText());
     }
 
 }

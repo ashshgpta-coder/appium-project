@@ -12,7 +12,6 @@ import org.testng.annotations.Test;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -92,11 +91,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 Assert.assertTrue(homePage.areQuickLinksDisplayed(),
                                 testData.get("validation").get("messages").get("quickLinksDisplayed").asText());
 
-                List<String> expectedQuickLinks = Arrays.asList(
-                                testData.get("home").get("quickLinks").get("link1").asText(),
-                                testData.get("home").get("quickLinks").get("link2").asText(),
-                                testData.get("home").get("quickLinks").get("link3").asText(),
-                                testData.get("home").get("quickLinks").get("link4").asText());
+                List<String> expectedQuickLinks =homePage.getExpectedQuickLinks(testData);
 
                 Assert.assertEquals(homePage.getQuickLinksText(), expectedQuickLinks,
                                 testData.get("validation").get("messages").get("quickLinksText").asText());
@@ -154,7 +149,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                         homePage.clickGetStarted();
 
                 } else {
-                        System.out.println("Carousel screen not displayed. App landed directly on Welcome Screen.");
+                        ReportStep.info("Carousel screen not displayed. App landed directly on Welcome Screen.");
                 }
 
                 // Start of AC 1
@@ -176,13 +171,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 Assert.assertTrue(insurancePage.areAllTilesDisplayed(),
                                 testData.get("validation").get("messages").get("allTilesDisplayed").asText());
 
-                List<String> expectedTiles = Arrays.asList(
-                                testData.get("insurance").get("tiles").get("motor").asText(),
-                                testData.get("insurance").get("tiles").get("travel").asText(),
-                                testData.get("insurance").get("tiles").get("health").asText(),
-                                testData.get("insurance").get("tiles").get("home").asText(),
-                                testData.get("insurance").get("tiles").get("life").asText(),
-                                testData.get("insurance").get("tiles").get("personalAccident").asText());
+                List<String> expectedTiles =insurancePage.getExpectedTiles(testData);
 
                 Assert.assertEquals(insurancePage.getAllTilesText(), expectedTiles,
                                 testData.get("validation").get("messages").get("tilesCount").asText());
@@ -215,30 +204,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 // AC 7 is missing in the story
                 // AC 8 will be covered in Visual test
 
-                String platform = driver.getCapabilities()
-                                .getPlatformName()
-                                .toString();
-
-                Map<String, String> products =
-
-                                platform.equalsIgnoreCase("android")
-
-                                                ? Map.of(
-                                                                "Motor", "car-insurance",
-                                                                "Travel", "travel-insurance",
-                                                                "Health", "purple-i",
-                                                                "Home", "home-insurance",
-                                                                "Life", "life-insurance",
-                                                                "Personal Accident", "personal-accident")
-
-                                                : Map.of(
-                                                                "Motor", "car insurance",
-                                                                "Travel", "travel insurance",
-                                                                // "Health", "tailor-made",
-                                                                "Health", "purple",
-                                                                "Home", "home insurance",
-                                                                "Life", "life insurance",
-                                                                "Personal Accident", "personal accident");
+                Map<String, String> products =insurancePage.getProductValidationData();
 
                 products.forEach((productName, expectedKeyword) -> {
 

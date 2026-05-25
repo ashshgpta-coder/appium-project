@@ -3,8 +3,10 @@ package framework.pages;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.AppiumBy;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.openqa.selenium.By;
+import com.fasterxml.jackson.databind.JsonNode;
 import framework.base.BasePage;
 
 public class HomePage extends BasePage {
@@ -290,6 +292,15 @@ public class HomePage extends BasePage {
 
         public String getLandingScreenTitle() {
                 return getText(androidScreenTitle, iosScreenTitle);
+        }
+
+        public List<String> getExpectedQuickLinks(JsonNode testData) {
+
+                return Arrays.asList(
+                                testData.get("home").get("quickLinks").get("link1").asText(),
+                                testData.get("home").get("quickLinks").get("link2").asText(),
+                                testData.get("home").get("quickLinks").get("link3").asText(),
+                                testData.get("home").get("quickLinks").get("link4").asText());
         }
 
 }
