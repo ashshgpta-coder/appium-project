@@ -226,7 +226,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                                                 ? Map.of(
                                                                 "Motor", "car-insurance",
                                                                 "Travel", "travel-insurance",
-                                                                "Health", "sukoon-purple",
+                                                                "Health", "purple-i",
                                                                 "Home", "home-insurance",
                                                                 "Life", "life-insurance",
                                                                 "Personal Accident", "personal-accident")
