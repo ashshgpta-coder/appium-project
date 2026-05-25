@@ -1,4 +1,4 @@
-package tests;
+package tests.functional.sprint2;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

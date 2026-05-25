@@ -1,4 +1,4 @@
-package tests;
+package tests.visual;
 
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
