@@ -1,4 +1,4 @@
-package tests.sprint1;
+package tests;
 
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
@@ -8,27 +8,7 @@ import framework.utils.UserDataUtils;
 import org.testng.annotations.Test;
 import framework.base.BaseVisualTest;
 
-public class SampleCarousal extends BaseVisualTest {
-
-        @Test(groups = { "otp", "ptp"}, description = "Skipping ON IOS")
-        public void testEmailGeneration() {
-                skipOnIos();
-                String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
-                System.out.println("Fetched OTP : " + otp);
-                String email = EmailUtils.generateRandomEmail();
-                System.out.println(email);
-                UserDataUtils.saveUser(email);
-        }
-
-        @Test(groups = { "otp" })
-        public void testEmailGeneration1() {
-                skipOnAndroid();
-                String otp = EmailUtils.fetchOtp("sukone@yopmail.com");
-                System.out.println("Fetched OTP : " + otp);
-                String email = EmailUtils.generateRandomEmail();
-                System.out.println(email);
-                UserDataUtils.saveUser(email);
-        }
+public class Carousal extends BaseVisualTest {
 
         @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal One")
 
