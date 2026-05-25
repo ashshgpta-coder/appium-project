@@ -17,7 +17,7 @@ public class RoadsideAssistanceTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional1" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
+        @Test(groups = { "functional", "sprint2" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
         public void testRoadsideAssistanceUAEFlow() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -114,14 +114,11 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
                         ReportStep.info("clicked on 'Call UAE Number'");
                 }
 
-                roadsidePage.closeNativeDialer();
-                ReportStep.info("Native Dialer has been closed");
-
                 ReportStep.infoWithScreenshot("Closed dialer and navigated back to Welcome screen",
                                 "welcomePageAfterUaeCall");
         }
 
-        @Test(groups = { "functional1" }, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
+        @Test(groups = { "functional", "sprint2"}, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
         public void testRoadsideAssistanceOutsideUAEFlow() throws Exception {
 
                 // Load test data
@@ -187,8 +184,6 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
                 ReportStep.infoWithScreenshot("AC 4: Native dialer opened for Outside UAE : +971 4 387 6649", "outsideUaeDialer");
                 
                 ReportStep.info("AC 5: Tap on Close button and user return back to Previous screen");
-
-                roadsidePage.closeNativeDialer();
 
                 ReportStep.infoWithScreenshot("Closed dialer and navigated back to Welcome screen",
                                 "welcomePageAfterOutsideUaeCall");

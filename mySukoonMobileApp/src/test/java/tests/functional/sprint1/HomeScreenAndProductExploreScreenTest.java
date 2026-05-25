@@ -4,7 +4,7 @@ import framework.base.BaseTest;
 import framework.driver.DriverManager;
 import framework.reports.ReportStep;
 import framework.pages.HomePage;
-import framework.pages.InsurancePage;
+import framework.pages.ProductExplorePage;
 import io.appium.java_client.AppiumDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -15,7 +15,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Map;
 
-public class SukoonWelcomeFlowTest extends BaseTest {
+public class HomeScreenAndProductExploreScreenTest extends BaseTest {
 
         private JsonNode testData;
 
@@ -27,7 +27,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
                 testData = mapper.readTree(dataFile);
 
                 AppiumDriver driver = DriverManager.getDriver();
-                InsurancePage insurancePage = new InsurancePage(driver);
+                ProductExplorePage insurancePage = new ProductExplorePage(driver);
                 HomePage homePage = new HomePage(driver);
 
                 // Below getWelcomeTitle function commented due to IOS Locatos issue
@@ -143,7 +143,7 @@ public class SukoonWelcomeFlowTest extends BaseTest {
 
                 AppiumDriver driver = DriverManager.getDriver();
                 HomePage homePage = new HomePage(driver);
-                InsurancePage insurancePage = new InsurancePage(driver);
+                ProductExplorePage insurancePage = new ProductExplorePage(driver);
 
                 if (homePage.isCarouselDisplayed()) {
                         homePage.clickGetStarted();

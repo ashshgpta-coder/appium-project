@@ -7,7 +7,6 @@ import io.appium.java_client.remote.SupportsContextSwitching;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.remote.RemoteWebElement;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -466,4 +465,23 @@ public class FindSupportPage extends BasePage {
                 }
         }
 
+
+
+       public void scrollToTextbrowseFAQ(String text) {
+
+        try {
+
+                driver.findElement(
+                                AppiumBy.androidUIAutomator(
+                                                "new UiScrollable(new UiSelector().scrollable(true))"
+                                                                + ".scrollIntoView(new UiSelector().textContains(\""
+                                                                + text + "\"))"));
+
+                Thread.sleep(2000);
+
+        } catch (Exception e) {
+
+                System.out.println("Unable to scroll to text: " + text);
+        }
+}
 }

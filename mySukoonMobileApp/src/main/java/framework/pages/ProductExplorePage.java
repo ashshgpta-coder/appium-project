@@ -20,11 +20,11 @@ import browserstack.shaded.com.google.common.collect.ImmutableMap;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Arrays;
 
-public class InsurancePage extends BasePage {
+public class ProductExplorePage extends BasePage {
     private AppiumDriver driver;
     private String platform;
 
-    public InsurancePage(AppiumDriver driver) {
+    public ProductExplorePage(AppiumDriver driver) {
         super(driver);
         this.driver = DriverManager.getDriver();
         this.platform = driver.getCapabilities().getPlatformName().toString();
@@ -491,7 +491,7 @@ public class InsurancePage extends BasePage {
         }
     }
 
-    private static final Logger logger = LoggerUtils.getLogger(InsurancePage.class);
+    private static final Logger logger = LoggerUtils.getLogger(ProductExplorePage.class);
 
     private void validateOffer(String productName, By offerLocator) {
 

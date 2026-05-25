@@ -14,7 +14,6 @@ import org.testng.annotations.Test;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
 
 public class FindSupportLink extends BaseTest {
 
@@ -216,7 +215,7 @@ public class FindSupportLink extends BaseTest {
         // // );
         // }
 
-        @Test(groups = { "functionalFS" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
+        @Test(groups = { "functional", "sprint2" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
         public void validateFindSupportScreenComponents() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -311,13 +310,22 @@ public class FindSupportLink extends BaseTest {
                 // supportPage.scrollToElement(driver, faq);
                 // Thread.sleep(2000);
 
+                // String platform = driver.getCapabilities().getPlatformName().name();
+                // if (platform == "android") {
+                //         supportPage.scrollToText("Browse FAQs");
+                // } else {
+                //         HashMap<String, Object> swipeObject = new HashMap<>();
+                //         swipeObject.put("direction", "up");
+                //         // driver.executeScript("mobile: swipe", swipeObject);
+                //         driver.executeScript("mobile: swipeGesture", swipeObject);
+
+                // }
+
                 String platform = driver.getCapabilities().getPlatformName().name();
-                if (platform == "android") {
+
+                if (platform.equalsIgnoreCase("android")) {
+
                         supportPage.scrollToText("Browse FAQs");
-                } else {
-                        HashMap<String, Object> swipeObject = new HashMap<>();
-                        swipeObject.put("direction", "up");
-                        driver.executeScript("mobile: swipe", swipeObject);
 
                 }
 
@@ -333,7 +341,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "functionalFS" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
+        @Test(groups = { "functional", "sprint2" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
         public void validateLoaderForDynamicContent() throws IOException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -385,7 +393,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "functionalFS" }, description = "Req: 268993 | AC5-AC10: Validate contact option actions - Call UAE, Call Outside UAE, Chat, Email, Website, Browse FAQs")
+        @Test(groups = { "functional", "sprint2" }, description = "Req: 268993 | AC5-AC10: Validate contact option actions - Call UAE, Call Outside UAE, Chat, Email, Website, Browse FAQs")
         public void validateContactOptionActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -505,17 +513,25 @@ public class FindSupportLink extends BaseTest {
                    String ac9LogMessage = testData.get("findSupport").get("logMessages").get("ac9Validation").asText();
                 ReportStep.info(ac9LogMessage);
                 
+                // String platform = driver.getCapabilities().getPlatformName().name();
+
+                // if (platform =="android") {
+                //         supportPage.scrollToText("Browse FAQs");
+                // } else {
+                //         HashMap<String, Object> swipeObject = new HashMap<>();
+                //         swipeObject.put("direction", "up");
+                //         driver.executeScript("mobile: swipe", swipeObject);
+
+                // }
+
                 String platform = driver.getCapabilities().getPlatformName().name();
 
-                if (platform =="android") {
+                if (platform.equalsIgnoreCase("android")) {
+
                         supportPage.scrollToText("Browse FAQs");
-                } else {
-                        HashMap<String, Object> swipeObject = new HashMap<>();
-                        swipeObject.put("direction", "up");
-                        driver.executeScript("mobile: swipe", swipeObject);
 
                 }
-                
+
                 supportPage.clickBrowseFaqs();
 
                 Assert.assertTrue(
@@ -523,17 +539,29 @@ public class FindSupportLink extends BaseTest {
                                 testData.get("findSupport").get("validationMessages").get("faqWebViewOpened").asText());
 
                 // Navigate back to Find Support screen
-                Thread.sleep(2000);
-                supportPage.clickBackButton();
-                if (platform =="android") {
-                       supportPage.scrollUpToText("GET IN TOUCH");
-                } else {
-                        HashMap<String, Object> swipeObject = new HashMap<>();
-                        swipeObject.put("direction", "down");
-                        driver.executeScript("mobile: swipe", swipeObject);
+                // Thread.sleep(5000);
+                // supportPage.clickBackButton();
+                // if (platform =="android") {
+                //        supportPage.scrollUpToText("GET IN TOUCH");
+                // } else {
+                //         HashMap<String, Object> swipeObject = new HashMap<>();
+                //         swipeObject.put("direction", "down");
+                //         driver.executeScript("mobile: swipe", swipeObject);
 
-                }
-                
+                // }
+Thread.sleep(5000);
+
+if (platform.equalsIgnoreCase("android")) {
+
+        supportPage.navigateBack();
+        Thread.sleep(3000);
+        supportPage.scrollUpToText("GET IN TOUCH");
+
+} else {
+
+        supportPage.clickBackButton();
+
+}
 
                 Assert.assertTrue(
                                 supportPage.isGetInTouchScreenDisplayed(),

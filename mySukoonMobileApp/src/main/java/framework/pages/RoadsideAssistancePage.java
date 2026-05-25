@@ -246,24 +246,6 @@ public class RoadsideAssistancePage extends BasePage {
         click(androidUaeButton, iosoutsideUaeButtoncall);
     }
 
-    public void closeNativeDialer() {
-
-        String platform = driver.getCapabilities()
-                .getPlatformName()
-                .name();
-
-        if (platform.equalsIgnoreCase("android")) {
-
-            driver.navigate().back();
-
-        } 
-        // else {
-
-        //     driver.findElement(iosDialerCancelButton).click();
-
-        // }
-    }
-
     public void waitForUaeDialerPopup() throws InterruptedException {
 
         String platform = driver.getCapabilities()
