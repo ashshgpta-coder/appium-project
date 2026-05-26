@@ -89,7 +89,7 @@ public class FindSupportPage extends BasePage {
 
         // Contact Options - iOS
         private final By callUaeTollFreeIos = AppiumBy.id("find-support-phone-0");
-        private final By callOutsideUaeTollFreeIos = AppiumBy.id("find-support-phone-1");
+        private final By callOutsideUaeTollFreeIos = AppiumBy.accessibilityId("find-support-phone-1");
         private final By chatWithUsIos = AppiumBy.id("find-support-chat");
         private final By emailIos = AppiumBy.id("find-support-email");
         // Working Hours - iOS
@@ -118,6 +118,14 @@ public class FindSupportPage extends BasePage {
         private final By websiteWebViewAndroid = AppiumBy.xpath(
                         "(//android.widget.TextView[@text=\"THROUGH EVERY DOOR, BREATH AND JOURNEY \"])[2]");
          private final By buyOnlineAndroid=AppiumBy.xpath("//android.widget.Button[@text='BUY ONLINE']");
+
+         private final By callButtonAndroid=AppiumBy.accessibilityId("Call 80078 5666");
+
+         private final By callButtonIOS=AppiumBy.accessibilityId("Call 80078 5666");
+
+         private final By callOutSideButtonAndroid=AppiumBy.accessibilityId("Call +971 4 230 2599");
+
+         private final By callOutSideButtonIOS=AppiumBy.accessibilityId("Call +971 4 230 2599");
 
         
 
@@ -465,23 +473,14 @@ public class FindSupportPage extends BasePage {
                 }
         }
 
+        public void clickOnCall() {
 
+                click(callButtonAndroid, callButtonIOS);
+                }
 
-       public void scrollToTextbrowseFAQ(String text) {
-
-        try {
-
-                driver.findElement(
-                                AppiumBy.androidUIAutomator(
-                                                "new UiScrollable(new UiSelector().scrollable(true))"
-                                                                + ".scrollIntoView(new UiSelector().textContains(\""
-                                                                + text + "\"))"));
-
-                Thread.sleep(2000);
-
-        } catch (Exception e) {
-
-                System.out.println("Unable to scroll to text: " + text);
+        public void clickOnCallOutSideUAE() {
+                // TODO Auto-generated method stub
+                click(callOutSideButtonAndroid, callOutSideButtonIOS);
+                }
         }
-}
-}
+
