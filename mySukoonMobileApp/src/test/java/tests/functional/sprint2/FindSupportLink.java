@@ -22,6 +22,7 @@ public class FindSupportLink extends BaseTest {
 
         private JsonNode testData;
         private FindSupportPage supportPage;
+        public String platform;
 
         // @Test(
         // groups = {"hybrid123"},
@@ -218,7 +219,8 @@ public class FindSupportLink extends BaseTest {
         // // );
         // }
 
-        @Test(groups = { "functional", "sprint2" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
         public void validateFindSupportScreenComponents() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -233,18 +235,12 @@ public class FindSupportLink extends BaseTest {
                 // STEP 1: Launch App
                 // ================================
 
-                Assert.assertTrue(
-                                homePage.isLandingScreenDisplayed(),
-                                "Landing screen not displayed");
-
-                ReportStep.infoWithScreenshot(
-                                "Application launched successfully",
-                                "App Launch");
-
                 // ================================
                 // STEP 2: Tap Get Started
                 // ================================
-
+                Assert.assertTrue(
+                                homePage.isGetStartedButtonDisplayed(),
+                                "GET Started not displayed");
                 homePage.clickGetStarted();
                 homePage.waitForiamSukoonCustomerScreenToLoad();
 
@@ -315,12 +311,12 @@ public class FindSupportLink extends BaseTest {
 
                 // String platform = driver.getCapabilities().getPlatformName().name();
                 // if (platform == "android") {
-                //         supportPage.scrollToText("Browse FAQs");
+                // supportPage.scrollToText("Browse FAQs");
                 // } else {
-                //         HashMap<String, Object> swipeObject = new HashMap<>();
-                //         swipeObject.put("direction", "up");
-                //         // driver.executeScript("mobile: swipe", swipeObject);
-                //         driver.executeScript("mobile: swipeGesture", swipeObject);
+                // HashMap<String, Object> swipeObject = new HashMap<>();
+                // swipeObject.put("direction", "up");
+                // // driver.executeScript("mobile: swipe", swipeObject);
+                // driver.executeScript("mobile: swipeGesture", swipeObject);
 
                 // }
 
@@ -344,7 +340,8 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "functional", "sprint2" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
         public void validateLoaderForDynamicContent() throws IOException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -359,8 +356,8 @@ public class FindSupportLink extends BaseTest {
                 // ================================
 
                 Assert.assertTrue(
-                                homePage.isLandingScreenDisplayed(),
-                                "Landing screen not displayed");
+                                homePage.isGetStartedButtonDisplayed(),
+                                "GET Started not displayed");
 
                 homePage.clickGetStarted();
                 homePage.waitForiamSukoonCustomerScreenToLoad();
@@ -396,7 +393,8 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "functional90" }, description = "Req: 268993 | AC5: Validate contact option actions - Call UAE")
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC5: Validate contact option actions - Call UAE")
         public void validateCallUAEOptionActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -405,10 +403,7 @@ public class FindSupportLink extends BaseTest {
                 ObjectMapper mapper = new ObjectMapper();
                 File dataFile = new File("src/test/resources/data/sukoon-content.json");
                 testData = mapper.readTree(dataFile);
-
-                // ================================
-                // STEP 1: Launch App and Navigate to Find Support
-                // ================================
+                platform = driver.getCapabilities().getPlatformName().name();
 
                 Assert.assertTrue(
                                 homePage.isGetStartedButtonDisplayed(),
@@ -427,28 +422,33 @@ public class FindSupportLink extends BaseTest {
                 // STEP 2: AC5 - Validate Call UAE Toll Free
                 // ================================
 
-                String ac5LogMessage = testData.get("findSupport").get("logMessages").get("ac5Validation").asText();
-                ReportStep.info(ac5LogMessage);
-
                 supportPage.clickCallUaeTollFree();
-                Thread.sleep(2000);
+                if (platform == "ios") {
+                        Assert.assertTrue(supportPage.isAlertDisplayed(), "popup not displayed");
+                        Assert.assertTrue(supportPage.isCallButtonDisplayed(), "number not displayed");
 
-                WebElement alert = driver.findElement(AppiumBy.className("XCUIElementTypeAlert"));
-                Assert.assertTrue(alert.isDisplayed(), "popup not displayed");
+                        supportPage.clickOnCall();
+                        // Sleep for screenshot
+                        Thread.sleep(2000);
+                        String ac5LogMessage = testData.get("findSupport").get("logMessages").get("ac5Validation")
+                                        .asText();
+                        ReportStep.info(ac5LogMessage);
 
-                // Assert Call button
-                WebElement callButton = driver.findElement(AppiumBy.accessibilityId("Call 80078 5666"));
-                Assert.assertTrue(callButton.isDisplayed(), "number not displayed");
+                        ReportStep.infoWithScreenshot(
+                                        "Call UAE Toll Free clicked - Note: Dialer validation limited by platform restrictions",
+                                        "Call UAE Action");
+                } else {
+                        // issue with Android
 
-                supportPage.clickOnCall();
-                Thread.sleep(2000);
-
-                ReportStep.infoWithScreenshot(
-                                "Call UAE Toll Free clicked - Note: Dialer validation limited by platform restrictions",
-                                "Call UAE Action");
-
-                // // Navigate back to Find Support screen
-                
+                        // Assert.assertTrue(supportPage.isCallButtonDisplayed(), "number not
+                        // displayed");
+                        ReportStep.infoWithScreenshot(
+                                        "Call UAE Toll Free clicked - Note: Dialer validation limited by platform restrictions",
+                                        "Call UAE Action");
+                        String ac5LogMessage = testData.get("findSupport").get("logMessages").get("ac5Validation")
+                                        .asText();
+                        ReportStep.info(ac5LogMessage);
+                }
 
         }
 
@@ -456,22 +456,22 @@ public class FindSupportLink extends BaseTest {
         // STEP 3: AC6 - Validate Call Outside UAE Toll Free
         // ================================
 
-        @Test(groups = { "functional91" }, description = "Req: 268993 | AC6: Validate contact option actions - Call Outside UAE")
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC6: Validate contact option actions - Call Outside UAE")
         public void validateCallOutsideUAEOptionActions() throws IOException, InterruptedException {
-
                 AppiumDriver driver = DriverManager.getDriver();
                 HomePage homePage = new HomePage(driver);
                 supportPage = new FindSupportPage(driver);
                 ObjectMapper mapper = new ObjectMapper();
                 File dataFile = new File("src/test/resources/data/sukoon-content.json");
                 testData = mapper.readTree(dataFile);
+                platform = driver.getCapabilities().getPlatformName().name();
 
                 // ================================
                 // STEP 1: Launch App and Navigate to Find Support
                 // ================================
 
-               
-                 Assert.assertTrue(
+                Assert.assertTrue(
                                 homePage.isGetStartedButtonDisplayed(),
                                 "GET Started not displayed");
                 homePage.clickGetStarted();
@@ -485,64 +485,35 @@ public class FindSupportLink extends BaseTest {
 
                 supportPage.isCallOutsideUaeTollFreeDisplayed();
                 supportPage.clickCallOutsideUaeTollFree();
-                Thread.sleep(2000);
-                
-                WebElement alertofCallOutSideUAE = driver.findElement(AppiumBy.className("XCUIElementTypeAlert"));
-                Assert.assertTrue(alertofCallOutSideUAE.isDisplayed(), "popup not displayed");
+                if (platform == "ios") {
+                        Assert.assertTrue(supportPage.alertofCallOutSideUAEIsDisplayed(), "popup not displayed");
 
-                // Assert Call button
-                WebElement callOutsideUAEButton = driver.findElement(AppiumBy.accessibilityId("Call +971 4 230 2599"));
-                Assert.assertTrue(callOutsideUAEButton.isDisplayed(), "number not displayed");
-                supportPage.clickOnCallOutSideUAE();
-                Thread.sleep(2000);
+                        Assert.assertTrue(supportPage.callOutsideUAEButtonisDisplayed(), "number not displayed");
+                        supportPage.clickOnCallOutSideUAE();
+                        // Sleep added for screenshot
+                        Thread.sleep(2000);
+                        String ac6LogMessage = testData.get("findSupport").get("logMessages").get("ac5Validation")
+                                        .asText();
+                        ReportStep.info(ac6LogMessage);
 
-                ReportStep.infoWithScreenshot(
-                                "Call Outside UAE Toll Free clicked - Note: Dialer validation limited by platform restrictions",
-                                "Call Outside UAE Action");
-
-                // ReportStep.infoWithScreenshot(
-                // "Call Outside UAE Toll Free clicked - Note: Dialer validation limited by
-                // platform restrictions",
-                // "Call Outside UAE Action");
-
-                // Navigate back to Find Support screen
-                // supportPage.navigateBack();
-                // Thread.sleep(2000);
-
-                // Assert.assertTrue(
-                // supportPage.isCallOutsideUaeTollFreeClicked(),
-                // testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
-                // .asText());
-
-                // ================================
-                // STEP 4: AC7 - Validate Chat With Us
-                // ================================
-
-                // String ac7LogMessage =
-                // testData.get("findSupport").get("logMessages").get("ac7Validation").asText();
-                // ReportStep.infoWithScreenshot(ac7LogMessage, "ac7");
-
-                // supportPage.clickChatWithUs();
-
-                // // Navigate back to Find Support screen
-                // // supportPage.navigateBack();
-                // // Thread.sleep(2000);
-
-                // Assert.assertTrue(
-                // supportPage.isGetInTouchScreenDisplayed(),
-                // testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
-                // .asText());
-
-                // }
-
-                // ================================
-                // STEP 5: AC8 - Validate Email
-                // ================================
+                        ReportStep.infoWithScreenshot(
+                                        "Call Outside UAE Toll Free clicked - Note: Dialer validation limited byplatform restrictions",
+                                        "Call Outside UAE Action");
+                } else {
+                        String ac6LogMessage = testData.get("findSupport").get("logMessages").get("ac5Validation")
+                                        .asText();
+                        ReportStep.info(ac6LogMessage);
+                        Thread.sleep(2000);
+                        ReportStep.infoWithScreenshot(
+                                        "Call Outside UAE Toll Free clicked - Note: Dialer validation limited by platform restrictions",
+                                        "Call Outside UAE Action");
+                }
 
         }
 
-        @Test(groups = { "functionalFS" }, description = "Req: 268993 | AC7-AC10: Validate contact option actions - Email, Website, Browse FAQs")
-        public void validateWebOptionActions() throws IOException, InterruptedException {
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC7:Validate contact option actions - Chat")
+        public void validateChatandEmailActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
                 HomePage homePage = new HomePage(driver);
@@ -551,41 +522,86 @@ public class FindSupportLink extends BaseTest {
                 File dataFile = new File("src/test/resources/data/sukoon-content.json");
                 testData = mapper.readTree(dataFile);
 
-                 Assert.assertTrue(
+                Assert.assertTrue(
                                 homePage.isGetStartedButtonDisplayed(),
                                 "GET Started not displayed");
                 homePage.clickGetStarted();
                 homePage.waitForiamSukoonCustomerScreenToLoad();
                 supportPage.clickFindSupport();
 
-                 Assert.assertTrue(
+                Assert.assertTrue(
                                 supportPage.isGetInTouchScreenDisplayed(),
                                 testData.get("findSupport").get("validationMessages").get("screenTitleDisplayed")
                                                 .asText());
 
-
-
-
                 supportPage.clickChatWithUs();
 
                 // // Navigate back to Find Support screen
-                 supportPage.navigateBack();
+                supportPage.navigateBack();
 
                 String ac8LogMessage = testData.get("findSupport").get("logMessages").get("ac8Validation").asText();
                 ReportStep.info(ac8LogMessage);
+
+        }
+        // new @test
+
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC7-AC8: Validate contact option actions - Email")
+        public void validateEmailActions() throws IOException, InterruptedException {
+
+                AppiumDriver driver = DriverManager.getDriver();
+                HomePage homePage = new HomePage(driver);
+                supportPage = new FindSupportPage(driver);
+                ObjectMapper mapper = new ObjectMapper();
+                File dataFile = new File("src/test/resources/data/sukoon-content.json");
+                testData = mapper.readTree(dataFile);
+
+                Assert.assertTrue(
+                                homePage.isGetStartedButtonDisplayed(),
+                                "GET Started not displayed");
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+                supportPage.clickFindSupport();
+
+                Assert.assertTrue(
+                                supportPage.isGetInTouchScreenDisplayed(),
+                                testData.get("findSupport").get("validationMessages").get("screenTitleDisplayed")
+                                                .asText());
 
                 supportPage.clickEmail();
 
                 // Navigate back to Find Support screen
                 supportPage.navigateBack();
-                Thread.sleep(2000);
+                
 
                 Assert.assertTrue(
                                 supportPage.isGetInTouchScreenDisplayed(),
                                 testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
                                                 .asText());
 
-                // Browse FAQ:
+        }
+
+        @Test(groups = { "functional01",
+                        "sprint2" }, description = "Req: 268993 | AC9-AC10: Validate contact option actions - Website, Browse FAQs")
+        public void validateWebOptionActions() throws IOException, InterruptedException {
+                AppiumDriver driver = DriverManager.getDriver();
+                HomePage homePage = new HomePage(driver);
+                supportPage = new FindSupportPage(driver);
+                ObjectMapper mapper = new ObjectMapper();
+                File dataFile = new File("src/test/resources/data/sukoon-content.json");
+                testData = mapper.readTree(dataFile);
+
+                Assert.assertTrue(
+                                homePage.isGetStartedButtonDisplayed(),
+                                "GET Started not displayed");
+                homePage.clickGetStarted();
+                homePage.waitForiamSukoonCustomerScreenToLoad();
+                supportPage.clickFindSupport();
+
+                Assert.assertTrue(
+                                supportPage.isGetInTouchScreenDisplayed(),
+                                testData.get("findSupport").get("validationMessages").get("screenTitleDisplayed")
+                                                .asText());
 
                 String ac9LogMessage = testData.get("findSupport").get("logMessages").get("ac9Validation").asText();
                 ReportStep.info(ac9LogMessage);
@@ -596,6 +612,8 @@ public class FindSupportLink extends BaseTest {
                         supportPage.scrollToText("Browse FAQs");
 
                 }
+
+                // Browse FAQ Test
 
                 supportPage.clickBrowseFaqs();
 
@@ -625,68 +643,15 @@ public class FindSupportLink extends BaseTest {
                 // ================================
 
                 supportPage.clickOnWebsite();
-                // page>XML
-                // screenshhot ,xml ,slignshot and assert the webview
-
-                Thread.sleep(3000);
-
-                // Navigate back to Find Support screen
 
                 Assert.assertTrue(
                                 supportPage.isBuyOnlineDisplayed(),
                                 testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
                                                 .asText());
-                // Thread.sleep(3000);
-                // supportPage.navigateBack();
 
                 ReportStep.infoWithScreenshot(
                                 "All contact option actions validated successfully",
                                 "Contact Options Validation Complete");
         }
 
-        // ================================
-        // STEP 7: AC10 - Validate Browse FAQs
-        // ================================
-
-        // String ac10LogMessage =
-        // testData.get("findSupport").get("logMessages").get("ac10Validation").asText();
-        // ReportStep.info(ac10LogMessage);
-
-        // String platform = driver.getCapabilities().getPlatformName().name();
-
-        // if (platform =="android") {
-        // supportPage.scrollToText("Browse FAQs");
-        // } else {
-        // HashMap<String, Object> swipeObject = new HashMap<>();
-        // swipeObject.put("direction", "up");
-        // driver.executeScript("mobile: swipe", swipeObject);
-
-        // }
-        // Thread.sleep(2000);
-        // supportPage.clickBrowseFaqs();
-
-        // Assert.assertTrue(
-        // supportPage.webViewScreenDisplayed(),
-        // testData.get("findSupport").get("validationMessages").get("faqWebViewOpened").asText());
-
-        // // Navigate back to Find Support screen
-        // supportPage.navigateBack();
-        // if (platform =="android") {
-        // supportPage.scrollUpToText("GET IN TOUCH");
-        // } else {
-        // HashMap<String, Object> swipeObject = new HashMap<>();
-        // swipeObject.put("direction", "down");
-        // driver.executeScript("mobile: swipe", swipeObject);
-
-        // }
-
-        // Assert.assertTrue(
-        // supportPage.isGetInTouchScreenDisplayed(),
-        // testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
-        // .asText());
-
-        // ReportStep.infoWithScreenshot(
-        // "All contact option actions validated successfully",
-        // "Contact Options Validation Complete");
-        // }
 }

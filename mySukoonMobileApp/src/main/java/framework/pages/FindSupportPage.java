@@ -127,6 +127,22 @@ public class FindSupportPage extends BasePage {
 
          private final By callOutSideButtonIOS=AppiumBy.accessibilityId("Call +971 4 230 2599");
 
+         private final By callUAEalertAndroid=AppiumBy.className("XCUIElementTypeAlert");
+
+         private final By callUAEalertIOS=AppiumBy.className("XCUIElementTypeAlert");
+
+         private final By callUAEButtonAndroid=AppiumBy.accessibilityId("Phone");
+
+         private final By callUAEButtonIOS=AppiumBy.accessibilityId("Call 80078 5666");
+
+         private final By callOutsideUAEalertAndroid=AppiumBy.className("XCUIElementTypeAlert");
+
+         private final By callOutsideUAEalertIOS=AppiumBy.className("XCUIElementTypeAlert");
+
+         private final By callOutSideUAEButtonAndroid=AppiumBy.accessibilityId("Call +971 4 230 2599");
+
+         private final By callOutsideUAEButtonIOS=AppiumBy.accessibilityId("Call +971 4 230 2599");
+
         
 
         // ================================
@@ -482,5 +498,25 @@ public class FindSupportPage extends BasePage {
                 // TODO Auto-generated method stub
                 click(callOutSideButtonAndroid, callOutSideButtonIOS);
                 }
+
+        public boolean isAlertDisplayed() {
+           return isDisplayed(callUAEalertAndroid, callUAEalertIOS);
+        }
+
+        public boolean isCallButtonDisplayed() {
+               return  isDisplayed(callUAEButtonAndroid, callUAEButtonIOS);
+            // TODO Auto-generated method stub
+           
+        }
+
+        public boolean alertofCallOutSideUAEIsDisplayed() {
+                // TODO Auto-generated method stub
+                return isDisplayed(callOutsideUAEalertAndroid, callOutsideUAEalertIOS);
+        }
+
+        public boolean callOutsideUAEButtonisDisplayed() {
+                 return  isDisplayed(callOutSideUAEButtonAndroid, callOutsideUAEButtonIOS);
+            // TODO Auto-generated method stub
+        }
         }
 
