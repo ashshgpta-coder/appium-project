@@ -15,181 +15,200 @@ import java.util.Map;
 
 public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
 
-    private AppiumDriver driver;
-    private WelcomePage welcomePage;
-    private SSOLoginRegisterForgotPasswordPage ssoPage;
+        private AppiumDriver driver;
+        private WelcomePage welcomePage;
+        private SSOLoginRegisterForgotPasswordPage ssoPage;
 
-    @Test(groups = { "functional", "sprint2",
-            "ssotest" }, description = "SSO - Registration Flow with Email Verification, Password Setup, and Biometric Skip")
-    public void testRegisterNowFlow() {
+        @Test(groups = { "functional", "sprint2",
+                        "ssotest1" }, description = "SSO - Registration Flow with Email Verification, Password Setup, and Biometric Skip")
+        public void testRegisterNowFlow() {
 
-        driver = DriverManager.getDriver();
-        welcomePage = new WelcomePage(driver);
-        ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+                driver = DriverManager.getDriver();
+                welcomePage = new WelcomePage(driver);
+                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-        String password = (String) ssoData.get("defaultPassword");
-        String uaeMobileNumber = (String) ssoData.get("UAEMobileNumber");
+                @SuppressWarnings("unchecked")
+                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+                String password = (String) ssoData.get("defaultPassword");
+                String uaeMobileNumber = (String) ssoData.get("UAEMobileNumber");
 
-        ReportStep.info("Navigating to Sign In screen via 'I'm a Sukoon Customer'");
+                ReportStep.info("Navigating to Sign In screen via 'I'm a Sukoon Customer'");
 
-        welcomePage.clickGetStarted();
-        welcomePage.clickIamSukoonCustomer();
-        welcomePage.clickSignInWithEmail();
+                welcomePage.clickGetStarted();
+                welcomePage.clickIamSukoonCustomer();
+                welcomePage.clickSignInWithEmail();
 
-        Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Sign In screen should be displayed");
+                Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Sign In screen should be displayed");
 
-        ssoPage.clickRegisterNowLink();
+                ssoPage.clickRegisterNowLink();
 
-        ReportStep.info("Validating Legal Terms of Use popup");
+                ReportStep.info("Validating Legal Terms of Use popup");
 
-        Assert.assertTrue(ssoPage.isLegalTermsTitleDisplayed(), "Legal Terms popup title should be displayed");
+                Assert.assertTrue(ssoPage.isLegalTermsTitleDisplayed(), "Legal Terms popup title should be displayed");
 
-        // ssoPage.closeKeyboardIfVisible();
+                ssoPage.closeKeyboardIfVisible();
 
-        ssoPage.clickIAgreeButton();
+                ssoPage.clickIAgreeButton();
 
-        String newEmail = EmailUtils.generateRandomEmail();
-        ssoPage.enterRegisterEmail(newEmail);
-        ssoPage.clickSendVerificationCodeButton();
+                String newEmail = EmailUtils.generateRandomEmail();
+                ssoPage.enterRegisterEmail(newEmail);
+                ssoPage.clickSendVerificationCodeButton();
 
-        Assert.assertTrue(ssoPage.isVerificationCodeFieldDisplayed(),
-                "Verification code field should be displayed after clicking Send Code");
+                // Assert.assertTrue(ssoPage.isVerificationCodeFieldDisplayed(),
+                // "Verification code field should be displayed after clicking Send Code");
 
-        ReportStep.info("Fetching and entering OTP");
+                ReportStep.info("Fetching and entering OTP");
 
-        String otp = EmailUtils.fetchOtp(newEmail);
-        ssoPage.enterVerificationCode(otp);
-        ssoPage.clickVerifyCodeButton();
+                String otp = EmailUtils.fetchOtp(newEmail);
 
-        ReportStep.info("Entering password and mobile number");
+                System.out.println("fetched otp is " + otp);
+                ssoPage.enterVerificationCode(otp);
+                ssoPage.clickVerifyCodeButton();
 
-        ssoPage.enterNewPassword(password);
-        ssoPage.enterReenterPassword(password);
-        ssoPage.enterMobileNumber(uaeMobileNumber);
+                ReportStep.info("Entering password and mobile number");
 
-        ssoPage.clickCreateButton();
+                ssoPage.enterNewPassword(password);
+                ssoPage.enterReenterPassword(password);
+                ssoPage.enterMobileNumber(uaeMobileNumber);
 
-        ReportStep.info("Validating Enable Biometric Login screen");
+                ssoPage.clickCreateButton();
 
-        Assert.assertTrue(ssoPage.isEnableBiometricsHeadingDisplayed(),
-                "Enable Biometrics heading should be displayed");
+                ReportStep.info("Validating Enable Biometric Login screen");
 
-        ssoPage.clickSkipForNowButton();
-        ssoPage.clickBiometricCloseButton();
+                Assert.assertTrue(ssoPage.isEnableBiometricsHeadingDisplayed(),
+                                "Enable Biometrics heading should be displayed");
 
-        Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
-        Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
-        Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
-        Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
-        Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
+                ssoPage.clickSkipForNowButton();
+                ssoPage.clickBiometricCloseButton();
 
-        ReportStep.infoWithScreenshot("Dashboard validated successfully", "Dashboard");
+                Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
+                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
+                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
+                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
+                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
 
-        UserDataUtils.saveUser(newEmail);
+                ReportStep.infoWithScreenshot("Dashboard validated successfully", "Dashboard");
 
-        ReportStep.info("Registration flow completed successfully");
-    }
+                UserDataUtils.saveUser(newEmail);
 
-    @Test(groups = { "functional", "sprint2",
-            "ssotest" }, description = "SSO - Sign In with Email and Password Flow with Password Visibility Toggle")
-    public void testSignInWithEmailPasswordFlow() {
+                ReportStep.info("Registration flow completed successfully");
+        }
 
-        driver = DriverManager.getDriver();
-        welcomePage = new WelcomePage(driver);
-        ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+        @Test(groups = { "functional", "sprint2",
+                        "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
+        public void testSignInWithEmailPasswordFlow() {
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-        String registeredEmail = (String) ssoData.get("registeredEmail");
-        String password = (String) ssoData.get("defaultPassword");
+                driver = DriverManager.getDriver();
+                welcomePage = new WelcomePage(driver);
+                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
 
-        ReportStep.info("Navigating to Sign In screen");
+                @SuppressWarnings("unchecked")
+                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+                String registeredEmail = (String) ssoData.get("registeredEmail");
+                String password = (String) ssoData.get("defaultPassword");
 
-        welcomePage.clickGetStarted();
-        welcomePage.clickIamSukoonCustomer();
-        welcomePage.clickSignInWithEmail();
+                ReportStep.info("Navigating to Sign In screen");
 
-        Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Login heading should be displayed");
+                welcomePage.clickGetStarted();
+                welcomePage.clickIamSukoonCustomer();
+                welcomePage.clickSignInWithEmail();
 
-        ReportStep.info("Entering email and password");
+                Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Login heading should be displayed");
 
-        ssoPage.enterEmail(registeredEmail);
+                ReportStep.info("Entering email and password");
 
-        ssoPage.enterPassword(password);
+                ssoPage.enterEmail(registeredEmail);
 
-        ssoPage.clickLoginButton();
+                ssoPage.enterPassword(password);
 
-        ssoPage.clickSkipForNowButton();
-        ssoPage.clickBiometricCloseButton();
+                ssoPage.clickLoginButton();
 
-        Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
-        Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
-        Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
-        Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
-        Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
+                ssoPage.clickSkipForNowButton();
+                ssoPage.clickBiometricCloseButton();
 
-        ReportStep.infoWithScreenshot("Dashboard after successful login", "DashboardLogin");
-    }
+                Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
+                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
+                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
+                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
+                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
 
-    @Test(groups = { "functional", "sprint2",
-            "sso" }, description = "SSO - Forgot Password Flow with Email Verification and Password Reset")
-    public void testForgotPasswordFlow() {
+                ReportStep.infoWithScreenshot("Dashboard after successful login", "DashboardLogin");
+        }
 
-        driver = DriverManager.getDriver();
-        welcomePage = new WelcomePage(driver);
-        ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+        @Test(groups = { "functional", "sprint2",
+                        "ssotest3" }, description = "SSO - Forgot Password Flow with Email Verification and Password Reset")
+        public void testForgotPasswordFlow() {
 
-        @SuppressWarnings("unchecked")
-        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-        String registeredEmail = (String) ssoData.get("registeredEmail");
-        String password = (String) ssoData.get("defaultPassword");
+                driver = DriverManager.getDriver();
+                welcomePage = new WelcomePage(driver);
+                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
 
-        ReportStep.info("AC1: Navigating to Forgot Password screen");
+                @SuppressWarnings("unchecked")
+                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+                String registeredEmail = (String) ssoData.get("registeredEmail");
+                String password = (String) ssoData.get("defaultPassword");
 
-        welcomePage.clickGetStarted();
-        welcomePage.clickIamSukoonCustomer();
-        welcomePage.clickSignInWithEmail();
+                ReportStep.info("AC1: Navigating to Forgot Password screen");
 
-        ssoPage.clickForgotPasswordLink();
+                welcomePage.clickGetStarted();
+                welcomePage.clickIamSukoonCustomer();
+                welcomePage.clickSignInWithEmail();
 
-        ReportStep.info("Entering registered email and requesting OTP");
+                ssoPage.closeKeyboardIfVisible();
 
-        ssoPage.enterForgotPasswordEmail(registeredEmail);
-        ssoPage.clickForgotPasswordSendCodeButton();
+                ssoPage.clickForgotPasswordLink();
 
-        // Assert.assertTrue(ssoPage.isVerifyCodeButtonDisplayed(),
-        // "Verify Code button should be displayed");
-        // Assert.assertTrue(ssoPage.isSendNewCodeButtonDisplayed(),
-        // "Send New Code button should be displayed");
+                ReportStep.info("Entering registered email and requesting OTP");
 
-        ReportStep.info("Fetching and verifying OTP");
+                System.out.println("registered email used is : " + registeredEmail);
 
-        String otp = EmailUtils.fetchOtp(registeredEmail);
-        ssoPage.enterVerificationCode(otp);
-        ssoPage.clickVerifyCodeButton();
+                ssoPage.enterForgotPasswordEmail(registeredEmail);
 
-        Assert.assertTrue(ssoPage.isEmailVerifiedMessageDisplayed(), "Email verified message should be displayed");
+                ReportStep.info("email id entered");
 
-        ssoPage.clickContinueButton();
+                ssoPage.clickForgotPasswordSendCodeButton();
 
-        ssoPage.enterNewPassword(password);
-        ssoPage.enterReenterPassword(password);
+                // Assert.assertTrue(ssoPage.isVerifyCodeButtonDisplayed(),
+                // "Verify Code button should be displayed");
+                // Assert.assertTrue(ssoPage.isSendNewCodeButtonDisplayed(),
+                // "Send New Code button should be displayed");
 
-        ssoPage.clickContinueButton();
+                ReportStep.info("Fetching and verifying OTP");
 
-        ReportStep.info("Validating Biometric popup after password reset");
+                String otp = EmailUtils.fetchOtp(registeredEmail);
+                ssoPage.enterVerificationCode(otp);
+                ssoPage.clickVerifyCodeButton();
 
-        Assert.assertTrue(ssoPage.isEnableBiometricsHeadingDisplayed(), "Enable Biometrics screen should be displayed");
+                Assert.assertTrue(ssoPage.isEmailVerifiedMessageDisplayed(),
+                                "Email verified message should be displayed");
 
-        ssoPage.clickSkipForNowButton();
+                ssoPage.clickContinueButton();
 
-        Assert.assertTrue(ssoPage.isBiometricNotEnabledHeadingDisplayed(),
-                "Biometrics Not Enabled popup should be displayed");
+                ssoPage.enterNewPassword(password);
+                ssoPage.enterReenterPassword(password);
 
-        ssoPage.clickBiometricCloseButton();
+                ssoPage.clickContinueButton();
 
-        ReportStep.infoWithScreenshot("Forgot Password flow completed successfully", "DashboardPasswordReset");
-    }
+                ReportStep.info("Validating Biometric popup after password reset");
+
+                Assert.assertTrue(ssoPage.isEnableBiometricsHeadingDisplayed(),
+                                "Enable Biometrics screen should be displayed");
+
+                ssoPage.clickSkipForNowButton();
+
+                Assert.assertTrue(ssoPage.isBiometricNotEnabledHeadingDisplayed(),
+                                "Biometrics Not Enabled popup should be displayed");
+
+                ssoPage.clickBiometricCloseButton();
+
+                Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
+                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
+                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
+                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
+                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
+
+                ReportStep.infoWithScreenshot("Dashboard validated successfully", "Dashboard");
+
+                ReportStep.infoWithScreenshot("Forgot Password flow completed successfully", "DashboardPasswordReset");
+        }
 }

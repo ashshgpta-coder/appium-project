@@ -26,15 +26,16 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     // Sign In Screen Elements
-    private final By androidSignInHeading = AppiumBy.xpath("//android.widget.TextView[@text='Login']");
-    private final By androidSukoonLogo = AppiumBy.id("Layer_1");
+    private final By androidSignInHeading = AppiumBy.androidUIAutomator("new UiSelector().text(\"Login\")");
+    private final By androidSukoonLogo = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"Layer_1\")");
     private final By androidBackButton = AppiumBy
             .androidUIAutomator("new UiSelector().className(\"android.widget.Button\").instance(0)");
-    private final By androidEmailField = AppiumBy.id("signInName");
-    private final By androidPasswordField = AppiumBy.id("password");
+    private final By androidEmailField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"signInName\")");
+    private final By androidPasswordField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"password\")");
     private final By androidPasswordToggler = AppiumBy.id("passwordToggler");
-    private final By androidForgotPasswordLink = AppiumBy.id("forgotPassword");
-    private final By androidLoginButton = AppiumBy.id("next");
+    private final By androidForgotPasswordLink = AppiumBy
+            .androidUIAutomator("new UiSelector().text(\"Forgot your password?\")");
+    private final By androidLoginButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"next\")");
 
     private final By androidRegisterNowLink = AppiumBy.accessibilityId("Register now");
     private final By androidDontHaveAccountText = AppiumBy
@@ -44,15 +45,8 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // IOS LOCATORS - SIGN IN SCREEN
     // ================================
 
-    // private final By iosSignInHeading =
-    // AppiumBy.xpath("//XCUIElementTypeStaticText[@value='Login']");
     private final By iosSignInHeading = AppiumBy.iOSClassChain("**/XCUIElementTypeOther[`name == \"Login\"`]");
-    private final By iosSukoonLogo = AppiumBy.xpath("//XCUIElementTypeOther[@name='mySukoon Sign In']"); // locator not
-                                                                                                         // available
-                                                                                                         // for logo
-    // private final By iosBackButton =
-    // AppiumBy.iOSClassChain("**/XCUIElementTypeOther[`name == \"Sukoon
-    // Login\"`]/XCUIElementTypeOther[1]/XCUIElementTypeButton");
+    private final By iosSukoonLogo = AppiumBy.xpath("//XCUIElementTypeOther[@name='mySukoon Sign In']");
 
     // private final By iosBackButton =AppiumBy.accessibilityId("back");
     private final By iosBackButton = AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeButton'");
@@ -70,19 +64,20 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     private final By androidRegisterHeading = AppiumBy.xpath("//android.widget.TextView[@text=\"Register\"]");
-    private final By androidRegisterEmailField = AppiumBy.id("email");
+    private final By androidRegisterEmailField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"email\")");
     private final By androidSendVerificationCodeButton = AppiumBy.accessibilityId("Send verification code");
-    private final By androidVerificationCodeField = AppiumBy.id("VerificationCode");
+    private final By androidVerificationCodeField = AppiumBy
+            .androidUIAutomator("new UiSelector().resourceId(\"VerificationCode\")");
     private final By androidVerifyCodeButton = AppiumBy.accessibilityId("Verify code");
     private final By androidSendNewCodeButton = AppiumBy.accessibilityId("Send new code");
-    private final By androidNewPasswordField = AppiumBy.id("newPassword");
-    private final By androidReenterPasswordField = AppiumBy.id("reenterPassword");
+    private final By androidNewPasswordField = AppiumBy
+            .androidUIAutomator("new UiSelector().resourceId(\"newPassword\")");
+    private final By androidReenterPasswordField = AppiumBy
+            .androidUIAutomator("new UiSelector().resourceId(\"reenterPassword\")");
     private final By androidCountryDropdown = AppiumBy.androidUIAutomator("new UiSelector().text(\"UAE (+971)\")");
-    private final By androidMobileField = AppiumBy.id("mobile");
+    private final By androidMobileField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"mobile\")");
     private final By androidCreateButton = AppiumBy.accessibilityId("Create");
     private final By androidCancelButton = AppiumBy.accessibilityId("Cancel");
-    // private final By androidChangeEmailButton =
-    // AppiumBy.xpath("//android.widget.Button[contains(@content-desc, 'Change')]");
 
     // Legal Terms Popup
     private final By androidLegalTermsTitle = AppiumBy
@@ -108,8 +103,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     private final By iosCreateButton = AppiumBy.accessibilityId("Create");
     private final By iosCancelButton = AppiumBy.accessibilityId("Cancel");
-    // private final By iosChangeEmailButton = AppiumBy.accessibilityId("Change
-    // e-mail");
 
     // Legal Terms Popup
     private final By iosLegalTermsTitle = AppiumBy
@@ -122,25 +115,28 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     private final By androidForgotPasswordHeading = AppiumBy
             .xpath("//android.widget.TextView[@text='Forgot Password']");
-    private final By androidForgotPasswordEmailField = AppiumBy.id("signInName");
-    private final By androidForgotPasswordSendCodeButton = AppiumBy.id("emailVerificationControl_but_send_code");
-    private final By androidForgotPasswordContinueButton = AppiumBy.id("continue");
-    private final By androidForgotPasswordCancelButton = AppiumBy.id("cancel");
+    private final By androidForgotPasswordEmailField = AppiumBy
+            .androidUIAutomator("new UiSelector().resourceId(\"email\")");
+    private final By androidForgotPasswordSendCodeButton = AppiumBy.androidUIAutomator("Send verification code");
+    private final By androidForgotPasswordContinueButton = AppiumBy.accessibilityId("Continue");
+    private final By androidForgotPasswordCancelButton = AppiumBy.accessibilityId("Cancel");
     private final By androidEmailVerifiedMessage = AppiumBy
-            .xpath("//android.widget.TextView[contains(@text, 'Email verified')]");
+            .androidUIAutomator("new UiSelector().resourceId(\"emailVerificationSSPRControl_success_message\")");
 
     // ================================
     // IOS LOCATORS - FORGOT PASSWORD SCREEN
     // ================================
 
-    private final By iosForgotPasswordHeading = AppiumBy.xpath("//XCUIElementTypeStaticText[@value='Forgot Password']");
-    private final By iosForgotPasswordEmailField = AppiumBy.xpath("//XCUIElementTypeTextField[@name='Email Address']");
-    private final By iosForgotPasswordSendCodeButton = AppiumBy
-            .xpath("//XCUIElementTypeButton[contains(@name, 'Send verification code')]");
-    private final By iosForgotPasswordContinueButton = AppiumBy.xpath("//XCUIElementTypeButton[@name='Continue']");
-    private final By iosForgotPasswordCancelButton = AppiumBy.xpath("//XCUIElementTypeButton[@name='Cancel']");
-    private final By iosEmailVerifiedMessage = AppiumBy
-            .xpath("//XCUIElementTypeStaticText[contains(@value, 'Email verified')]");
+    private final By iosForgotPasswordHeading = AppiumBy
+            .iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Forgot Password\"`]");
+    private final By iosForgotPasswordEmailField = AppiumBy.accessibilityId("Email");
+
+    private final By iosForgotPasswordSendCodeButton = AppiumBy.accessibilityId("Send verification code");
+    private final By iosForgotPasswordSendNewCodebutton = AppiumBy.accessibilityId("Send new code");
+    private final By iosForgotpasswordEmailVerifiedText = AppiumBy
+            .iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Email verified! Please continue.\"`]");
+    private final By iosForgotPasswordContinueButton = AppiumBy.accessibilityId("Continue");
+    private final By iosForgotPasswordCancelButton = AppiumBy.accessibilityId("Cancel");
 
     // ================================
     // ANDROID LOCATORS - BIOMETRIC & DASHBOARD
@@ -153,7 +149,8 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     private final By androidBiometricNotEnabledHeading = AppiumBy
             .xpath("//android.widget.TextView[@text='BIOMETRICS NOT ENABLED']");
-    private final By androidBiometricCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
+    private final By androidBiometricCloseButton = AppiumBy
+            .androidUIAutomator("new UiSelector().className(\"com.horcrux.svg.PathView\").instance(12)");
 
     // Dashboard Bottom Navigation
     private final By androidHomeTab = AppiumBy.accessibilityId("Home");
@@ -247,23 +244,14 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         }
 
         driver.findElement(locator).click();
-        staticWait(2);
 
         driver.findElement(locator).sendKeys(email);
-        staticWait(2);
-    }
 
-    // public void enterEmail(String email) {
-    // type(androidEmailField, iosEmailField, email);
-    // }
+    }
 
     public void enterPassword(String password) {
         type(androidPasswordField, iosPasswordField, password);
     }
-
-    // public void clickPasswordToggler() {
-    // click(androidPasswordToggler, androidPasswordToggler);
-    // }
 
     public void clickForgotPasswordLink() {
         click(androidForgotPasswordLink, iosForgotPasswordLink);
@@ -358,26 +346,14 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         int centerX = point.getX() + (size.getWidth() / 2);
         int centerY = point.getY() + (size.getHeight() / 2);
 
-        PointerInput finger = new PointerInput(
-                PointerInput.Kind.TOUCH,
-                "finger");
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
 
         Sequence tap = new Sequence(finger, 1);
 
-        tap.addAction(finger.createPointerMove(
-                Duration.ZERO,
-                PointerInput.Origin.viewport(),
-                centerX,
-                centerY));
-
-        tap.addAction(finger.createPointerDown(
-                PointerInput.MouseButton.LEFT.asArg()));
-
-        tap.addAction(new Pause(finger,
-                Duration.ofMillis(150)));
-
-        tap.addAction(finger.createPointerUp(
-                PointerInput.MouseButton.LEFT.asArg()));
+        tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), centerX, centerY));
+        tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+        tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
 
         driver.perform(Collections.singletonList(tap));
     }
@@ -403,8 +379,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
             System.out.println("Keyboard dismissed");
 
-            staticWait(3);
-
         } catch (Exception e) {
 
             System.out.println("Unable to dismiss keyboard");
@@ -429,32 +403,43 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
             otpField = driver.findElement(iosVerificationCodeField);
 
-        } else {
+            otpField.click();
 
-            otpField = driver.findElement(androidVerificationCodeField);
-        }
+            staticWait(2);
 
-        otpField.click();
-
-        staticWait(2);
-
-        otpField.clear();
-
-        staticWait(1);
-
-        for (char digit : otp.toCharArray()) {
-
-            otpField.sendKeys(String.valueOf(digit));
+            otpField.clear();
 
             staticWait(1);
+
+            for (char digit : otp.toCharArray()) {
+
+                otpField.sendKeys(String.valueOf(digit));
+
+                staticWait(1);
+            }
+
+        } else {
+
+            otpField = waitUtils.waitForVisibility(androidVerificationCodeField);
+
+            tap(androidVerificationCodeField);
+
+            staticWait(2);
+
+            otpField.click();
+
+            staticWait(1);
+
+            otpField.clear();
+
+            staticWait(1);
+
+            otpField.sendKeys(otp);
         }
 
         staticWait(2);
 
-        String enteredOtp = otpField.getAttribute("value");
-
-        System.out.println("Entered OTP Value : " + enteredOtp);
-
+        System.out.println("Entered OTP Value : " + otp);
     }
 
     public void clickVerifyCodeButton() {
@@ -469,9 +454,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
         By locator;
 
-        String platform = driver.getCapabilities()
-                .getPlatformName()
-                .name();
+        String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
 
@@ -488,18 +471,14 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
         for (char character : password.toCharArray()) {
 
-            driver.findElement(locator)
-                    .sendKeys(String.valueOf(character));
+            driver.findElement(locator).sendKeys(String.valueOf(character));
 
             staticWait(1);
         }
 
-        String enteredPassword = driver.findElement(locator)
-                .getAttribute("value");
+        String enteredPassword = driver.findElement(locator).getAttribute("value");
 
-        System.out.println(
-                "Entered New Password : " +
-                        enteredPassword);
+        System.out.println("Entered New Password : " + enteredPassword);
     }
 
     public void enterReenterPassword(String password) {
@@ -590,28 +569,53 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         click(androidCancelButton, iosCancelButton);
     }
 
-    // ================================
     // FORGOT PASSWORD SCREEN - VALIDATIONS
-    // ================================
-
     public boolean isForgotPasswordHeadingDisplayed() {
         return isDisplayed(androidForgotPasswordHeading, iosForgotPasswordHeading);
     }
 
     public boolean isEmailVerifiedMessageDisplayed() {
-        return isDisplayed(androidEmailVerifiedMessage, iosEmailVerifiedMessage);
+        return isDisplayed(androidEmailVerifiedMessage, iosForgotpasswordEmailVerifiedText);
     }
 
     public boolean isContinueButtonDisplayed() {
         return isDisplayed(androidForgotPasswordContinueButton, iosForgotPasswordContinueButton);
     }
 
-    // ================================
     // FORGOT PASSWORD SCREEN - ACTIONS
-    // ================================
 
     public void enterForgotPasswordEmail(String email) {
-        type(androidForgotPasswordEmailField, iosForgotPasswordEmailField, email);
+
+        WebElement emailField;
+
+        String platform = driver.getCapabilities().getPlatformName().name();
+
+        if (platform.equalsIgnoreCase("ios")) {
+
+            emailField = waitUtils.waitForVisibility(iosForgotPasswordEmailField);
+
+            staticWait(3);
+
+            tap(iosForgotPasswordEmailField);
+
+            staticWait(2);
+
+            emailField.sendKeys(email);
+
+        } else {
+
+            emailField = waitUtils.waitForClickable(androidForgotPasswordEmailField);
+
+            emailField.click();
+
+            emailField.clear();
+
+            emailField.sendKeys(email);
+        }
+
+        staticWait(2);
+
+        System.out.println("Entered forgot password email : " + email);
     }
 
     public void clickForgotPasswordSendCodeButton() {
