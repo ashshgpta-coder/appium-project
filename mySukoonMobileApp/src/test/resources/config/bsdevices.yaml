@@ -32,3 +32,8 @@ browserstack:
         deviceName: "iPhone 17 Pro"
         platformVersion: "26"
         platformName: "ios"
+    android:
+      samsung25ultra:
+        deviceName: "Samsung Galaxy S25 Ultra"
+        platformVersion: "15.0"
+        platformName: "android"

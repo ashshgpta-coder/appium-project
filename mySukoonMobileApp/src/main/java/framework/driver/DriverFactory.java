@@ -1,5 +1,5 @@
 package framework.driver;
-
+import framework.media.MediaContext;
 import framework.config.ConfigManager;
 import framework.resolver.DeviceConfigResolver;
 import framework.resolver.ResolvedConfig;
@@ -258,12 +258,12 @@ public class DriverFactory {
                                 // RESIGN APP
                                 // ============================================
 
-                                bstackOptions.put(
+                                /*bstackOptions.put(
                                                 "resignApp",
-                                                false);
+                                                true);
 
-                                logger.info(
-                                                "BrowserStack resignApp disabled");
+                                logger.info("BrowserStack resignApp enabled");*/
+
 
                                 // --------------------------------------------
                                 // ATTACH BSTACK OPTIONS
@@ -285,6 +285,25 @@ public class DriverFactory {
                                 String user = ConfigManager.getBrowserStackUser();
 
                                 String key = ConfigManager.getBrowserStackKey();
+
+                                String uploadedMedia = MediaContext.getUploadedMedia();
+
+                                if (uploadedMedia != null) {
+
+                                        logger.info(
+                                                        "Injecting uploaded media into BrowserStack session");
+
+                                        logger.info(
+                                                        "Uploaded media : {}",
+                                                        uploadedMedia);
+
+                                        options.setCapability(
+                                                        "browserstack.uploadMedia",
+                                                        java.util.Arrays.asList(
+                                                                        uploadedMedia));
+
+                                        options.setCapability("browserstack.mediaInjection", "true");
+                                }
 
                                 AndroidDriver driver = new AndroidDriver(
 
@@ -487,6 +506,7 @@ public class DriverFactory {
                                 //bstackOptions.put(
                                                 //"resignApp",
                                                 //false);
+                                
 
                                 options.setCapability(
                                                 "bstack:options",
@@ -495,6 +515,25 @@ public class DriverFactory {
                                 String user = ConfigManager.getBrowserStackUser();
 
                                 String key = ConfigManager.getBrowserStackKey();
+
+                                String uploadedMedia = MediaContext.getUploadedMedia();
+
+                                if (uploadedMedia != null) {
+
+                                        logger.info(
+                                                        "Injecting uploaded media into BrowserStack session");
+
+                                        logger.info(
+                                                        "Uploaded media : {}",
+                                                        uploadedMedia);
+
+                                        options.setCapability(
+                                                        "browserstack.uploadMedia",
+                                                        java.util.Arrays.asList(
+                                                                        uploadedMedia));
+
+                                        options.setCapability("browserstack.mediaInjection", "true");
+                                }
 
                                 IOSDriver driver = new IOSDriver(
 
