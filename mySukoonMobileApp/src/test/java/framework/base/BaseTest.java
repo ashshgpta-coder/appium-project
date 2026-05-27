@@ -68,10 +68,13 @@ public class BaseTest {
         String execution = ConfigManager.getExecution();
 
 
+
         // --------------------------------------------
         // Fetch TestNG description
         // Fallback to method name if empty
         // --------------------------------------------
+
+        
 
         Test testAnnotation = method.getAnnotation(Test.class);
 
@@ -110,6 +113,8 @@ public class BaseTest {
         // Create driver session
         // --------------------------------------------
 
+        prepareTestMedia();
+
         logger.info("Creating driver session...");
 
         DriverManager.setDriver(
@@ -117,6 +122,12 @@ public class BaseTest {
 
         logger.info("Driver session created successfully");
     }
+
+         protected void prepareTestMedia() {
+ 
+    // Default empty implementation
+   }
+
 
     // ============================================
     // TEST TEARDOWN
@@ -297,6 +308,8 @@ protected void skipOnAndroid() {
                 ExtentTestManager.getTest().info("Skipping test execution on Android platform");
                 throw new SkipException("Skipping on Android");
         }
+
+ 
        
 }
 
