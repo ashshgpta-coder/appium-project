@@ -532,5 +532,73 @@
       "dashboardNavigationValidation": "Validating navigation to dashboard",
       "entryPointValidation": "Validating entry point routing based on biometric setup state and session status"
     }
+  },
+  "findBranch": {
+    "screenTitle": "LOCATE A BRANCH",
+    "branches": {
+      "muscat": {
+        "name": "Muscat, Oman",
+        "address": "Ruwi Tower, Plot Number 123 Way Number 3116 Building Number 963 P.O. Box 1201 Postal Code 114 Ruwi, Oman",
+        "distance": "1605.41 KM",
+        "contactNumber": "+968 24 123 456"
+      },
+      "rasAlKhaimah": {
+        "name": "Ras Al Khaimah Branch",
+        "address": "Al Corniche Road Next to FAB (First Abu Dhabi Bank) Al Dafan, P.O. Box 763 Ras Al Khaimah, United Arab Emirates",
+        "distance": "1929.41 KM",
+        "contactNumber": "+971 7 123 4567"
+      },
+      "dozBackOffice": {
+        "name": "DOZ (Back Office)",
+        "address": "Injaz Building Block Number 1, 2nd Floor Dubai Outsource Zone Dubai, United Arab Emirates",
+        "distance": "1955.92 KM",
+        "contactNumber": "+971 4 123 4567"
+      }
+    },
+    "validationMessages": {
+      "branchTitleDisplayed": "LOCATE A BRANCH screen title should be displayed",
+      "branchTitleTextMatch": "LOCATE A BRANCH screen title text should match expected value",
+      "branchCardsDisplayed": "Branch cards should be displayed on Find a Branch screen",
+      "branchCardsCountValid": "At least one branch card should be displayed",
+      "branchNameDisplayed": "Branch name should be displayed on branch card",
+      "branchAddressDisplayed": "Branch address should be displayed on branch card",
+      "contactActionDisplayed": "Contact action button should be displayed on branch card",
+      "directionsActionDisplayed": "Directions action button should be displayed on branch card",
+      "loaderDisplayed": "Loader should be displayed until API returns branch details",
+      "loaderDisappeared": "Loader should disappear after API response is received",
+      "distanceDisplayed": "Distance should be displayed on branch cards when location permission is granted",
+      "branchesSortedByDistance": "Branches should be sorted by distance (closest to farthest) when location permission is granted",
+      "branchesSortedAlphabetically": "Branches should be sorted alphabetically when location permission is denied or not granted",
+      "locationPromptDisplayed": "First location permission prompt should be displayed when location permission is not previously granted/denied",
+      "systemLocationPromptDisplayed": "Second system-level location permission prompt should be displayed after allowing first prompt",
+      "dialerDisplayed": "Device dialer should be opened with branch contact number pre-populated",
+      "googleMapsOpened": "Google Maps should be opened with branch destination geo-location",
+      "returnedToPreviousScreen": "Should return to previous screen after clicking back arrow",
+      "findBranchScreenDisplayed": "Find a Branch screen should be displayed",
+      "mapOpened" : "Map is opened"
+    },
+    "logMessages": {
+      "ac1Validation": "AC1: Validating screen title and branch cards with all details/actions is success",
+      "ac2Validation": "AC2: Validating loaders displayed until API response is success",
+      "ac3Validation": "AC3: Validating branches ordered closest to farthest with distance shown is success",
+      "ac4Validation": "AC4: Validating alphabetical order when location not granted/opted out is success",
+      "ac6Validation": "AC6: Validating location access prompt shown when not previously granted/denied is success",
+      "ac7Validation": "AC7: Validating Allow → location accessed, distances calculated, ordered closest to farthest is success",
+      "ac8Validation": "AC8: Validating Decline → alphabetical order, prompt shown again next visit is success",
+      "ac9Validation": "AC9: Validating permanent opt-out → alphabetical order, no prompt shown is success",
+      "ac10Validation": "AC10: Validating Directions action → Google Maps opens with branch destination is success",
+      "ac11Validation": "AC11: Validating Contact action → Dialer opens with branch contact number is success",
+      "ac12Validation": "AC12: Validating Back arrow → screen dismissed, return to previous screen is success",
+      "findBranchScreenDisplayed": "Find a Branch screen displayed successfully",
+      "findBranchQuickLinkClicked": "Find a Branch quick link clicked successfully",
+      "locationPermissionGranted": "Location permission granted successfully",
+      "locationPermissionDenied": "Location permission denied successfully",
+      "contactActionClicked": "Contact action clicked successfully",
+      "directionsActionClicked": "Directions action clicked successfully",
+      "backArrowClicked": "Back arrow clicked successfully",
+      "externalAppValidation": "Validating external app/browser launch",
+      "platformRestrictionNote": "Note: Platform restrictions may limit validation of external app behavior"
+    }
   }
+
 }
