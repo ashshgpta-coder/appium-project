@@ -13,7 +13,7 @@ public class WelcomePageTest extends BaseTest {
         private AppiumDriver driver;
         private WelcomePage welcomePage;
 
-        @Test(groups = { "functional", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
+        @Test(groups = { "functionaload", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
         public void testWelcomeScreenDisplayElements() {
                 // ReportStep.info("Starting AC1 - Welcome screen display elements test");
 
@@ -63,6 +63,12 @@ public class WelcomePageTest extends BaseTest {
                 // Start of AC 4
 
                 welcomePage.clickSignInWithEmail();
+                try {
+                        Thread.sleep(10000);
+                } catch (InterruptedException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                }
 
                 // ReportStep.info("✓ Clicked SIGN IN WITH EMAIL");
                 ReportStep.info("Validation of AC4 is success- SignIn with Email button is clicked");

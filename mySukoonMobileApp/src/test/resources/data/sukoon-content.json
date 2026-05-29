@@ -421,6 +421,65 @@
       "entryPointValidation": "Validating entry point routing based on sign-in method and setup state"
     }
   },
+  "sso": {
+    "defaultPassword": "Test@123",
+    "registeredEmail": "sukone@yopmail.com",
+    "UAEMobileNumber": "501234567",
+    "signIn": {
+      "heading": "Login",
+      "emailPlaceholder": "Email Address",
+      "passwordPlaceholder": "Password",
+      "forgotPasswordText": "Forgot your password?",
+      "loginButtonText": "Login",
+      "dontHaveAccountText": "Don't have an account?",
+      "registerNowText": "Register now"
+    },
+    "register": {
+      "heading": "Register",
+      "legalTermsTitle": "Legal Terms of Use",
+      "iAgreeButtonText": "I agree",
+      "emailRequiredMessage": "email is required",
+      "sendVerificationCodeText": "Send verification code",
+      "verifyCodeText": "Verify code",
+      "sendNewCodeText": "Send new code",
+      "newPasswordPlaceholder": "New Password",
+      "confirmPasswordPlaceholder": "Confirm Password",
+      "defaultCountryCode": "UAE (+971)",
+      "createButtonText": "Create",
+      "cancelButtonText": "Cancel",
+      "changeEmailText": "Change e-Mail"
+    },
+    "forgotPassword": {
+      "heading": "Forgot Password",
+      "emailVerifiedMessage": "Email verified! Please Continue.",
+      "continueButtonText": "Continue",
+      "cancelButtonText": "Cancel"
+    },
+    "biometric": {
+      "enableBiometricsHeading": "ENABLE BIOMETRIC LOGIN",
+      "skipForNowText": "Skip for now",
+      "biometricNotEnabledHeading": "BIOMETRICS NOT ENABLED"
+    },
+    "dashboard": {
+      "homeTab": "Home",
+      "buyNowTab": "Buy Now",
+      "servicesTab": "Services",
+      "claimsTab": "Claims",
+      "sosTab": "SOS"
+    },
+    "validationMessages": {
+      "signInHeadingDisplayed": "Sign In heading should be displayed",
+      "sukoonLogoDisplayed": "Sukoon logo should be displayed",
+      "emailFieldDisplayed": "Email field should be displayed",
+      "passwordFieldDisplayed": "Password field should be displayed",
+      "loginButtonDisplayed": "Login button should be displayed",
+      "registerHeadingDisplayed": "Register heading should be displayed",
+      "legalTermsDisplayed": "Legal Terms popup should be displayed",
+      "otpFieldDisplayed": "OTP field should be displayed",
+      "dashboardDisplayed": "Dashboard should be displayed with all tabs",
+      "biometricScreenDisplayed": "Biometric screen should be displayed"
+    }
+  },
   "biometricBottomSheet": {
     "biometricNotEnabledHeading": "BIOMETRICS NOT ENABLED",
     "biometricNotEnabledBodyText": "Turn on biometric authentication in your phone settings for quick and secure access",
