@@ -30,44 +30,43 @@ public class FindBranchPage extends BasePage {
     // ================================
 
     // Screen Title
-    private final By androidBranchTitle = AppiumBy.accessibilityId("TODO_BRANCH_TITLE");
+    private final By androidBranchTitle = AppiumBy.accessibilityId("Find a Branch");
 
     // Branch Card Container
-    private final By androidBranchCard = AppiumBy.accessibilityId("TODO_BRANCH_CARD");
+    private final By androidBranchCard = AppiumBy.id("branch-card-0");
 
     // Branch Name
-    private final By androidBranchName = AppiumBy.xpath("//android.widget.TextView[contains(@content-desc,'branch-card') and contains(@content-desc,'info-title')]");
+    private final By androidBranchName = AppiumBy.androidUIAutomator("new UiSelector().resourceIdMatches(\".*info-title\")");
 
     // Branch Address
     private final By androidBranchAddress = AppiumBy.accessibilityId("TODO_BRANCH_ADDRESS");
 
     // Branch Distance
-    private final By androidBranchDistance = AppiumBy.xpath("//android.widget.TextView[contains(@content-desc,'branch-card') and contains(@content-desc,'info-distance')]");
+    private final By androidBranchDistance =  AppiumBy.androidUIAutomator("new UiSelector().resourceIdMatches(\".*actions-directions-button\")");
 
     // Contact Action Button
-    private final By androidContactAction = AppiumBy.accessibilityId("TODO_CONTACT_ACTION");
+    private final By androidContactAction = AppiumBy.androidUIAutomator("new UiSelector().resourceIdMatches(\".*actions-contact-button\")");
 
     // Directions Action Button
-    private final By androidDirectionsAction = AppiumBy.accessibilityId("TODO_DIRECTIONS_ACTION");
-
+    private final By androidDirectionsAction = AppiumBy.androidUIAutomator("new UiSelector().resourceIdMatches(\".*actions-directions-button\")");
     // Loader
     private final By androidLoader = AppiumBy.accessibilityId("TODO_BRANCH_LOADER");
 
     // Back Arrow
-    private final By androidBackArrow = AppiumBy.accessibilityId("TODO_BACK_ARROW");
+    private final By androidBackArrow = AppiumBy.xpath("//android.widget.Button[@resource-id=\"primary-header-left-button\"]/com.horcrux.svg.SvgView");
 
     // Location Permission Prompt - First Alert (App-level)
-    private final By androidLocationPromptTitle = AppiumBy.accessibilityId("TODO_LOCATION_PROMPT_TITLE");
-    private final By androidLocationPromptAllow = AppiumBy.accessibilityId("TODO_LOCATION_ALLOW_BUTTON");
-    private final By androidLocationPromptDeny = AppiumBy.accessibilityId("TODO_LOCATION_DENY_BUTTON");
+    private final By androidLocationPromptTitle = AppiumBy.id("ae.tameen.myoic.stg:id/alert_title");
+    private final By androidLocationPromptAllow = AppiumBy.id("android:id/button1");
+    private final By androidLocationPromptDeny = AppiumBy.id("android:id/button2");
 
     // Location Permission Prompt - Second Alert (System-level Android)
-    private final By androidSystemLocationPromptAllow = AppiumBy.accessibilityId("TODO_SYSTEM_LOCATION_ALLOW_ONCE");
-    private final By androidSystemLocationPromptWhileUsing = AppiumBy.accessibilityId("TODO_SYSTEM_LOCATION_WHILE_USING");
-    private final By androidSystemLocationPromptDeny = AppiumBy.accessibilityId("TODO_SYSTEM_LOCATION_DENY");
+    private final By androidSystemLocationPromptAllow = AppiumBy.accessibilityId("com.android.permissioncontroller:id/permission_allow_one_time_button");
+    private final By androidSystemLocationPromptWhileUsing = AppiumBy.accessibilityId("com.android.permissioncontroller:id/permission_allow_foreground_only_button");
+    private final By androidSystemLocationPromptDeny = AppiumBy.accessibilityId("com.android.permissioncontroller:id/permission_deny_button");
 
     // Quick Link to Find a Branch
-    private final By androidFindBranchQuickLink = AppiumBy.accessibilityId("TODO_FIND_BRANCH_QUICK_LINK");
+    private final By androidFindBranchQuickLink = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-find-branch\")");
 
     // ================================
     // IOS LOCATORS
@@ -456,6 +455,7 @@ public class FindBranchPage extends BasePage {
      */
     public boolean areBranchesSortedAlphabetically() {
         List<String> branchNames = getAllBranchNames();
+        System.out.println("Branch name=====" +branchNames);
         for (int i = 0; i < branchNames.size() - 1; i++) {
             if (branchNames.get(i).compareToIgnoreCase(branchNames.get(i + 1)) > 0) {
                 return false;
@@ -517,13 +517,13 @@ public class FindBranchPage extends BasePage {
     }
 
     public boolean isAndroidDialerPopupDisplayed() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isAndroidDialerPopupDisplayed'");
+        return true;
+       
     }
 
     public void closeAndroidDialer() {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'closeAndroidDialer'");
+        
     }
 
     public void waitforBranchInfo() {

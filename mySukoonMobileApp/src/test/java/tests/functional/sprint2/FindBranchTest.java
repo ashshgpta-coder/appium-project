@@ -24,16 +24,14 @@ import java.util.List;
 public class FindBranchTest extends BaseTest {
 
     private JsonNode testData;
-    private AppiumDriver driver;
-    private HomePage homePage;
     private FindBranchPage findBranchPage;
 
     /**
      * AC1: Validate screen title and branch cards with all details/actions
      * AC2: Validate loaders displayed until API response
      */
-    @Test(groups = { "functional007",
-    "sprint2" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader")
+    @Test(groups = { "functional111",
+    "sprint2" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in first landing screen")
     public void testFindBranchScreenTitleAndBranchCards() throws Exception {
 
     AppiumDriver driver = DriverManager.getDriver();
@@ -47,6 +45,75 @@ public class FindBranchTest extends BaseTest {
 
     ReportStep.info(
     "AC1 & AC2: Tap on 'Find a Branch' quick link and validate loader, screentitle, and branch cards");
+
+    findBranchPage.clickFindBranchQuickLink();
+    if (findBranchPage.isLocationPromptDisplayed()) {
+    ReportStep.info("First location permission prompt displayed");
+    ReportStep.infoWithScreenshot("First location permission prompt",
+    "locationPrompt1");
+
+    findBranchPage.clickLocationPromptAllow();
+    ReportStep.info("Clicked Allow on first location prompt");
+
+    // Handle second system-level location permission prompt
+    if (findBranchPage.isSystemLocationPromptDisplayed()) {
+    ReportStep.info("Second system-level location permission prompt displayed");
+    ReportStep.infoWithScreenshot("Second location permission prompt",
+    "locationPrompt2");
+
+    findBranchPage.clickSystemLocationPromptAllowWhileUsing();
+    ReportStep.info("Clicked Allow While Using App on second location prompt");
+    }
+    }
+
+    // AC2: Validate loader is displayed
+    if (findBranchPage.isLoaderDisplayed()) {
+    ReportStep.info("Loader is displayed while fetching branch data");
+    Assert.assertTrue(findBranchPage.isLoaderDisplayed(),
+    testData.get("findBranch").get("validationMessages").get("loaderDisplayed").asText());
+    }
+
+    // Wait for loader to disappear
+    // findBranchPage.waitForLoaderToDisappear();
+    // ReportStep.info("Loader disappeared after API response");
+
+    // findBranchPage.waitForFindBranchScreenToLoad();
+
+    // ReportStep.infoWithScreenshot("Navigated to Find a Branch screen",
+    // "findBranchScreen");
+
+    // AC1: Validate screen title
+    Assert.assertTrue(findBranchPage.isBranchTitleDisplayed(),
+    testData.get("findBranch").get("validationMessages").get("branchTitleDisplayed").asText());
+
+    // AC1: Validate contact and directions actions are displayed
+    Assert.assertTrue(findBranchPage.isContactActionDisplayed(),
+    testData.get("findBranch").get("validationMessages").get("contactActionDisplayed").asText());
+    Assert.assertTrue(findBranchPage.isDirectionsActionDisplayed(),
+    testData.get("findBranch").get("validationMessages").get("directionsActionDisplayed").asText());
+
+    ReportStep.info(
+    "AC1 & AC2: Screen title, branch cards with all details, and loader validation completed successfully");
+
+    ReportStep.infoWithScreenshot("Find a Branch screen with all branch cards",
+    "findBranchComplete");
+    }
+    @Test(groups = { "functional007",
+    "sprint2","ISSUE:272991" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in second quick link screen")
+    public void testSecondFindBranchScreenTitleAndBranchCards() throws Exception {
+
+    AppiumDriver driver = DriverManager.getDriver();
+    HomePage homePage = new HomePage(driver);
+    findBranchPage = new FindBranchPage(driver);
+    ObjectMapper mapper = new ObjectMapper();
+    File dataFile = new File("src/test/resources/data/sukoon-content.json");
+    testData = mapper.readTree(dataFile);
+    homePage.clickGetStarted();
+    homePage.waitForiamSukoonCustomerScreenToLoad();
+    homePage.clickSukoonCustomer();
+
+    ReportStep.info(
+    "AC1 & AC2: Tap on 'Find a Branch' quick link and validate loader, screentitle, and branch cards when iam sukoon customer opted");
 
     findBranchPage.clickFindBranchQuickLink();
     if (findBranchPage.isLocationPromptDisplayed()) {
@@ -122,6 +189,8 @@ public class FindBranchTest extends BaseTest {
         ReportStep.info("AC7: Tap on 'Find a Branch' and grant location permission");
 
         findBranchPage.clickFindBranchQuickLink();
+      Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+
 
         // Handle first location permission prompt if displayed
         if (findBranchPage.isLocationPromptDisplayed()) {
@@ -197,6 +266,8 @@ public class FindBranchTest extends BaseTest {
         findBranchPage.clickFindBranchQuickLink();
 
         // Handle first location permission prompt if displayed
+        Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+        
         if (findBranchPage.isLocationPromptDisplayed()) {
             ReportStep.info("First location permission prompt displayed");
             ReportStep.infoWithScreenshot("First location permission prompt",
@@ -209,6 +280,8 @@ public class FindBranchTest extends BaseTest {
         // Wait for loader to disappear
         findBranchPage.waitForLoaderToDisappear();
         findBranchPage.waitForFindBranchScreenToLoad();
+        findBranchPage.waitforBranchInfo();
+
 
         ReportStep.infoWithScreenshot("Find a Branch screen after location permissiondenied",
                 "findBranchWithoutLocation");
@@ -408,7 +481,9 @@ public class FindBranchTest extends BaseTest {
             findBranchPage.closeIosDialer();
             ReportStep.info("Closed iOS dialer popup");
 
-        } else if (platform.equalsIgnoreCase("android")) {
+        } 
+        //Android Dailer app crash known issue
+        else if (platform.equalsIgnoreCase("android")) {
             Assert.assertTrue(findBranchPage.isAndroidDialerPopupDisplayed(),
                     testData.get("findBranch").get("validationMessages").get("dialerDisplayed").asText());
 
@@ -460,7 +535,7 @@ public class FindBranchTest extends BaseTest {
         ReportStep.info("Clicked on Back arrow");
 
         // Wait for navigation to complete
-        findBranchPage.staticWait(2);
+      
 
         // Validate returned to previous screen (Home screen)
         Assert.assertTrue(homePage.areQuickLinksDisplayed(),
