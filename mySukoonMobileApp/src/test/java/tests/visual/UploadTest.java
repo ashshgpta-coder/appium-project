@@ -1,8 +1,11 @@
 package tests.visual;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import io.appium.java_client.AppiumBy;
@@ -10,8 +13,14 @@ import io.appium.java_client.android.AndroidDriver;
 import framework.base.BaseTest;
 import framework.media.MediaContext;
 import framework.media.MediaPreparer;
+import framework.pages.SSOLoginRegisterForgotPasswordPage;
+import framework.pages.WelcomePage;
 import framework.driver.DriverManager;
 import io.appium.java_client.ios.IOSDriver;
+import framework.pages.WelcomePage;
+import framework.reports.ReportStep;
+import framework.utils.EmailUtils;
+import framework.utils.UserDataUtils;
 
 public class UploadTest extends BaseTest {
  
@@ -124,7 +133,7 @@ public void verifyImageInjectionIphone() {
 }
 
 @Test(
-        groups = { "upload" },
+        groups = { "upload1" },
         description = "iOS File Injection Verification")
 public void verifyFileInjection() {
  
@@ -166,8 +175,6 @@ public void verifyFileInjection() {
         }
     }
 }
- 
-
 }
 
 /*public void verifyMediaPreparation() {
