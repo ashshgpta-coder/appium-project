@@ -5,8 +5,8 @@ browserstack:
  
   app:
     sit:
-      android: "bs://9e772fc61bbd5526b42d25616a08a73444abe550"
-      ios: "bs://e14e39e9ee7e8aa90da01e04523e9d7d5a672b0e"
+      android: "bs://fa1d50a7379e4729eaa355a87669eaa3b9b60734"
+      ios: "bs://4597e4520fe79836cd61ba796abab154bd7ad183"
     uat:
       android: ""
       ios: ""
