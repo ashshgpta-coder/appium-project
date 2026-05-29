@@ -581,7 +581,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "functional01",
+        @Test(groups = { "functional010",
                         "sprint2" }, description = "Req: 268993 | AC9-AC10: Validate contact option actions - Website, Browse FAQs")
         public void validateWebOptionActions() throws IOException, InterruptedException {
                 AppiumDriver driver = DriverManager.getDriver();
