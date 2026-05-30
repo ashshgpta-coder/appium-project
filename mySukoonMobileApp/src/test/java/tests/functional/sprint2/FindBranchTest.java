@@ -30,7 +30,7 @@ public class FindBranchTest extends BaseTest {
      * AC1: Validate screen title and branch cards with all details/actions
      * AC2: Validate loaders displayed until API response
      */
-    @Test(groups = { "functional111",
+    @Test(groups = { "funcnow",
     "sprint2" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in first landing screen")
     public void testFindBranchScreenTitleAndBranchCards() throws Exception {
 
@@ -48,7 +48,7 @@ public class FindBranchTest extends BaseTest {
 
     findBranchPage.clickFindBranchQuickLink();
     if (findBranchPage.isLocationPromptDisplayed()) {
-    ReportStep.info("First location permission prompt displayed");
+    
     ReportStep.infoWithScreenshot("First location permission prompt",
     "locationPrompt1");
 
@@ -57,12 +57,10 @@ public class FindBranchTest extends BaseTest {
 
     // Handle second system-level location permission prompt
     if (findBranchPage.isSystemLocationPromptDisplayed()) {
-    ReportStep.info("Second system-level location permission prompt displayed");
     ReportStep.infoWithScreenshot("Second location permission prompt",
     "locationPrompt2");
 
     findBranchPage.clickSystemLocationPromptAllowWhileUsing();
-    ReportStep.info("Clicked Allow While Using App on second location prompt");
     }
     }
 
@@ -73,14 +71,7 @@ public class FindBranchTest extends BaseTest {
     testData.get("findBranch").get("validationMessages").get("loaderDisplayed").asText());
     }
 
-    // Wait for loader to disappear
-    // findBranchPage.waitForLoaderToDisappear();
-    // ReportStep.info("Loader disappeared after API response");
 
-    // findBranchPage.waitForFindBranchScreenToLoad();
-
-    // ReportStep.infoWithScreenshot("Navigated to Find a Branch screen",
-    // "findBranchScreen");
 
     // AC1: Validate screen title
     Assert.assertTrue(findBranchPage.isBranchTitleDisplayed(),
@@ -98,7 +89,7 @@ public class FindBranchTest extends BaseTest {
     ReportStep.infoWithScreenshot("Find a Branch screen with all branch cards",
     "findBranchComplete");
     }
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
     "sprint2","ISSUE:272991" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in second quick link screen")
     public void testSecondFindBranchScreenTitleAndBranchCards() throws Exception {
 
@@ -117,16 +108,14 @@ public class FindBranchTest extends BaseTest {
 
     findBranchPage.clickFindBranchQuickLink();
     if (findBranchPage.isLocationPromptDisplayed()) {
-    ReportStep.info("First location permission prompt displayed");
+    
     ReportStep.infoWithScreenshot("First location permission prompt",
     "locationPrompt1");
 
     findBranchPage.clickLocationPromptAllow();
-    ReportStep.info("Clicked Allow on first location prompt");
 
     // Handle second system-level location permission prompt
     if (findBranchPage.isSystemLocationPromptDisplayed()) {
-    ReportStep.info("Second system-level location permission prompt displayed");
     ReportStep.infoWithScreenshot("Second location permission prompt",
     "locationPrompt2");
 
@@ -142,14 +131,7 @@ public class FindBranchTest extends BaseTest {
     testData.get("findBranch").get("validationMessages").get("loaderDisplayed").asText());
     }
 
-    // Wait for loader to disappear
-    // findBranchPage.waitForLoaderToDisappear();
-    // ReportStep.info("Loader disappeared after API response");
-
-    // findBranchPage.waitForFindBranchScreenToLoad();
-
-    // ReportStep.infoWithScreenshot("Navigated to Find a Branch screen",
-    // "findBranchScreen");
+   
 
     // AC1: Validate screen title
     Assert.assertTrue(findBranchPage.isBranchTitleDisplayed(),
@@ -173,7 +155,7 @@ public class FindBranchTest extends BaseTest {
      * AC7: Validate Allow → location accessed, distances calculated, ordered
      * closest to farthest
      */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC3 & AC7 | Validate branches sorted by distance after location permission granted")
 
     public void testBranchesSortedByDistanceWithLocationGranted() throws Exception {
@@ -194,7 +176,7 @@ public class FindBranchTest extends BaseTest {
 
         // Handle first location permission prompt if displayed
         if (findBranchPage.isLocationPromptDisplayed()) {
-            ReportStep.info("First location permission prompt displayed");
+            
             ReportStep.infoWithScreenshot("First location permission prompt",
                     "locationPrompt1");
 
@@ -248,7 +230,7 @@ public class FindBranchTest extends BaseTest {
     // * AC4: Validate alphabetical order when location not granted/opted out
     // * AC8: Validate Decline → alphabetical order, prompt shown again next visit
     // */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC4 & AC8 | Validate branches sorted alphabetically when location permission denied")
 
     public void testBranchesSortedAlphabeticallyWithLocationDenied() throws Exception {
@@ -269,7 +251,7 @@ public class FindBranchTest extends BaseTest {
         Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
         
         if (findBranchPage.isLocationPromptDisplayed()) {
-            ReportStep.info("First location permission prompt displayed");
+            
             ReportStep.infoWithScreenshot("First location permission prompt",
                     "locationPrompt1Decline");
 
@@ -307,7 +289,7 @@ public class FindBranchTest extends BaseTest {
     // * AC6: Validate location access prompt shown when not previously
     // granted/denied
     // */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC6 | Validate location permission prompt shown when not previously granted/denied")
     public void testLocationPermissionPromptDisplayed() throws Exception {
 
@@ -360,7 +342,7 @@ public class FindBranchTest extends BaseTest {
     // * AC10: Validate Directions action → Google Maps opens with branch
     // destination
     // */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC10 | Validate Directions actionopens Google Maps with branch destination")
 
     public void testDirectionsActionOpensGoogleMaps() throws Exception {
@@ -380,7 +362,7 @@ public class FindBranchTest extends BaseTest {
 
         // Handle location permissions if displayed
         if (findBranchPage.isLocationPromptDisplayed()) {
-            ReportStep.info("First location permission prompt displayed");
+            
             ReportStep.infoWithScreenshot("First location permission prompt",
                     "locationPrompt1");
 
@@ -429,7 +411,7 @@ public class FindBranchTest extends BaseTest {
     // /**
     // * AC11: Validate Contact action → Dialer opens with branch contact number
     // */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC11 | Validate Contact action opens dialer with branch contact number")
     public void testContactActionOpensDialer() throws Exception {
 
@@ -502,7 +484,7 @@ public class FindBranchTest extends BaseTest {
     // /**
     // * AC12: Validate Back arrow → screen dismissed, return to previous screen
     // */
-    @Test(groups = { "functional007",
+    @Test(groups = { "funcnow",
             "sprint2" }, description = "Req:XXXXX | AC12 | Validate Back arrow navigation returns to previous screen")
 
     public void testBackArrowNavigation() throws Exception {

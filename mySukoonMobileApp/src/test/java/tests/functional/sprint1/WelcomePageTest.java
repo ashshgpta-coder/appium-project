@@ -13,7 +13,7 @@ public class WelcomePageTest extends BaseTest {
         private AppiumDriver driver;
         private WelcomePage welcomePage;
 
-        @Test(groups = { "functionaload", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
+        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
         public void testWelcomeScreenDisplayElements() {
                 // ReportStep.info("Starting AC1 - Welcome screen display elements test");
 
@@ -75,7 +75,7 @@ public class WelcomePageTest extends BaseTest {
 
         }
 
-        @Test(groups = { "functional", "sprint1" }, description = "Req: 267680 | AC5 - AC6 | Validation of SignIn with UAE Pass ")
+        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267680 | AC5 - AC6 | Validation of SignIn with UAE Pass ")
         public void testSignInWithUaePassAction() {
                 // ReportStep.info("Starting AC5 - SIGN IN WITH UAE PASS button action test");
 

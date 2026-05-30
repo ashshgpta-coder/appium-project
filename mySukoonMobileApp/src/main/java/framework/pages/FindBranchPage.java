@@ -73,7 +73,7 @@ public class FindBranchPage extends BasePage {
     // ================================
 
     // Screen Title
-    private final By iosBranchTitle = AppiumBy.accessibilityId("Locate a Branch");
+    private final By iosBranchTitle = AppiumBy.accessibilityId("LOCATE A BRANCH");
 
     // Branch Card Container
     private final By iosBranchCard = AppiumBy.accessibilityId("branch-card-0");
