@@ -29,11 +29,10 @@ public class ScreenshotUtils {
 
                         // Screenshot folder
 
-                        String screenshotDir =
+                        //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
+                        String platform = System.getProperty("platform", "android").toLowerCase();
 
-                                        System.getProperty("user.dir")
-
-                                                        + "/reports/screenshots/";
+                        String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
 
                         // Create folder if not exists
 
@@ -116,11 +115,10 @@ public class ScreenshotUtils {
 
                         // Screenshot folder
 
-                        String screenshotDir =
+                        //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
+                        String platform = System.getProperty("platform", "android").toLowerCase();
 
-                                        System.getProperty("user.dir")
-
-                                                        + "/reports/screenshots/";
+                        String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
 
                         // Create folder if not exists
 

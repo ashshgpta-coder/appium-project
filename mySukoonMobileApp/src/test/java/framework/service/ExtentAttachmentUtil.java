@@ -22,15 +22,11 @@ public class ExtentAttachmentUtil {
                         return;
                 }
 
-                String absolutePath = imageFile.getAbsolutePath();
+                //String absolutePath = imageFile.getAbsolutePath();
+                //test.info(title, MediaEntityBuilder.createScreenCaptureFromPath(absolutePath, title).build());
+                String relativePath = "screenshots/" + new File(imagePath).getName();
+                test.info(title, MediaEntityBuilder.createScreenCaptureFromPath(relativePath, title).build());
 
-                test.info(
-                                title,
-                                MediaEntityBuilder
-                                                .createScreenCaptureFromPath(
-                                                                absolutePath,
-                                                                title)
-                                                .build());
         }
 
         private ExtentAttachmentUtil() {

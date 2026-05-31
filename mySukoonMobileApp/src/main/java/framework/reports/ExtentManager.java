@@ -1,5 +1,7 @@
 package framework.reports;
  
+import java.io.File;
+
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
  
@@ -32,9 +34,16 @@ public class ExtentManager {
         try {
  
             // Report output path
-            String reportPath =
-                    System.getProperty("user.dir")
-                            + "/reports/ExtentReport.html";
+            //String reportPath =
+              //      System.getProperty("user.dir")
+                //            + "/reports/ExtentReport.html";
+            String platform = System.getProperty("platform", "android").toLowerCase();
+
+            String reportDir = System.getProperty("user.dir") + "/reports/" + platform;
+
+            new File(reportDir).mkdirs();
+
+            String reportPath = reportDir + "/ExtentReport.html";
  
             // Spark reporter
             ExtentSparkReporter spark =

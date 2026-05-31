@@ -8,7 +8,9 @@ import framework.base.BaseTest;
 import framework.utils.ScreenshotUtils;
  
 import io.appium.java_client.AppiumDriver;
- 
+
+import java.io.File;
+
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -75,28 +77,25 @@ public void onTestStart(ITestResult result) {
         try {
  
             // Get driver from BaseTest
-            AppiumDriver driver =
-                    BaseTest.getDriver();
- 
-            // Capture screenshot
-            String screenshotPath =
-                    ScreenshotUtils.captureScreenshot(
+            AppiumDriver driver = BaseTest.getDriver();
+
+            String screenshotPath = ScreenshotUtils.captureScreenshot(
                             driver,
                             result.getMethod()
-                                    .getMethodName()
-                    );
- 
-            // Log failure
+                                            .getMethodName());
+
+            String relativePath = "screenshots/"
+                            + new File(
+                                            screenshotPath)
+                                            .getName();
+
             ExtentTestManager.getTest()
-                    .fail(
-                            result.getThrowable(),
-                            MediaEntityBuilder
-                                    .createScreenCaptureFromPath(
-                                            screenshotPath
-                                    )
-                                    .build()
-                    );
- 
+                            .fail(
+                                            result.getThrowable(),
+                                            MediaEntityBuilder
+                                                            .createScreenCaptureFromPath(
+                                                                            relativePath)
+                                                            .build());
         } catch (Exception e) {
  
             ExtentTestManager.getTest()
