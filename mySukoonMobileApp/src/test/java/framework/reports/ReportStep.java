@@ -6,6 +6,8 @@ import framework.utils.ScreenshotUtils;
 
 import io.appium.java_client.AppiumDriver;
 
+import java.io.File;
+
 import org.apache.logging.log4j.Logger;
 
 public class ReportStep {
@@ -46,12 +48,9 @@ public class ReportStep {
                     screenshotName,
                     true);
 
-            ExtentTestManager
-                    .getTest()
-                    .info(message)
-
-                    .addScreenCaptureFromPath(
-                            screenshotPath);
+            //ExtentTestManager.getTest().info(message).addScreenCaptureFromPath(screenshotPath);
+            String relativePath = "screenshots/" + new File(screenshotPath).getName();
+            ExtentTestManager.getTest().info(message).addScreenCaptureFromPath(relativePath);
 
         } catch (Exception e) {
 

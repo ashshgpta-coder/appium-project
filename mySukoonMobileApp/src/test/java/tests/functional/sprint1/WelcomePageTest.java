@@ -13,7 +13,7 @@ public class WelcomePageTest extends BaseTest {
         private AppiumDriver driver;
         private WelcomePage welcomePage;
 
-        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
+        @Test(groups = { "funfun", "sprint1" }, description = "Req: 267680 | AC1, AC2, AC4 | Validation of Welcome Screen Elements with Email SignIn Options")
         public void testWelcomeScreenDisplayElements() {
                 // ReportStep.info("Starting AC1 - Welcome screen display elements test");
 
