@@ -415,7 +415,7 @@ public class FindSupportLink extends BaseTest {
 
                 String platform = driver.getCapabilities().getPlatformName().name();
 
-                if (platform == "android") {
+                if (platform.equalsIgnoreCase("android")) {
                         supportPage.scrollToText("Browse FAQs");
 
                 }
