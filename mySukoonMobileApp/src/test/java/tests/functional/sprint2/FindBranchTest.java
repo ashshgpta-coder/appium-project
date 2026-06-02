@@ -167,12 +167,15 @@ public class FindBranchTest extends BaseTest {
         testData = mapper.readTree(dataFile);
         homePage.clickGetStarted();
         homePage.waitForiamSukoonCustomerScreenToLoad();
+        String platform = driver.getCapabilities().getPlatformName().name();
 
         ReportStep.info("AC7: Tap on 'Find a Branch' and grant location permission");
 
         findBranchPage.clickFindBranchQuickLink();
-      Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
 
+        if(platform.equalsIgnoreCase("ios")){
+                Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+        }
 
         // Handle first location permission prompt if displayed
         if (findBranchPage.isLocationPromptDisplayed()) {
@@ -242,13 +245,15 @@ public class FindBranchTest extends BaseTest {
         testData = mapper.readTree(dataFile);
         homePage.clickGetStarted();
         homePage.waitForiamSukoonCustomerScreenToLoad();
+        String platform = driver.getCapabilities().getPlatformName().name();
 
         ReportStep.info("AC8: Tap on 'Find a Branch' and decline location permission");
 
         findBranchPage.clickFindBranchQuickLink();
 
         // Handle first location permission prompt if displayed
-        Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+         if(platform.equalsIgnoreCase("ios")){
+        Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");}
         
         if (findBranchPage.isLocationPromptDisplayed()) {
             

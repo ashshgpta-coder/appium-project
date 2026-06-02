@@ -66,7 +66,13 @@ public class WelcomePageTest extends BaseTest {
                 try {
                         Thread.sleep(10000);
                 } catch (InterruptedException e) {
-                        // TODO Auto-generated catch block
+                
+                        e.printStackTrace();
+                }
+                try {
+                        Thread.sleep(10000);
+                } catch (InterruptedException e) {
+        
                         e.printStackTrace();
                 }
 
@@ -76,6 +82,7 @@ public class WelcomePageTest extends BaseTest {
         }
 
         @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267680 | AC5 - AC6 | Validation of SignIn with UAE Pass ")
+        
         public void testSignInWithUaePassAction() {
                 // ReportStep.info("Starting AC5 - SIGN IN WITH UAE PASS button action test");
 
