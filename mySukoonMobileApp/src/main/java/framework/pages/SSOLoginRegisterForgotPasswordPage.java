@@ -602,4 +602,40 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     public boolean isSOSTabDisplayed() {
         return isDisplayed(androidSOSTab, iosSOSTab);
     }
+
+     public boolean isSignInDisplayed() {
+        return isDisplayed(androidEmailField, iosEmailField);
+    }
+
+    // ================================
+    // WAIT HELPERS
+    // ================================
+
+    // public void waitForSignInScreenToLoad() {
+    // staticWait(6);
+    // }
+
+    // public void waitForRegisterScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForForgotPasswordScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForBiometricScreenToLoad() {
+    // staticWait(6);
+    // }
+
+    // public void waitForDashboardToLoad() {
+    // staticWait(4);
+    // }
+
+    // public void waitForOTPField() {
+    // staticWait(2);
+    // }
+
+    // public void waitForRegistration() {
+    // staticWait(6);
+    // }
 }

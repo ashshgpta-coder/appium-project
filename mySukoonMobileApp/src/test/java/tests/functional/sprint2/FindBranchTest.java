@@ -172,6 +172,10 @@ public class FindBranchTest extends BaseTest {
         ReportStep.info("AC7: Tap on 'Find a Branch' and grant location permission");
 
         findBranchPage.clickFindBranchQuickLink();
+        
+        if(platform.equalsIgnoreCase("ios")){
+        Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+        }
 
         if(platform.equalsIgnoreCase("ios")){
                 Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
@@ -252,7 +256,8 @@ public class FindBranchTest extends BaseTest {
         findBranchPage.clickFindBranchQuickLink();
 
         // Handle first location permission prompt if displayed
-         if(platform.equalsIgnoreCase("ios")){
+        
+        if(platform.equalsIgnoreCase("ios")){
         Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");}
         
         if (findBranchPage.isLocationPromptDisplayed()) {

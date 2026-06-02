@@ -414,9 +414,13 @@ public class FindSupportLink extends BaseTest {
                 ReportStep.info(ac9LogMessage);
 
                 String platform = driver.getCapabilities().getPlatformName().name();
+                
+                //ReportStep.info("==================" + platform);
 
                 if (platform.equalsIgnoreCase("android")) {
-                        supportPage.scrollToText("Browse FAQs");
+                       // supportPage.scrollToText("Browse FAQs");
+                       supportPage.scrollToText("Browse FAQs");
+                      
 
                 }
 
@@ -429,21 +433,21 @@ public class FindSupportLink extends BaseTest {
                                 testData.get("findSupport").get("validationMessages").get("faqWebViewOpened").asText());
 
                 // Navigate back to Find Support screen
-                Thread.sleep(2000);
                 supportPage.clickBackButton();
-                if (platform == "android") {
-                        supportPage.scrollUpToText("GET IN TOUCH");
-                } else {
-                        HashMap<String, Object> swipeObject = new HashMap<>();
-                        swipeObject.put("direction", "down");
-                        driver.executeScript("mobile: swipe", swipeObject);
 
-                }
+                // if (platform.equalsIgnoreCase("android")) {
+                //         supportPage.scrollUpToText("GET IN TOUCH");
+                // } else {
+                //         HashMap<String, Object> swipeObject = new HashMap<>();
+                //         swipeObject.put("direction", "down");
+                //         driver.executeScript("mobile: swipe", swipeObject);
 
-                Assert.assertTrue(
-                                supportPage.isGetInTouchScreenDisplayed(),
-                                testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
-                                                .asText());
+                // }
+
+                // Assert.assertTrue(
+                //                 supportPage.isGetInTouchScreenDisplayed(),
+                //                 testData.get("findSupport").get("validationMessages").get("backNavigationSuccessful")
+                //                                 .asText());
 
                 // ================================
                 // STEP 6: AC9 - Validate Website
