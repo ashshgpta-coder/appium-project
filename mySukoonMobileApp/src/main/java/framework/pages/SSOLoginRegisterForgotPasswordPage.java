@@ -48,7 +48,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By iosSignInHeading = AppiumBy.iOSClassChain("**/XCUIElementTypeOther[`name == \"Login\"`]");
     private final By iosSukoonLogo = AppiumBy.xpath("//XCUIElementTypeOther[@name='mySukoon Sign In']");
 
-    // private final By iosBackButton =AppiumBy.accessibilityId("back");
     private final By iosBackButton = AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeButton'");
     private final By iosEmailField = AppiumBy.accessibilityId("Email Address");
     private final By iosPasswordField = AppiumBy.accessibilityId("Password");
@@ -182,6 +181,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     public boolean isSignInHeadingDisplayed() {
+
         return isDisplayed(androidSignInHeading, iosSignInHeading);
     }
 
@@ -202,7 +202,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // }
 
     // public boolean isPasswordTogglerDisplayed() {
-    // return isDisplayed(androidPasswordToggler, androidPasswordToggler); // TODO:
+    // return isDisplayed(androidPasswordToggler, androidPasswordToggler);
     // Verify iOS locator
     // }
 
@@ -232,21 +232,31 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     public void enterEmail(String email) {
 
-        By locator;
         String platform = driver.getCapabilities().getPlatformName().name();
+
         if (platform.equalsIgnoreCase("ios")) {
 
-            locator = iosEmailField;
+            WebElement emailField = waitUtils.waitForVisibility(iosEmailField);
+
+            tap(iosEmailField);
+
+            staticWait(2);
+
+            emailField.clear();
+            staticWait(1);
+            emailField.sendKeys(email);
+
+            System.out.println("Entered Email : "
+                    + emailField.getAttribute("value"));
 
         } else {
 
-            locator = androidEmailField;
+            WebElement emailField = waitUtils.waitForVisibility(androidEmailField);
+
+            emailField.click();
+            emailField.clear();
+            emailField.sendKeys(email);
         }
-
-        driver.findElement(locator).click();
-
-        driver.findElement(locator).sendKeys(email);
-
     }
 
     public void enterPassword(String password) {
@@ -265,71 +275,15 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         click(androidRegisterNowLink, iosRegisterNowLink);
     }
 
-    // ================================
-    // REGISTER SCREEN - VALIDATIONS
-    // ================================
-
-    // public boolean isRegisterHeadingDisplayed() {
-    // return isDisplayed(androidRegisterHeading, iosRegisterHeading);
-    // }
-
-    // public boolean isRegisterEmailFieldDisplayed() {
-    // return isDisplayed(androidRegisterEmailField, iosRegisterEmailField);
-    // }
-
-    // public boolean isSendVerificationCodeButtonDisplayed() {
-    // return isDisplayed(androidSendVerificationCodeButton,
-    // iosSendVerificationCodeButton);
-    // }
 
     public boolean isVerificationCodeFieldDisplayed() {
         return isDisplayed(androidVerificationCodeField, iosVerificationCodeField);
     }
 
-    // public boolean isVerifyCodeButtonDisplayed() {
-    // return isDisplayed(androidVerifyCodeButton, iosVerifyCodeButton);
-    // }
-
-    // public boolean isSendNewCodeButtonDisplayed() {
-    // return isDisplayed(androidSendNewCodeButton, iosSendNewCodeButton);
-    // }
-
-    // public boolean isNewPasswordFieldDisplayed() {
-    // return isDisplayed(androidNewPasswordField, iosNewPasswordField);
-    // }
-
-    // public boolean isReenterPasswordFieldDisplayed() {
-    // return isDisplayed(androidReenterPasswordField, iosReenterPasswordField);
-    // }
-
-    // public boolean isCountryDropdownDisplayed() {
-    // return isDisplayed(androidCountryDropdown, iosCountryDropdown);
-    // }
-
-    // public boolean isMobileFieldDisplayed() {
-    // return isDisplayed(androidMobileField, iosMobileField);
-    // }
-
-    // public boolean isCreateButtonDisplayed() {
-    // return isDisplayed(androidCreateButton, iosCreateButton);
-    // }
-
-    // public boolean isCancelButtonDisplayed() {
-    // return isDisplayed(androidCancelButton, iosCancelButton);
-    // }
 
     public boolean isLegalTermsTitleDisplayed() {
         return isDisplayed(androidLegalTermsTitle, iosLegalTermsTitle);
     }
-
-    // public boolean isIAgreeButtonDisplayed() {
-
-    // return isDisplayed(androidIAgreeButton, iosIAgreeButton);
-    // }
-
-    // public String getLegalTermsTitle() {
-    // return getText(androidLegalTermsTitle, iosLegalTermsTitle);
-    // }
 
     // ================================
     // REGISTER SCREEN - ACTIONS
@@ -402,20 +356,12 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         if (platform.equalsIgnoreCase("ios")) {
 
             otpField = driver.findElement(iosVerificationCodeField);
-
             otpField.click();
-
-            staticWait(2);
-
             otpField.clear();
-
-            staticWait(1);
 
             for (char digit : otp.toCharArray()) {
 
                 otpField.sendKeys(String.valueOf(digit));
-
-                staticWait(1);
             }
 
         } else {
@@ -424,20 +370,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
             tap(androidVerificationCodeField);
 
-            staticWait(2);
-
             otpField.click();
-
-            staticWait(1);
-
             otpField.clear();
-
-            staticWait(1);
-
             otpField.sendKeys(otp);
         }
-
-        staticWait(2);
 
         System.out.println("Entered OTP Value : " + otp);
     }
@@ -467,17 +403,12 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
         driver.findElement(locator).click();
 
-        staticWait(2);
-
         for (char character : password.toCharArray()) {
 
             driver.findElement(locator).sendKeys(String.valueOf(character));
-
-            staticWait(1);
         }
 
         String enteredPassword = driver.findElement(locator).getAttribute("value");
-
         System.out.println("Entered New Password : " + enteredPassword);
     }
 
@@ -497,21 +428,12 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         }
 
         reenterPasswordField.click();
-
-        staticWait(1);
-
         reenterPasswordField.clear();
-
-        staticWait(1);
 
         for (char character : password.toCharArray()) {
 
             reenterPasswordField.sendKeys(String.valueOf(character));
-
-            staticWait(1);
         }
-
-        staticWait(1);
 
         String enteredPassword = reenterPasswordField.getAttribute("value");
 
@@ -539,21 +461,12 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         }
 
         mobileField.click();
-
-        staticWait(1);
-
         mobileField.clear();
-
-        staticWait(1);
 
         for (char digit : mobile.toCharArray()) {
 
             mobileField.sendKeys(String.valueOf(digit));
-
-            staticWait(1);
         }
-
-        staticWait(1);
 
         String enteredMobile = mobileField.getAttribute("value");
 
@@ -583,7 +496,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     }
 
     // FORGOT PASSWORD SCREEN - ACTIONS
-
     public void enterForgotPasswordEmail(String email) {
 
         WebElement emailField;
@@ -594,11 +506,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
             emailField = waitUtils.waitForVisibility(iosForgotPasswordEmailField);
 
-            staticWait(3);
-
             tap(iosForgotPasswordEmailField);
-
-            staticWait(2);
 
             emailField.sendKeys(email);
 
@@ -607,13 +515,9 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
             emailField = waitUtils.waitForClickable(androidForgotPasswordEmailField);
 
             emailField.click();
-
             emailField.clear();
-
             emailField.sendKeys(email);
         }
-
-        staticWait(2);
 
         System.out.println("Entered forgot password email : " + email);
     }
@@ -628,6 +532,15 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     public void clickForgotPasswordCancelButton() {
         click(androidForgotPasswordCancelButton, iosForgotPasswordCancelButton);
+    }
+
+    public boolean isSkipForNowButtonPresent() {
+
+        try {
+            return driver.findElements(iosSkipForNowButton).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     // ================================
@@ -689,36 +602,4 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     public boolean isSOSTabDisplayed() {
         return isDisplayed(androidSOSTab, iosSOSTab);
     }
-
-    // ================================
-    // WAIT HELPERS
-    // ================================
-
-    // public void waitForSignInScreenToLoad() {
-    // staticWait(6);
-    // }
-
-    // public void waitForRegisterScreenToLoad() {
-    // staticWait(2);
-    // }
-
-    // public void waitForForgotPasswordScreenToLoad() {
-    // staticWait(2);
-    // }
-
-    // public void waitForBiometricScreenToLoad() {
-    // staticWait(6);
-    // }
-
-    // public void waitForDashboardToLoad() {
-    // staticWait(4);
-    // }
-
-    // public void waitForOTPField() {
-    // staticWait(2);
-    // }
-
-    // public void waitForRegistration() {
-    // staticWait(6);
-    // }
 }

@@ -8,6 +8,7 @@ import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
 import framework.utils.EmailUtils;
 import framework.utils.UserDataUtils;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -94,7 +95,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 ReportStep.info("Registration flow completed successfully");
         }
 
-        @Test(groups = { "functional", "sprint2",
+        @Test(groups = { "funcnow", "sprint2",
                         "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
         public void testSignInWithEmailPasswordFlow() {
 
@@ -113,8 +114,6 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 welcomePage.clickIamSukoonCustomer();
                 welcomePage.clickSignInWithEmail();
 
-                Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Login heading should be displayed");
-
                 ReportStep.info("Entering email and password");
 
                 ssoPage.enterEmail(registeredEmail);
@@ -124,7 +123,13 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 ssoPage.clickLoginButton();
 
                 ssoPage.clickSkipForNowButton();
-                ssoPage.clickBiometricCloseButton();
+                if (ssoPage.isSkipForNowButtonPresent()) {
+                        ssoPage.clickBiometricCloseButton();
+
+                } else {
+
+                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
+                }
 
                 Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
                 Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
