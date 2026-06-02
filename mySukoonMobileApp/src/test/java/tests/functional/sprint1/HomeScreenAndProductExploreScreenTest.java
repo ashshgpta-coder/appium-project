@@ -19,7 +19,7 @@ public class HomeScreenAndProductExploreScreenTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
+        @Test(groups = { "functional", "sprint1" }, description = "Req: 267679 | AC2,AC3,AC5-AC7 | Validation of Welcome Screen Elements")
         public void testWelcomeFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -134,7 +134,7 @@ public class HomeScreenAndProductExploreScreenTest extends BaseTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
         }
 
-        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267225 | AC1 - AC3, AC 5 & AC6 | Validation of Explore Our Products Screen")
+        @Test(groups = { "functional", "sprint1" }, description = "Req: 267225 | AC1 - AC3, AC 5 & AC6 | Validation of Explore Our Products Screen")
         public void testNonCustomerFlowValidation() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();

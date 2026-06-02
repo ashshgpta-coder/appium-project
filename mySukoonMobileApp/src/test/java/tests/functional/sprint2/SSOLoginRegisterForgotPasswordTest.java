@@ -20,7 +20,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
         private WelcomePage welcomePage;
         private SSOLoginRegisterForgotPasswordPage ssoPage;
 
-        @Test(groups = { "functional", "sprint2",
+        @Test(groups = { "funcnow", "sprint2",
                         "ssotest1" }, description = "SSO - Registration Flow with Email Verification, Password Setup, and Biometric Skip")
         public void testRegisterNowFlow() {
 

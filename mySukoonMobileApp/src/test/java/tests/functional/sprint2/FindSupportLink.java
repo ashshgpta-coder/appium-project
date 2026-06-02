@@ -26,7 +26,7 @@ public class FindSupportLink extends BaseTest {
 
        
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC1: Validate Find Support screen components - title, working hours, contact options, FAQs card")
         public void validateFindSupportScreenComponents() throws IOException, InterruptedException {
 
@@ -147,7 +147,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
         public void validateLoaderForDynamicContent() throws IOException {
 
@@ -200,7 +200,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC5: Validate contact option actions - Call UAE")
         public void validateCallUAEOptionActions() throws IOException, InterruptedException {
 
@@ -263,7 +263,7 @@ public class FindSupportLink extends BaseTest {
         // STEP 3: AC6 - Validate Call Outside UAE Toll Free
         // ================================
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC6: Validate contact option actions - Call Outside UAE")
         public void validateCallOutsideUAEOptionActions() throws IOException, InterruptedException {
                 AppiumDriver driver = DriverManager.getDriver();
@@ -318,7 +318,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC7:Validate contact option actions - Chat")
         public void validateChatandEmailActions() throws IOException, InterruptedException {
 
@@ -352,7 +352,7 @@ public class FindSupportLink extends BaseTest {
         }
         // new @test
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC7-AC8: Validate contact option actions - Email")
         public void validateEmailActions() throws IOException, InterruptedException {
 
@@ -388,7 +388,7 @@ public class FindSupportLink extends BaseTest {
 
         }
 
-        @Test(groups = { "funcnow",
+        @Test(groups = { "functional",
                         "sprint2" }, description = "Req: 268993 | AC9-AC10: Validate contact option actions - Website, Browse FAQs")
         public void validateWebOptionActions() throws IOException, InterruptedException {
                 AppiumDriver driver = DriverManager.getDriver();

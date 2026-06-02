@@ -30,7 +30,7 @@ public class FindBranchTest extends BaseTest {
      * AC1: Validate screen title and branch cards with all details/actions
      * AC2: Validate loaders displayed until API response
      */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
     "sprint2" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in first landing screen")
     public void testFindBranchScreenTitleAndBranchCards() throws Exception {
 
@@ -89,7 +89,7 @@ public class FindBranchTest extends BaseTest {
     ReportStep.infoWithScreenshot("Find a Branch screen with all branch cards",
     "findBranchComplete");
     }
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
     "sprint2","ISSUE:272991" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in second quick link screen")
     public void testSecondFindBranchScreenTitleAndBranchCards() throws Exception {
 
@@ -155,7 +155,7 @@ public class FindBranchTest extends BaseTest {
      * AC7: Validate Allow → location accessed, distances calculated, ordered
      * closest to farthest
      */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC3 & AC7 | Validate branches sorted by distance after location permission granted")
 
     public void testBranchesSortedByDistanceWithLocationGranted() throws Exception {
@@ -233,7 +233,7 @@ public class FindBranchTest extends BaseTest {
     // * AC4: Validate alphabetical order when location not granted/opted out
     // * AC8: Validate Decline → alphabetical order, prompt shown again next visit
     // */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC4 & AC8 | Validate branches sorted alphabetically when location permission denied")
 
     public void testBranchesSortedAlphabeticallyWithLocationDenied() throws Exception {
@@ -294,7 +294,7 @@ public class FindBranchTest extends BaseTest {
     // * AC6: Validate location access prompt shown when not previously
     // granted/denied
     // */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC6 | Validate location permission prompt shown when not previously granted/denied")
     public void testLocationPermissionPromptDisplayed() throws Exception {
 
@@ -347,7 +347,7 @@ public class FindBranchTest extends BaseTest {
     // * AC10: Validate Directions action → Google Maps opens with branch
     // destination
     // */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC10 | Validate Directions actionopens Google Maps with branch destination")
 
     public void testDirectionsActionOpensGoogleMaps() throws Exception {
@@ -416,7 +416,7 @@ public class FindBranchTest extends BaseTest {
     // /**
     // * AC11: Validate Contact action → Dialer opens with branch contact number
     // */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC11 | Validate Contact action opens dialer with branch contact number")
     public void testContactActionOpensDialer() throws Exception {
 
@@ -489,7 +489,7 @@ public class FindBranchTest extends BaseTest {
     // /**
     // * AC12: Validate Back arrow → screen dismissed, return to previous screen
     // */
-    @Test(groups = { "funcnow",
+    @Test(groups = { "functional",
             "sprint2" }, description = "Req:XXXXX | AC12 | Validate Back arrow navigation returns to previous screen")
 
     public void testBackArrowNavigation() throws Exception {
