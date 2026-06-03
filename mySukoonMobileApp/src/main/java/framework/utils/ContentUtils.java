@@ -19,10 +19,8 @@ public class ContentUtils {
 
     private static void loadContent() {
         try {
-            InputStream inputStream = ContentUtils.class
-                    .getClassLoader()
-                    .getResourceAsStream(CONTENT_FILE);
-            
+            InputStream inputStream = ContentUtils.class.getClassLoader().getResourceAsStream(CONTENT_FILE);
+
             if (inputStream != null) {
                 contentData = objectMapper.readTree(inputStream);
             } else {
@@ -37,14 +35,14 @@ public class ContentUtils {
         try {
             String[] pathParts = path.split("\\.");
             JsonNode node = contentData;
-            
+
             for (String part : pathParts) {
                 node = node.get(part);
                 if (node == null) {
                     throw new RuntimeException("Content not found for path: " + path);
                 }
             }
-            
+
             return node.asText();
         } catch (Exception e) {
             throw new RuntimeException("Failed to get content for path: " + path, e);
@@ -55,14 +53,14 @@ public class ContentUtils {
         try {
             String[] pathParts = path.split("\\.");
             JsonNode node = contentData;
-            
+
             for (String part : pathParts) {
                 node = node.get(part);
                 if (node == null) {
                     throw new RuntimeException("Content not found for path: " + path);
                 }
             }
-            
+
             return node.asInt();
         } catch (Exception e) {
             throw new RuntimeException("Failed to get content as int for path: " + path, e);
@@ -73,21 +71,21 @@ public class ContentUtils {
         try {
             String[] pathParts = path.split("\\.");
             JsonNode node = contentData;
-            
+
             for (String part : pathParts) {
                 node = node.get(part);
                 if (node == null) {
                     throw new RuntimeException("Content not found for path: " + path);
                 }
             }
-            
+
             List<String> result = new ArrayList<>();
             if (node.isArray()) {
                 for (JsonNode item : node) {
                     result.add(item.asText());
                 }
             }
-            
+
             return result;
         } catch (Exception e) {
             throw new RuntimeException("Failed to get content as list for path: " + path, e);

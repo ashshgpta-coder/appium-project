@@ -93,7 +93,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
     }
 
     @Test(groups = { "functional", "sprint2",
-            "ssotest" }, description = "SSO - Sign In with Email and Password Flow with Password Visibility Toggle")
+            "ssotest2" }, description = "SSO - Sign In with Email and Password Flow with Password Visibility Toggle")
     public void testSignInWithEmailPasswordFlow() {
 
         driver = DriverManager.getDriver();

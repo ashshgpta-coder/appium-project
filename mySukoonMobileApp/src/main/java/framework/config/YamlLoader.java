@@ -1,12 +1,14 @@
 package framework.config;
+
 import org.yaml.snakeyaml.Yaml;
+
 import java.io.InputStream;
 import java.util.Map;
 
 public class YamlLoader {
 
     private static Map<String, Object> yamlData;
-    
+
     private YamlLoader() {
     }
 
@@ -22,10 +24,8 @@ public class YamlLoader {
     public static Map<String, Object> loadYamlFile(String fileName) {
         try {
             Yaml yaml = new Yaml();
-            
-            InputStream inputStream = YamlLoader.class
-                    .getClassLoader()
-                    .getResourceAsStream(fileName);
+
+            InputStream inputStream = YamlLoader.class.getClassLoader().getResourceAsStream(fileName);
 
             if (inputStream == null) {
                 throw new RuntimeException(fileName + " not found in resources");
@@ -43,9 +43,7 @@ public class YamlLoader {
         try {
             Yaml yaml = new Yaml();
 
-            InputStream inputStream = YamlLoader.class
-                    .getClassLoader()
-                    .getResourceAsStream("config/bsdevices.yaml");
+            InputStream inputStream = YamlLoader.class.getClassLoader().getResourceAsStream("config/bsdevices.yaml");
 
             if (inputStream == null) {
                 throw new RuntimeException("bsdevices.yaml not found in resources/config");

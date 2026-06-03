@@ -77,30 +77,15 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     public void waitForBiometricNotEnabledBottomSheetToLoad() {
-        waitUtils.waitForVisibility(
-            getLocatorForPlatform(
-                biometricNotEnabledHeadingAndroid,
-                biometricNotEnabledHeadingIos
-            )
-        );
+        waitUtils.waitForVisibility(getLocatorForPlatform(biometricNotEnabledHeadingAndroid, biometricNotEnabledHeadingIos));
     }
 
     public void waitForConfirmationBottomSheetToLoad() {
-        waitUtils.waitForVisibility(
-            getLocatorForPlatform(
-                confirmationHeadingAndroid,
-                confirmationHeadingIos
-            )
-        );
+        waitUtils.waitForVisibility(getLocatorForPlatform(confirmationHeadingAndroid, confirmationHeadingIos));
     }
 
     public void waitForDashboardToLoad() {
-        waitUtils.waitForVisibility(
-            getLocatorForPlatform(
-                dashboardScreenAndroid,
-                dashboardScreenIos
-            )
-        );
+        waitUtils.waitForVisibility(getLocatorForPlatform(dashboardScreenAndroid, dashboardScreenIos));
     }
 
     // ================================
@@ -108,66 +93,39 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     public boolean isBiometricNotEnabledHeadingDisplayed() {
-        return isDisplayed(
-            biometricNotEnabledHeadingAndroid,
-            biometricNotEnabledHeadingIos
-        );
+        return isDisplayed(biometricNotEnabledHeadingAndroid, biometricNotEnabledHeadingIos);
     }
 
     public String getBiometricNotEnabledHeadingText() {
-        return getText(
-            biometricNotEnabledHeadingAndroid,
-            biometricNotEnabledHeadingIos
-        );
+        return getText(biometricNotEnabledHeadingAndroid, biometricNotEnabledHeadingIos);
     }
 
     public boolean isBiometricIconDisplayed() {
-        return isDisplayed(
-            biometricIconAndroid,
-            biometricIconIos
-        );
+        return isDisplayed(biometricIconAndroid, biometricIconIos);
     }
 
     public boolean isBiometricNotEnabledBodyTextDisplayed() {
-        return isDisplayed(
-            biometricNotEnabledBodyTextAndroid,
-            biometricNotEnabledBodyTextIos
-        );
+        return isDisplayed(biometricNotEnabledBodyTextAndroid, biometricNotEnabledBodyTextIos);
     }
 
     public String getBiometricNotEnabledBodyText() {
-        return getText(
-            biometricNotEnabledBodyTextAndroid,
-            biometricNotEnabledBodyTextIos
-        );
+        return getText(biometricNotEnabledBodyTextAndroid, biometricNotEnabledBodyTextIos);
     }
 
     public boolean isEnableBiometricsButtonDisplayed() {
-        return isDisplayed(
-            enableBiometricsButtonAndroid,
-            enableBiometricsButtonIos
-        );
+        return isDisplayed(enableBiometricsButtonAndroid, enableBiometricsButtonIos);
     }
 
     public String getEnableBiometricsButtonText() {
-        return getText(
-            enableBiometricsButtonAndroid,
-            enableBiometricsButtonIos
-        );
+        return getText(enableBiometricsButtonAndroid, enableBiometricsButtonIos);
     }
 
     public boolean isBottomSheetCloseButtonDisplayed() {
-        return isDisplayed(
-            bottomSheetCloseButtonAndroid,
-            bottomSheetCloseButtonIos
-        );
+        return isDisplayed(bottomSheetCloseButtonAndroid, bottomSheetCloseButtonIos);
     }
 
     public boolean areAllBiometricNotEnabledComponentsDisplayed() {
-        return isBiometricNotEnabledHeadingDisplayed()
-            && isBiometricIconDisplayed()
-            && isBiometricNotEnabledBodyTextDisplayed()
-            && isEnableBiometricsButtonDisplayed();
+        return isBiometricNotEnabledHeadingDisplayed() && isBiometricIconDisplayed() && isBiometricNotEnabledBodyTextDisplayed() && isEnableBiometricsButtonDisplayed();
     }
 
     // ================================
@@ -175,59 +133,35 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     public boolean isConfirmationHeadingDisplayed() {
-        return isDisplayed(
-            confirmationHeadingAndroid,
-            confirmationHeadingIos
-        );
+        return isDisplayed(confirmationHeadingAndroid, confirmationHeadingIos);
     }
 
     public String getConfirmationHeadingText() {
-        return getText(
-            confirmationHeadingAndroid,
-            confirmationHeadingIos
-        );
+        return getText(confirmationHeadingAndroid, confirmationHeadingIos);
     }
 
     public boolean isConfirmationTickIconDisplayed() {
-        return isDisplayed(
-            confirmationTickIconAndroid,
-            confirmationTickIconIos
-        );
+        return isDisplayed(confirmationTickIconAndroid, confirmationTickIconIos);
     }
 
     public boolean isConfirmationBodyTextDisplayed() {
-        return isDisplayed(
-            confirmationBodyTextAndroid,
-            confirmationBodyTextIos
-        );
+        return isDisplayed(confirmationBodyTextAndroid, confirmationBodyTextIos);
     }
 
     public String getConfirmationBodyText() {
-        return getText(
-            confirmationBodyTextAndroid,
-            confirmationBodyTextIos
-        );
+        return getText(confirmationBodyTextAndroid, confirmationBodyTextIos);
     }
 
     public boolean isContinueButtonDisplayed() {
-        return isDisplayed(
-            continueButtonAndroid,
-            continueButtonIos
-        );
+        return isDisplayed(continueButtonAndroid, continueButtonIos);
     }
 
     public String getContinueButtonText() {
-        return getText(
-            continueButtonAndroid,
-            continueButtonIos
-        );
+        return getText(continueButtonAndroid, continueButtonIos);
     }
 
     public boolean areAllConfirmationComponentsDisplayed() {
-        return isConfirmationHeadingDisplayed()
-            && isConfirmationTickIconDisplayed()
-            && isConfirmationBodyTextDisplayed()
-            && isContinueButtonDisplayed();
+        return isConfirmationHeadingDisplayed() && isConfirmationTickIconDisplayed() && isConfirmationBodyTextDisplayed() && isContinueButtonDisplayed();
     }
 
     // ================================
@@ -235,24 +169,15 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     public void clickEnableBiometricsButton() {
-        click(
-            enableBiometricsButtonAndroid,
-            enableBiometricsButtonIos
-        );
+        click(enableBiometricsButtonAndroid, enableBiometricsButtonIos);
     }
 
     public void clickContinueButton() {
-        click(
-            continueButtonAndroid,
-            continueButtonIos
-        );
+        click(continueButtonAndroid, continueButtonIos);
     }
 
     public void clickBottomSheetCloseButton() {
-        click(
-            bottomSheetCloseButtonAndroid,
-            bottomSheetCloseButtonIos
-        );
+        click(bottomSheetCloseButtonAndroid, bottomSheetCloseButtonIos);
     }
 
     public void dismissBottomSheetByTappingOutside() {
@@ -272,19 +197,13 @@ public class BiometricBottomSheetPage extends BasePage {
             // Note: Platform restrictions may limit biometric setup prompt validation
             // On iOS, biometric prompts are OS-level and may not be accessible via Appium
             // This is expected behavior and documented in acceptance criteria
-            
-            By locator = getLocatorForPlatform(
-                biometricSetupPromptAndroid,
-                biometricSetupPromptIos
-            );
-            
+
+            By locator = getLocatorForPlatform(biometricSetupPromptAndroid, biometricSetupPromptIos);
+
             // Use staticWait to allow time for biometric prompt to appear
             staticWait(3);
-            
-            return isDisplayed(
-                biometricSetupPromptAndroid,
-                biometricSetupPromptIos
-            );
+
+            return isDisplayed(biometricSetupPromptAndroid, biometricSetupPromptIos);
         } catch (Exception e) {
             // Biometric prompt may not be accessible via Appium (especially on iOS)
             return false;
@@ -296,17 +215,11 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     public boolean isDashboardDisplayed() {
-        return isDisplayed(
-            dashboardScreenAndroid,
-            dashboardScreenIos
-        );
+        return isDisplayed(dashboardScreenAndroid, dashboardScreenIos);
     }
 
     public boolean isWelcomeBackScreenDisplayed() {
-        return isDisplayed(
-            welcomeBackScreenAndroid,
-            welcomeBackScreenIos
-        );
+        return isDisplayed(welcomeBackScreenAndroid, welcomeBackScreenIos);
     }
 
     public boolean isBiometricNotEnabledBottomSheetDisplayed() {
@@ -326,9 +239,7 @@ public class BiometricBottomSheetPage extends BasePage {
     // ================================
 
     private By getLocatorForPlatform(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities()
-                .getPlatformName()
-                .name();
+        String platform = driver.getCapabilities().getPlatformName().name();
         return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
     }
 }

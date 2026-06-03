@@ -15,159 +15,145 @@ import java.util.Date;
 
 public class ScreenshotUtils {
 
-        // ================================================
-        // DEFAULT MODE
-        // OVERWRITE SCREENSHOT
-        // ================================================
+    // ================================================
+    // DEFAULT MODE
+    // OVERWRITE SCREENSHOT
+    // ================================================
 
-        public static String captureScreenshot(
+    public static String captureScreenshot(
 
-                        AppiumDriver driver,
-                        String fileName) {
+            AppiumDriver driver, String fileName) {
 
-                try {
+        try {
 
-                        // Screenshot folder
+            // Screenshot folder
 
-                        //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
-                        String platform = System.getProperty("platform", "android").toLowerCase();
+            //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
+            String platform = System.getProperty("platform", "android").toLowerCase();
 
-                        String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
+            String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
 
-                        // Create folder if not exists
+            // Create folder if not exists
 
-                        new File(screenshotDir).mkdirs();
+            new File(screenshotDir).mkdirs();
 
-                        // Final screenshot path
+            // Final screenshot path
 
-                        String screenshotPath =
+            String screenshotPath =
 
-                                        screenshotDir
-                                                        + fileName
-                                                        + ".png";
+                    screenshotDir + fileName + ".png";
 
-                        // Capture screenshot
+            // Capture screenshot
 
-                        File sourceFile =
+            File sourceFile =
 
-                                        ((TakesScreenshot) driver)
+                    ((TakesScreenshot) driver)
 
-                                                        .getScreenshotAs(
+                            .getScreenshotAs(
 
-                                                                        OutputType.FILE);
+                                    OutputType.FILE);
 
-                        // Destination file
+            // Destination file
 
-                        File destinationFile =
+            File destinationFile =
 
-                                        new File(screenshotPath);
+                    new File(screenshotPath);
 
-                        // Copy screenshot
+            // Copy screenshot
 
-                        FileUtils.copyFile(
+            FileUtils.copyFile(
 
-                                        sourceFile,
-                                        destinationFile);
+                    sourceFile, destinationFile);
 
-                        return screenshotPath;
+            return screenshotPath;
 
-                } catch (Exception e) {
+        } catch (Exception e) {
 
-                        throw new RuntimeException(
+            throw new RuntimeException(
 
-                                        "Failed to capture screenshot",
-                                        e);
-                }
+                    "Failed to capture screenshot", e);
+        }
+    }
+
+    // ================================================
+    // TIMESTAMP MODE
+    // overwrite = false
+    // ================================================
+
+    public static String captureScreenshot(
+
+            AppiumDriver driver, String fileName, boolean overwrite) {
+
+        // Default overwrite mode
+
+        if (overwrite) {
+
+            return captureScreenshot(
+
+                    driver, fileName);
         }
 
-        // ================================================
-        // TIMESTAMP MODE
-        // overwrite = false
-        // ================================================
+        try {
 
-        public static String captureScreenshot(
+            // Timestamp
 
-                        AppiumDriver driver,
-                        String fileName,
-                        boolean overwrite) {
+            String timestamp =
 
-                // Default overwrite mode
+                    new SimpleDateFormat(
 
-                if (overwrite) {
+                            "yyyyMMdd_HHmmss")
 
-                        return captureScreenshot(
+                            .format(new Date());
 
-                                        driver,
-                                        fileName);
-                }
+            // Screenshot folder
 
-                try {
+            //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
+            String platform = System.getProperty("platform", "android").toLowerCase();
 
-                        // Timestamp
+            String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
 
-                        String timestamp =
+            // Create folder if not exists
 
-                                        new SimpleDateFormat(
+            new File(screenshotDir).mkdirs();
 
-                                                        "yyyyMMdd_HHmmss")
+            // Final screenshot path
 
-                                                        .format(new Date());
+            String screenshotPath =
 
-                        // Screenshot folder
+                    screenshotDir + fileName + "_" + timestamp + ".png";
 
-                        //String screenshotDir = System.getProperty("user.dir") + "/reports/screenshots/";
-                        String platform = System.getProperty("platform", "android").toLowerCase();
+            // Capture screenshot
 
-                        String screenshotDir = System.getProperty("user.dir") + "/reports/" + platform + "/screenshots/";
+            File sourceFile =
 
-                        // Create folder if not exists
+                    ((TakesScreenshot) driver)
 
-                        new File(screenshotDir).mkdirs();
+                            .getScreenshotAs(
 
-                        // Final screenshot path
+                                    OutputType.FILE);
 
-                        String screenshotPath =
+            // Destination file
 
-                                        screenshotDir
-                                                        + fileName
-                                                        + "_"
-                                                        + timestamp
-                                                        + ".png";
+            File destinationFile =
 
-                        // Capture screenshot
+                    new File(screenshotPath);
 
-                        File sourceFile =
+            // Copy screenshot
 
-                                        ((TakesScreenshot) driver)
+            FileUtils.copyFile(
 
-                                                        .getScreenshotAs(
+                    sourceFile, destinationFile);
 
-                                                                        OutputType.FILE);
+            return screenshotPath;
 
-                        // Destination file
+        } catch (Exception e) {
 
-                        File destinationFile =
+            throw new RuntimeException(
 
-                                        new File(screenshotPath);
-
-                        // Copy screenshot
-
-                        FileUtils.copyFile(
-
-                                        sourceFile,
-                                        destinationFile);
-
-                        return screenshotPath;
-
-                } catch (Exception e) {
-
-                        throw new RuntimeException(
-
-                                        "Failed to capture screenshot",
-                                        e);
-                }
+                    "Failed to capture screenshot", e);
         }
+    }
 
-        private ScreenshotUtils() {
-        }
+    private ScreenshotUtils() {
+    }
 }

@@ -11,11 +11,11 @@ public class ConfigManager {
      * public static String getExecution() {
      * return getNormalized("execution", "local");
      * }
-     * 
+     *
      * public static String getPlatform() {
      * return getNormalized("platform", "android");
      * }
-     * 
+     *
      * public static String getEnv() {
      * return getNormalized("env", "sit");
      * }
@@ -84,8 +84,7 @@ public class ConfigManager {
         }
 
         if (value == null || value.isEmpty()) {
-            throw new RuntimeException(
-                    "Missing required config: " + sysKey + " or " + envKey);
+            throw new RuntimeException("Missing required config: " + sysKey + " or " + envKey);
         }
 
         return value;
@@ -93,52 +92,37 @@ public class ConfigManager {
 
     public static boolean isBrowserStackLocal() {
 
-        return Boolean.parseBoolean(
-                System.getProperty("local", "false"));
+        return Boolean.parseBoolean(System.getProperty("local", "false"));
     }
 
     public static String getYopmailSubject() {
 
-        return getNormalized(
-                "yopmail.subject",
-                "Sukoon Email Verification");
+        return getNormalized("yopmail.subject", "Sukoon Email Verification");
     }
 
     public static String getYopmailSender() {
 
-        return getNormalized(
-                "yopmail.sender",
-                "no-reply-pilot1@sukoon.com");
+        return getNormalized("yopmail.sender", "no-reply-pilot1@sukoon.com");
     }
 
     public static String getOtpRegex() {
 
-        return getNormalized(
-                "yopmail.otp.regex",
-                "\\d{6}");
+        return getNormalized("yopmail.otp.regex", "\\d{6}");
     }
 
     public static int getYopmailTimeoutSeconds() {
 
-        return Integer.parseInt(
-                getNormalized(
-                        "yopmail.timeout.seconds",
-                        "60"));
+        return Integer.parseInt(getNormalized("yopmail.timeout.seconds", "60"));
     }
 
     public static int getYopmailPollIntervalSeconds() {
 
-        return Integer.parseInt(
-                getNormalized(
-                        "yopmail.poll.interval.seconds",
-                        "5"));
+        return Integer.parseInt(getNormalized("yopmail.poll.interval.seconds", "5"));
     }
 
     public static String getYopmailEmailPrefix() {
 
-        return getNormalized(
-                "yopmail.email.prefix",
-                "testsuk");
+        return getNormalized("yopmail.email.prefix", "testsuk");
     }
 
 }

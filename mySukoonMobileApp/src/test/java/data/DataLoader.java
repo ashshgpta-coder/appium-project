@@ -12,9 +12,7 @@ public class DataLoader {
         try {
             ObjectMapper mapper = new ObjectMapper();
 
-            InputStream is = DataLoader.class
-                    .getClassLoader()
-                    .getResourceAsStream("data/" + fileName);
+            InputStream is = DataLoader.class.getClassLoader().getResourceAsStream("data/" + fileName);
 
             Map<String, Object> data = mapper.readValue(is, Map.class);
 
