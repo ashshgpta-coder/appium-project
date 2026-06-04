@@ -20,7 +20,7 @@ public class OnboardingCarouselTest extends BaseTest {
         // AC1: APP LAUNCH AND CAROUSEL DISPLAY
         // ================================
 
-        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267677 | AC1, AC2 | Validation of all the Carousal Behaviours")
+        @Test(groups = { "functional", "sprint1" }, description = "Req: 267677 | AC1, AC2 | Validation of all the Carousal Behaviours")
         public void testAppLaunchAndCarouselDisplay() throws InterruptedException, Exception {
                 // start of AC 1
                 AppiumDriver driver = DriverManager.getDriver();
@@ -47,7 +47,7 @@ public class OnboardingCarouselTest extends BaseTest {
         // AC2: SLIDE CONTENT VALIDATION
         // ================================
 
-        @Test(groups = { "funcnow", "sprint1" }, description = "Req: 267677 | AC3 - AC10 | Validations of auto scroll Carousal Functions")
+        @Test(groups = { "functional", "sprint1" }, description = "Req: 267677 | AC3 - AC10 | Validations of auto scroll Carousal Functions")
         public void testSlideContentValidation() throws Exception {
 
                 AppiumDriver driver = DriverManager.getDriver();
