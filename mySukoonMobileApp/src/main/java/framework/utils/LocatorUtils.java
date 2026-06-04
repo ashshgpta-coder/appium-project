@@ -16,10 +16,8 @@ public class LocatorUtils {
     private static void loadLocators() {
         try {
             locatorProperties = new Properties();
-            InputStream inputStream = LocatorUtils.class
-                    .getClassLoader()
-                    .getResourceAsStream(LOCATOR_FILE);
-            
+            InputStream inputStream = LocatorUtils.class.getClassLoader().getResourceAsStream(LOCATOR_FILE);
+
             if (inputStream != null) {
                 locatorProperties.load(inputStream);
             } else {
@@ -33,11 +31,11 @@ public class LocatorUtils {
     public static String getLocator(String key, String platform) {
         String locatorKey = key + "." + platform.toLowerCase();
         String locator = locatorProperties.getProperty(locatorKey);
-        
+
         if (locator == null || locator.isEmpty()) {
             throw new RuntimeException("Locator not found for key: " + locatorKey);
         }
-        
+
         return locator;
     }
 

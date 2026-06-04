@@ -28,13 +28,9 @@ public class BasePage {
 
     private By getLocator(By androidBy, By iosBy) {
 
-        String platform = driver.getCapabilities()
-                .getPlatformName()
-                .name();
+        String platform = driver.getCapabilities().getPlatformName().name();
 
-        return platform.equalsIgnoreCase("android")
-                ? androidBy
-                : iosBy;
+        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
     }
 
     // ================================
@@ -63,10 +59,7 @@ public class BasePage {
     // TYPE
     // ================================
 
-    protected void type(
-            By androidBy,
-            By iosBy,
-            String text) {
+    protected void type(By androidBy, By iosBy, String text) {
 
         WebElement element = find(androidBy, iosBy);
 
@@ -97,27 +90,20 @@ public class BasePage {
     // GET ATTRIBUTE
     // ================================
 
-    protected String getAttribute(
-            By androidBy,
-            By iosBy,
-            String attribute) {
+    protected String getAttribute(By androidBy, By iosBy, String attribute) {
 
-        return find(androidBy, iosBy)
-                .getAttribute(attribute);
+        return find(androidBy, iosBy).getAttribute(attribute);
     }
 
     // ================================
     // IS DISPLAYED
     // ================================
 
-    protected boolean isDisplayed(
-            By androidBy,
-            By iosBy) {
+    protected boolean isDisplayed(By androidBy, By iosBy) {
 
         try {
 
-            return find(androidBy, iosBy)
-                    .isDisplayed();
+            return find(androidBy, iosBy).isDisplayed();
 
         } catch (Exception e) {
 
@@ -129,10 +115,7 @@ public class BasePage {
     // WAIT FOR TEXT
     // ================================
 
-    protected boolean waitForText(
-            By androidBy,
-            By iosBy,
-            String text) {
+    protected boolean waitForText(By androidBy, By iosBy, String text) {
 
         By locator = getLocator(androidBy, iosBy);
 
@@ -143,27 +126,18 @@ public class BasePage {
     // WAIT FOR ATTRIBUTE
     // ================================
 
-    protected boolean waitForAttribute(
-            By androidBy,
-            By iosBy,
-            String attribute,
-            String value) {
+    protected boolean waitForAttribute(By androidBy, By iosBy, String attribute, String value) {
 
         By locator = getLocator(androidBy, iosBy);
 
-        return waitUtils.waitForAttribute(
-                locator,
-                attribute,
-                value);
+        return waitUtils.waitForAttribute(locator, attribute, value);
     }
 
     // ================================
     // WAIT FOR INVISIBILITY
     // ================================
 
-    protected boolean waitForInvisibility(
-            By androidBy,
-            By iosBy) {
+    protected boolean waitForInvisibility(By androidBy, By iosBy) {
 
         By locator = getLocator(androidBy, iosBy);
 
@@ -198,54 +172,48 @@ public class BasePage {
         // after WebView support
     }
 
-     // ================================
+    // ================================
     // SCROLL TO TEXT
     // ================================
 
     protected void scrollToText(String text) {
 
-    try {
+        try {
 
-        driver.findElement(
-            AppiumBy.androidUIAutomator(
-                "new UiScrollable(new UiSelector().scrollable(true))"
-                        + ".scrollIntoView(new UiSelector().textContains(\""
-                        + text + "\"))"
-            )
-        );
+            driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true))" + ".scrollIntoView(new UiSelector().textContains(\"" + text + "\"))"));
 
-    } catch (Exception e) {
+        } catch (Exception e) {
 
-        System.out.println("Unable to scroll to text: " + text);
+            System.out.println("Unable to scroll to text: " + text);
+        }
     }
-}
 }
 
 /*
  * package framework.base;
- * 
+ *
  * import io.appium.java_client.AppiumDriver;
- * 
+ *
  * import org.openqa.selenium.By;
  * import org.openqa.selenium.WebElement;
  * import org.openqa.selenium.support.ui.ExpectedConditions;
  * import org.openqa.selenium.support.ui.WebDriverWait;
- * 
+ *
  * import java.time.Duration;
- * 
+ *
  * public class BasePage {
- * 
+ *
  * protected AppiumDriver driver;
  * protected WebDriverWait wait;
  * protected String platform;
- * 
+ *
  * public BasePage(AppiumDriver driver) {
  * this.driver = driver;
  * this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
  * this.platform =
  * driver.getCapabilities().getPlatformName().toString().toLowerCase();
  * }
- * 
+ *
  * protected WebElement find(By androidBy, By iosBy) {
  * if (platform.contains("android")) {
  * return wait.until(ExpectedConditions.presenceOfElementLocated(androidBy));
@@ -253,7 +221,7 @@ public class BasePage {
  * return wait.until(ExpectedConditions.presenceOfElementLocated(iosBy));
  * }
  * }
- * 
+ *
  * protected void click(By androidBy, By iosBy) {
  * WebElement element;
  * if (platform.contains("android")) {
@@ -263,7 +231,7 @@ public class BasePage {
  * }
  * element.click();
  * }
- * 
+ *
  * protected void type(By androidBy, By iosBy, String text) {
  * WebElement element;
  * if (platform.contains("android")) {
@@ -274,7 +242,7 @@ public class BasePage {
  * element.clear();
  * element.sendKeys(text);
  * }
- * 
+ *
  * protected boolean isDisplayed(By androidBy, By iosBy) {
  * try {
  * if (platform.contains("android")) {

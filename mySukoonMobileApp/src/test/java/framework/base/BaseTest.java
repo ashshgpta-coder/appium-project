@@ -24,8 +24,7 @@ import java.lang.reflect.Method;
 
 public class BaseTest {
 
-    private static final Logger logger =
-            LoggerUtils.getLogger(BaseTest.class);
+    private static final Logger logger = LoggerUtils.getLogger(BaseTest.class);
 
     // ============================================
     // TEST SETUP
@@ -34,11 +33,10 @@ public class BaseTest {
     @BeforeSuite(alwaysRun = true)
     public void beforeSuite() {
 
-            if ("browserstack".equalsIgnoreCase(
-                            ConfigManager.getExecution())) {
+        if ("browserstack".equalsIgnoreCase(ConfigManager.getExecution())) {
 
-                    BrowserStackLocalManager.startLocal();
-            }
+            BrowserStackLocalManager.startLocal();
+        }
     }
 
     @BeforeMethod(alwaysRun = true)
@@ -61,33 +59,21 @@ public class BaseTest {
         String className = this.getClass().getSimpleName();
 
         String methodName = method.getName();
-
         String env = ConfigManager.getEnv();
         String device = ConfigManager.getDevice();
         String platform = ConfigManager.getPlatform();
         String execution = ConfigManager.getExecution();
-
-
 
         // --------------------------------------------
         // Fetch TestNG description
         // Fallback to method name if empty
         // --------------------------------------------
 
-        
-
         Test testAnnotation = method.getAnnotation(Test.class);
 
-        String description =
-                testAnnotation != null
-                        ? testAnnotation.description()
-                        : "";
+        String description = testAnnotation != null ? testAnnotation.description() : "";
 
-        String readableName =
-                (description != null
-                        && !description.trim().isEmpty())
-                        ? description
-                        : methodName;
+        String readableName = (description != null && !description.trim().isEmpty()) ? description : methodName;
 
         // --------------------------------------------
         // Build readable session name
@@ -100,7 +86,7 @@ public class BaseTest {
                         + readableName
                         + "_"
                         + device;*/
-        
+
         String testName = TestNameBuilder.build(method);
 
         logger.info("Test Name : {}", testName);
@@ -117,17 +103,15 @@ public class BaseTest {
 
         logger.info("Creating driver session...");
 
-        DriverManager.setDriver(
-                DriverFactory.createDriver(testName));
+        DriverManager.setDriver(DriverFactory.createDriver(testName));
 
         logger.info("Driver session created successfully");
     }
 
-         protected void prepareTestMedia() {
- 
-    // Default empty implementation
-   }
+    protected void prepareTestMedia() {
 
+        // Default empty implementation
+    }
 
     // ============================================
     // TEST TEARDOWN
@@ -144,49 +128,31 @@ public class BaseTest {
             // Update BrowserStack session status
             // --------------------------------------------
 
-            if (driver != null
-                    && "browserstack".equalsIgnoreCase(
-                    ConfigManager.getExecution())) {
+            if (driver != null && "browserstack".equalsIgnoreCase(ConfigManager.getExecution())) {
 
-                String status =
-                        result.isSuccess() ? "passed" : "failed";
+                String status = result.isSuccess() ? "passed" : "failed";
 
                 String rawReason = buildReason(result);
 
-                String safeReason =
-                        sanitizeForBrowserStack(rawReason);
+                String safeReason = sanitizeForBrowserStack(rawReason);
 
-                logger.info(
-                        "Updating BrowserStack session status");
+                logger.info("Updating BrowserStack session status");
 
                 logger.info("Status : {}", status);
                 logger.info("Reason : {}", safeReason);
 
-                String executorCommand = String.format(
-                        "browserstack_executor: " +
-                                "{\"action\":\"setSessionStatus\"," +
-                                "\"arguments\":{" +
-                                "\"status\":\"%s\"," +
-                                "\"reason\":\"%s\"" +
-                                "}}",
-                        status,
-                        safeReason);
+                String executorCommand = String.format("browserstack_executor: " + "{\"action\":\"setSessionStatus\"," + "\"arguments\":{" + "\"status\":\"%s\"," + "\"reason\":\"%s\"" + "}}", status, safeReason);
 
-                logger.debug(
-                        "BrowserStack Executor Command : {}",
-                        executorCommand);
+                logger.debug("BrowserStack Executor Command : {}", executorCommand);
 
                 driver.executeScript(executorCommand);
 
-                logger.info(
-                        "BrowserStack session status updated successfully");
+                logger.info("BrowserStack session status updated successfully");
             }
 
         } catch (Exception e) {
 
-            logger.error(
-                    "Failed to update BrowserStack session status",
-                    e);
+            logger.error("Failed to update BrowserStack session status", e);
 
         } finally {
 
@@ -205,17 +171,16 @@ public class BaseTest {
             logger.info("==========================================");
         }
 
-}
+    }
 
-@AfterSuite(alwaysRun = true)
-public void afterSuite() {
+    @AfterSuite(alwaysRun = true)
+    public void afterSuite() {
 
-        if ("browserstack".equalsIgnoreCase(
-                        ConfigManager.getExecution())) {
+        if ("browserstack".equalsIgnoreCase(ConfigManager.getExecution())) {
 
-                BrowserStackLocalManager.stopLocal();
+            BrowserStackLocalManager.stopLocal();
         }
-}
+    }
 
     // ============================================
     // BUILD FAILURE REASON
@@ -233,18 +198,14 @@ public void afterSuite() {
 
         if (result.getThrowable() != null) {
 
-            String message =
-                    result.getThrowable().getMessage();
+            String message = result.getThrowable().getMessage();
 
-            if (message != null
-                    && !message.trim().isEmpty()) {
+            if (message != null && !message.trim().isEmpty()) {
 
                 return message;
             }
 
-            return result.getThrowable()
-                    .getClass()
-                    .getSimpleName();
+            return result.getThrowable().getClass().getSimpleName();
         }
 
         return "Test failed";
@@ -260,12 +221,7 @@ public void afterSuite() {
             return "No reason provided";
         }
 
-        reason = reason
-                .replace("\\", "\\\\")
-                .replace("\"", "'")
-                .replace("\n", " ")
-                .replace("\r", " ")
-                .trim();
+        reason = reason.replace("\\", "\\\\").replace("\"", "'").replace("\n", " ").replace("\r", " ").trim();
 
         // --------------------------------------------
         // Prevent huge BrowserStack payloads
@@ -291,26 +247,24 @@ public void afterSuite() {
 // ============================================
 // PLATFORM SKIP HELPERS
 // ============================================
- 
-protected void skipOnIos() {
+
+    protected void skipOnIos() {
 
         if ("ios".equalsIgnoreCase(ConfigManager.getPlatform())) {
-                logger.info("Skipping test execution on iOS platform");
-                ExtentTestManager.getTest().info("Skipping test execution on iOS platform");
-                throw new SkipException("Skipping on iOS");
+            logger.info("Skipping test execution on iOS platform");
+            ExtentTestManager.getTest().info("Skipping test execution on iOS platform");
+            throw new SkipException("Skipping on iOS");
         }
-}
+    }
 
-protected void skipOnAndroid() {
+    protected void skipOnAndroid() {
 
         if ("android".equalsIgnoreCase(ConfigManager.getPlatform())) {
-                logger.info("Skipping test execution on Android platform");
-                ExtentTestManager.getTest().info("Skipping test execution on Android platform");
-                throw new SkipException("Skipping on Android");
+            logger.info("Skipping test execution on Android platform");
+            ExtentTestManager.getTest().info("Skipping test execution on Android platform");
+            throw new SkipException("Skipping on Android");
         }
 
- 
-       
-}
+    }
 
 }

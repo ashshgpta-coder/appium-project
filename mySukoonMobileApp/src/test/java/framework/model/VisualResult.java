@@ -47,10 +47,10 @@ public class VisualResult {
         return croppedActualPath;
     }
 
-   public String getComparisonBaselinePath() {
- 
-    return comparisonBaselinePath;
-}
+    public String getComparisonBaselinePath() {
+
+        return comparisonBaselinePath;
+    }
 
     public String getDiffPath() {
         return diffPath;

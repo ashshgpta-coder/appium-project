@@ -14,7 +14,7 @@ public class DeviceConfigResolver {
         if (execution.equals("browserstack")) {
             return resolveBrowserStack();
         } else if (execution.equals("emulator") || execution.equals("real_device")) {
-            return resolveEmulatorOrRealDevice();   
+            return resolveEmulatorOrRealDevice();
         } else {
             return resolveLocal();
         }
@@ -88,7 +88,7 @@ public class DeviceConfigResolver {
         return config;
     }
 
-     @SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
     private static ResolvedConfig resolveEmulatorOrRealDevice() {
 
         String execution = ConfigManager.getExecution();
@@ -99,7 +99,7 @@ public class DeviceConfigResolver {
 
         // Load emulator-devices.yaml
         Map<String, Object> root = YamlLoader.loadYamlFile("config/emulator-devices.yaml");
-        
+
         Map<String, Object> executionConfig = (Map<String, Object>) root.get(execution);
         if (executionConfig == null) {
             throw new RuntimeException("Execution type not found in emulator-devices.yaml: " + execution);
@@ -117,7 +117,7 @@ public class DeviceConfigResolver {
 
         Map<String, Object> devices = (Map<String, Object>) executionConfig.get("devices");
         Map<String, Object> platformMap = (Map<String, Object>) devices.get(platform);
-        
+
         if (platformMap == null) {
             throw new RuntimeException("Platform not found in emulator-devices.yaml: " + platform);
         }
@@ -134,7 +134,7 @@ public class DeviceConfigResolver {
         // Get app package/bundle from config
         Map<String, Object> appMap = (Map<String, Object>) executionConfig.get("app");
         Map<String, Object> envMap = (Map<String, Object>) appMap.get(env);
-        
+
         if (envMap == null) {
             throw new RuntimeException("No app config for env: " + env);
         }
@@ -150,7 +150,7 @@ public class DeviceConfigResolver {
         config.setPlatformVersion(platformVersion);
         config.setApp(app);
         config.setProjectName(projectName);
-        
+
         // Set additional capabilities from device config
         config.setDeviceConfig(device);
 
@@ -175,14 +175,10 @@ public class DeviceConfigResolver {
 
         String basePath = "src/test/resources/apps/" + env + "/";
 
-        String appPath = platform.equals("android")
-                ? basePath + "android/app.apk"
-                : basePath + "ios/app.app";
+        String appPath = platform.equals("android") ? basePath + "android/app.apk" : basePath + "ios/app.app";
 
         // config.setApp(appPath);
-        config.setApp(
-                new java.io.File(appPath)
-                        .getAbsolutePath());
+        config.setApp(new java.io.File(appPath).getAbsolutePath());
 
         return config;
     }

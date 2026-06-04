@@ -22,9 +22,7 @@ public class ReportStep {
 
         logger.info(message);
 
-        ExtentTestManager
-                .getTest()
-                .info(message);
+        ExtentTestManager.getTest().info(message);
     }
 
     // =====================================
@@ -33,8 +31,7 @@ public class ReportStep {
 
     public static void infoWithScreenshot(
 
-            String message,
-            String screenshotName) {
+            String message, String screenshotName) {
 
         try {
 
@@ -44,9 +41,7 @@ public class ReportStep {
 
             String screenshotPath = ScreenshotUtils.captureScreenshot(
 
-                    driver,
-                    screenshotName,
-                    true);
+                    driver, screenshotName, true);
 
             //ExtentTestManager.getTest().info(message).addScreenCaptureFromPath(screenshotPath);
             String relativePath = "screenshots/" + new File(screenshotPath).getName();
@@ -54,9 +49,7 @@ public class ReportStep {
 
         } catch (Exception e) {
 
-            throw new RuntimeException(
-                    "Failed to attach step screenshot",
-                    e);
+            throw new RuntimeException("Failed to attach step screenshot", e);
         }
     }
 

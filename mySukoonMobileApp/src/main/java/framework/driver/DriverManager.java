@@ -6,7 +6,8 @@ public class DriverManager {
 
     private static ThreadLocal<AppiumDriver> driver = new ThreadLocal<>();
 
-    private DriverManager() {}
+    private DriverManager() {
+    }
 
     public static void setDriver(AppiumDriver driverInstance) {
         driver.set(driverInstance);

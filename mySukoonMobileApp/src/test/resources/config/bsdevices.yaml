@@ -1,8 +1,8 @@
 browserstack:
- 
+
   project:
     projectName: "Demo Project"
- 
+
   app:
     sit:
       android: "bs://9dda5c4ff71b5a5ea872828fc4bf22188df7feef"
@@ -10,7 +10,7 @@ browserstack:
     uat:
       android: ""
       ios: ""
- 
+
   devices:
     android:
       pixel_8_pro:

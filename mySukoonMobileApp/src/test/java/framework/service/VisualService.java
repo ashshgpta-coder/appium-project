@@ -17,86 +17,43 @@ public class VisualService {
 
     public VisualResult compareFullScreen(
 
-            RemoteWebDriver driver,
-            BaselineType baselineType,
-            String... baselineNames) throws Exception {
+            RemoteWebDriver driver, BaselineType baselineType, String... baselineNames) throws Exception {
 
-        String platform = String.valueOf(
-                driver.getCapabilities()
-                        .getPlatformName())
-                .toLowerCase();
+        String platform = String.valueOf(driver.getCapabilities().getPlatformName()).toLowerCase();
 
-        String baselinePath = VisualBaselineResolver.resolve(
-                baselineType,
-                baselineNames);
+        String baselinePath = VisualBaselineResolver.resolve(baselineType, baselineNames);
 
-        VisualBaselineResolver.validateBaselineExists(
-                baselinePath);
+        VisualBaselineResolver.validateBaselineExists(baselinePath);
 
-        String baselineName = VisualBaselineResolver.resolveBaselineName(
-                baselineNames);
+        String baselineName = VisualBaselineResolver.resolveBaselineName(baselineNames);
 
-        String actualPath = VisualConfig.ACTUAL_DIR
-                + "/"
-                + platform
-                + "/"
-                + baselineName
-                + "_actual.png";
+        String actualPath = VisualConfig.ACTUAL_DIR + "/" + platform + "/" + baselineName + "_actual.png";
 
-        String croppedActualPath = VisualConfig.CROPPED_DIR
-                + "/"
-                + platform
-                + "/"
-                + baselineName
-                + "_actual_cropped.png";
+        String croppedActualPath = VisualConfig.CROPPED_DIR + "/" + platform + "/" + baselineName + "_actual_cropped.png";
 
-        String croppedBaselinePath = VisualConfig.CROPPED_DIR
-                + "/"
-                + platform
-                + "/"
-                + baselineName
-                + "_baseline_cropped.png";
+        String croppedBaselinePath = VisualConfig.CROPPED_DIR + "/" + platform + "/" + baselineName + "_baseline_cropped.png";
 
-        String normalizedBaselinePath = VisualConfig.NORMALIZED_DIR
-                + "/"
-                + platform
-                + "/"
-                + baselineName
-                + "_baseline_normalized.png";
+        String normalizedBaselinePath = VisualConfig.NORMALIZED_DIR + "/" + platform + "/" + baselineName + "_baseline_normalized.png";
 
-        String diffPath = VisualConfig.DIFF_DIR
-                + "/"
-                + platform
-                + "/"
-                + baselineName
-                + "_diff.png";
+        String diffPath = VisualConfig.DIFF_DIR + "/" + platform + "/" + baselineName + "_diff.png";
 
         // =====================================
         // CAPTURE ACTUAL
         // =====================================
 
-        ScreenshotUtil.capture(
-                (TakesScreenshot) driver,
-                actualPath);
+        ScreenshotUtil.capture((TakesScreenshot) driver, actualPath);
 
         // =====================================
         // CROP ACTUAL
         // =====================================
 
-        ImageCropUtil.cropActual(
-                actualPath,
-                croppedActualPath,
-                platform);
+        ImageCropUtil.cropActual(actualPath, croppedActualPath, platform);
 
         // =====================================
         // CROP BASELINE
         // =====================================
 
-        ImageCropUtil.cropBaseline(
-                baselinePath,
-                croppedBaselinePath,
-                platform,
-                baselineType);
+        ImageCropUtil.cropBaseline(baselinePath, croppedBaselinePath, platform, baselineType);
 
         // =====================================
         // NORMALIZE CROPPED BASELINE
@@ -104,45 +61,25 @@ public class VisualService {
 
         if (baselineType == BaselineType.FIGMA) {
 
-            BufferedImage croppedActual =
-                    ImageResizeUtil.read(
-                            croppedActualPath);
+            BufferedImage croppedActual = ImageResizeUtil.read(croppedActualPath);
 
-            int targetWidth =
-                    croppedActual.getWidth();
+            int targetWidth = croppedActual.getWidth();
 
-            int targetHeight =
-                    croppedActual.getHeight();
+            int targetHeight = croppedActual.getHeight();
 
-            ImageResizeUtil.resizeToExact(
-                    croppedBaselinePath,
-                    normalizedBaselinePath,
-                    targetWidth,
-                    targetHeight
-            );
+            ImageResizeUtil.resizeToExact(croppedBaselinePath, normalizedBaselinePath, targetWidth, targetHeight);
 
         } else {
 
-            normalizedBaselinePath =
-                    croppedBaselinePath;
+            normalizedBaselinePath = croppedBaselinePath;
         }
 
         // =====================================
         // COMPARE
         // =====================================
 
-        double mismatchPercentage =
-                VisualComparisonUtil.compare(
-                        normalizedBaselinePath,
-                        croppedActualPath,
-                        diffPath);
+        double mismatchPercentage = VisualComparisonUtil.compare(normalizedBaselinePath, croppedActualPath, diffPath);
 
-        return new VisualResult(
-                baselinePath,
-                actualPath,
-                croppedActualPath,
-                normalizedBaselinePath,
-                diffPath,
-                mismatchPercentage);
+        return new VisualResult(baselinePath, actualPath, croppedActualPath, normalizedBaselinePath, diffPath, mismatchPercentage);
     }
 }

@@ -12,8 +12,7 @@ public class PurchaseDataProvider {
     @DataProvider(name = "purchaseData")
     public static Object[][] purchaseData() {
 
-        List<Map<String, Object>> list =
-                (List<Map<String, Object>>) DataLoader.get("purchase.json", "purchasePolicy");
+        List<Map<String, Object>> list = (List<Map<String, Object>>) DataLoader.get("purchase.json", "purchasePolicy");
 
         Object[][] data = new Object[list.size()][1];
 
