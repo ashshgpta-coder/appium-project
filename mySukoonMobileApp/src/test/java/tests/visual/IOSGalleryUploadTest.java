@@ -43,7 +43,7 @@ public class IOSGalleryUploadTest extends BaseTest {
  
     @Test(
             groups = {
-                    "functional",
+                    "functionalupload",
                     "sprint2",
                     "ssotest",
                     "upload"
