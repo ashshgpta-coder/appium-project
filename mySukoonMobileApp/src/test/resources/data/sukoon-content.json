@@ -701,6 +701,100 @@
       "validTrafficCodeFromImage": "1111111",
       "validChassisNumberFromImage": "PRIVATE"
     }
+  },
+  "healthPolicy": {
+    "healthCardNumber": "11210210",
+    "dateOfBirth": "09-06-2012",
+    "termsModal": {
+      "title": "Legal Terms of Use",
+      "heading": "TERMS AND CONDITIONS AGREEMENT:",
+      "introduction": "1. Introduction",
+      "bodyText": "Welcome to sukoon insurance pjsc (\"sukoon\") mobile application (\" application\"). by registering or installing the application or by using the service in any manner, you agree to all of the terms and conditions contained herein. These terms of use (\"terms\") constitute a legally binding agreement between you and sukoon and govern your use of the application and the information, offers, services, features, content, offered through the application (\"services\").",
+      "agreeButtonText": "I AGREE",
+      "readFullTermsButtonText": "READ FULL TERMS & CONDITIONS",
+      "closeButtonText": "X"
+    },
+    "fullTermsScreen": {
+      "title": "Legal Terms of Use",
+      "heading": "TERMS AND CONDITIONS AGREEMENT:",
+      "backArrowText": "Back",
+      "agreeButtonText": "I AGREE"
+    },
+    "linkPolicyScreen": {
+      "title": "Link Your Policy",
+      "subtitle": "Select your preferred method",
+      "emiratesIdOption": "Emirates ID",
+      "emiratesIdDescription": "Use your Emirates ID card number",
+      "healthCardNumberOption": "Health Card Number",
+      "healthCardNumberDescription": "Use your insurance health card number"
+    },
+    "healthCardNumberScreen": {
+      "title": "Number",
+      "subtitle": "We'll use this to verify your policy and link it to your account",
+      "healthCardNumberLabel": "Health Card Number",
+      "healthCardNumberPlaceholder": "Your 12-digit health card number is printed on the front of your insurance card, usually below your name.",
+      "dateOfBirthLabel": "Date of Birth",
+      "dateOfBirthPlaceholder": "dd/mm/yyyy",
+      "nextButtonText": "NEXT",
+      "verifyLinkButtonText": "VERIFY & LINK POLICY"
+    },
+    "errorMessages": {
+      "policyNotLinked": "POLICY NOT LINKED",
+      "policyNotLinkedDescription": "The details you entered doesn't match any policy on our records. Please check your health card number and date of birth and try again.",
+      "termsLoadError": "Failed to load Terms of Use. Please try again.",
+      "policyScreenLoadError": "Failed to load Link Your Policy screen. Please try again.",
+      "tryAgainButtonText": "TRY AGAIN",
+      "backToHomeButtonText": "BACK TO HOME"
+    },
+    "validationMessages": {
+      "linkPolicyScreenDisplayed": "Link Your Policy screen should be displayed",
+      "linkPolicyTitleDisplayed": "Link Your Policy screen title should be displayed",
+      "linkPolicyTitleTextMatch": "Link Your Policy screen title text should match expected value",
+      "linkPolicySubtitleDisplayed": "Link Your Policy screen subtitle should be displayed",
+      "emiratesIdOptionDisplayed": "Emirates ID option card should be displayed",
+      "healthCardNumberOptionDisplayed": "Health Card Number option card should be displayed",
+      "termsModalDisplayed": "Terms of Use modal should be displayed after selecting Health Card Number option",
+      "termsTitleDisplayed": "Terms modal title should be displayed",
+      "termsBodyDisplayed": "Terms modal body content should be displayed",
+      "agreeButtonDisplayed": "I Agree button should be displayed on Terms modal",
+      "readFullTermsButtonDisplayed": "Read Full Terms & Conditions button should be displayed on Terms modal",
+      "closeButtonDisplayed": "Close (X) button should be displayed on Terms modal",
+      "fullTermsTitleDisplayed": "Full Terms screen title should be displayed",
+      "fullTermsBodyDisplayed": "Full Terms screen body content should be displayed",
+      "backArrowDisplayed": "Back arrow should be displayed on Full Terms screen",
+      "fullTermsAgreeButtonDisplayed": "I Agree button should be displayed on Full Terms screen",
+      "healthCardNumberScreenDisplayed": "Health Card Number screen should be displayed after I Agree",
+      "healthCardNumberFieldDisplayed": "Health Card Number field should be displayed",
+      "dateOfBirthFieldDisplayed": "Date of Birth field should be displayed",
+      "nextButtonDisplayed": "Next button should be displayed",
+      "verifyLinkButtonDisplayed": "Verify & Link Policy button should be displayed",
+      "dashboardDisplayed": "Dashboard should be displayed after closing Terms modal",
+      "hyperlinkOpensInWebView": "Hyperlinks should open in embedded WebView",
+      "policyNotLinkedErrorDisplayed": "Policy Not Linked error should be displayed for invalid policy details"
+    },
+    "logMessages": {
+      "ac1to3Validation": "AC1-AC3: Validating Link Your Policy screen title, subtitle, and option cards",
+      "ac4to6Validation": "AC4-AC6: Validating Terms of Use modal display, components, and navigation to Link Your Policy after acceptance",
+      "ac7to9Validation": "AC7-AC9: Validating Read Full Terms → full screen → back arrow → I Agree → Link Your Policy routing",
+      "ac10to13Validation": "AC10-AC13: Validating modal close/back actions return to dashboard or modal as expected",
+      "ac14Validation": "AC14: Validating hyperlinks open inside in-app WebView",
+      "linkPolicyScreenDisplayed": "Link Your Policy screen displayed successfully",
+      "termsModalDisplayed": "Terms of Use modal displayed successfully",
+      "fullTermsScreenDisplayed": "Full Terms screen displayed successfully",
+      "healthCardNumberScreenDisplayed": "Health Card Number screen displayed successfully",
+      "healthCardNumberOptionClicked": "Health Card Number option clicked successfully",
+      "agreeButtonClicked": "I Agree button clicked successfully",
+      "readFullTermsClicked": "Read Full Terms button clicked successfully",
+      "closeButtonClicked": "Close button clicked successfully",
+      "backArrowClicked": "Back arrow clicked successfully",
+      "policyDetailsSubmitted": "Health Policy details submitted successfully"
+    },
+    "testData": {
+      "healthCardNumber": "123456789012",
+      "dateOfBirth": "24/03/1979",
+      "invalidHealthCardNumber": "999999999999",
+      "invalidDateOfBirth": "01/01/2000"
+    }
   }
 
 }
