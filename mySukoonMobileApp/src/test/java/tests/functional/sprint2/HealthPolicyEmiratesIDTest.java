@@ -1,0 +1,391 @@
+package tests.functional.sprint2;
+
+import data.DataLoader;
+import framework.base.BaseTest;
+import framework.flows.AuthFlow;
+import framework.media.MediaPreparer;
+import framework.pages.HealthPolicyEmiratesIDPage;
+import framework.pages.LegalTermsPage;
+import framework.reports.ReportStep;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.util.Map;
+
+public class HealthPolicyEmiratesIDTest extends BaseTest {
+
+    private HealthPolicyEmiratesIDPage healthPolicyPage;
+    private LegalTermsPage legalTermsPage;
+
+    @Override
+    protected void prepareTestMedia() {
+        if ("linkHealthFlowByUploadingImage".equals(currentTestMethodName)) {
+            MediaPreparer.prepareImage("uploads/test.png");
+            return;
+        }
+
+        MediaPreparer.prepareFile("uploads/test.pdf");
+    }
+
+    @Test(
+            groups = { "functional", "sprint2", "healthpolicy" },
+            description = "Legal Terms modal display and Link Your Health Policy using Emirated ID navigation"
+    )
+    public void testHealthPolicyLinkFlow() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> data = (Map<String, Object>) DataLoader.get("sukoon-content.json", "healthPolicy");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
+
+       
+
+        String emiratedID = (String) data.get("emiratesIdOption");
+        String dateOfBirth = (String) data.get("dateOfBirthLabel");
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        ReportStep.info("Opening the health policy journey");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+        Assert.assertTrue(legalTermsPage.isReadFullTermsCTADisplayed(),
+                "Read Full Terms & Conditions CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+
+
+        ReportStep.info("Closing the modal should dismiss it and allow reopening from the dashboard");
+        legalTermsPage.clickCloseButton();
+        legalTermsPage.waitForDashboardToLoad();
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(),
+                (String) validationMessages.get("dashboardDisplayed"));
+
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+
+        ReportStep.info("Accepting the modal should continue to Link Your Health Policy");
+        legalTermsPage.clickAgreeButtonModal();
+
+        healthPolicyPage.waitForPolicySelectionToLoad();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.info("Selecting Emirates ID");
+        healthPolicyPage.clickEmiratesIdOption();
+        healthPolicyPage.waitForEmiratesIdScreenToLoad();
+
+        //ssoPage.closeKeyboardIfVisible();
+
+        
+        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        
+
+        healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.clickHealthCardNextButton();
+        healthPolicyPage.waitForDateOfBirthScreenToLoad();
+
+        //Assert.assertTrue(healthPolicyPage.isDateOfBirthStepDisplayed(), "Add Date of Birth step should be displayed");
+        Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(), "Date of Birth field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(), "Verify and Link button should be displayed");
+ 
+        ReportStep.infoWithScreenshot("Health Policy with Emirates ID - term modal and navigation validated successfully", "HealthPolicyLinked");
+    }
+
+   @Test(
+            groups = { "functional", "sprint2", "healthpolicy" },
+            description = "Req: AC7 - AC9 | Read Full Terms navigation and acceptance flow"
+    )
+    public void testReadFullTermsNavigationFlow() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        legalTermsPage.clickReadFullTermsCTA();
+        legalTermsPage.waitForFullTermsScreenToLoad();
+ 
+        Assert.assertTrue(legalTermsPage.isFullTermsTitleDisplayed(),
+                "Full terms title should be displayed");
+        Assert.assertTrue(legalTermsPage.isAgreeButtonFullDisplayed(),
+                "I Agree CTA should be displayed on the full terms screen");
+
+        ReportStep.infoWithScreenshot("Full terms screen validated successfully", "FullTermsScreen");
+
+        ReportStep.info("Back arrow should return the user to the Terms of Use modal");
+        legalTermsPage.clickBackArrow();
+        legalTermsPage.waitForTermsModalToLoad();
+        
+        legalTermsPage.isReadFullTermsCTADisplayed();
+
+        ReportStep.info(" I Agree on the full terms screen should navigate to Link Your Motor Policy");
+        legalTermsPage.clickReadFullTermsCTA();
+        legalTermsPage.waitForFullTermsScreenToLoad();
+        legalTermsPage.clickAgreeButtonFull();
+        
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.infoWithScreenshot("Link Your Health Policy screen with Emirates ID reached from full terms", "LinkPolicyFromFullTerms");
+    }
+
+     @Test(
+            groups = { "functional", "sprint2", "healthpolicy" },
+            description = "Link Health using Emirates ID - Go back button"
+    )
+    public void linkHealthBackButton() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+         ReportStep.info("Opening the health policy journey");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+         legalTermsPage.clickAgreeButtonModal();
+
+        healthPolicyPage.waitForPolicySelectionToLoad();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+        
+        legalTermsPage.clickBackButton();
+
+       Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.infoWithScreenshot("Link Your Health Policy screen displayed successfully", "LinkPolicyScreen");
+
+    }
+
+     @Test(
+            groups = { "functional", "sprint2", "healthpolicy" },
+            description = "Req: AC7 - AC9 | Link Motor - Full flow end to end"
+    )
+    public void linkHealthFlow() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> data = (Map<String, Object>) DataLoader.get("sukoon-content.json", "healthPolicy");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
+
+       
+
+        String emiratedID = (String) data.get("emiratesIdOption");
+        String dateOfBirth = (String) data.get("dateOfBirthLabel");
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        ReportStep.info("Opening the health policy journey");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+
+        legalTermsPage.clickAgreeButtonModal();
+
+        healthPolicyPage.waitForPolicySelectionToLoad();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.info("Selecting Emirates ID");
+        healthPolicyPage.clickEmiratesIdOption();
+        healthPolicyPage.waitForEmiratesIdScreenToLoad();
+
+        //ssoPage.closeKeyboardIfVisible();
+
+        
+        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        
+
+        healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.clickHealthCardNextButton();
+        healthPolicyPage.waitForDateOfBirthScreenToLoad();
+
+        //Assert.assertTrue(healthPolicyPage.isDateOfBirthStepDisplayed(), "Add Date of Birth step should be displayed");
+        Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(), "Date of Birth field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(), "Verify and Link button should be displayed");
+
+        healthPolicyPage.enterDateOfBirth(dateOfBirth);
+        healthPolicyPage.clickVerifyAndLinkButton();
+        healthPolicyPage.waitForVerificationToLoad();
+
+        legalTermsPage.isPolicyLinkedScreenDisplayed();
+        legalTermsPage.isViewPolicyButtonDisplayed();
+        legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+        
+        ReportStep.infoWithScreenshot("Health Policy with Emirates ID linked flow validated successfully", "HealthPolicyLinked");
+    }
+
+     @Test(
+            groups = { "functional", "sprint2", "healthUpload" },
+            description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
+    )
+    public void linkHealthFlowByUploadingFile() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> data = (Map<String, Object>) DataLoader.get("sukoon-content.json", "healthPolicy");
+       
+       
+        String emiratedID = (String) data.get("emiratesIdOption");
+        String dateOfBirth = (String) data.get("dateOfBirthLabel");
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        ReportStep.info("Opening the health policy journey");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+
+        legalTermsPage.clickAgreeButtonModal();
+
+        healthPolicyPage.waitForPolicySelectionToLoad();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.info("Selecting Emirates ID");
+        healthPolicyPage.clickEmiratesIdOption();
+        healthPolicyPage.waitForEmiratesIdScreenToLoad();
+
+        //ssoPage.closeKeyboardIfVisible();
+
+        
+        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        
+        healthPolicyPage.clickEmiratesUpload();
+        healthPolicyPage.clickFileUpload();
+
+
+        //healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.clickHealthCardNextButton();
+        healthPolicyPage.waitForDateOfBirthScreenToLoad();
+
+        //Assert.assertTrue(healthPolicyPage.isDateOfBirthStepDisplayed(), "Add Date of Birth step should be displayed");
+        Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(), "Date of Birth field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(), "Verify and Link button should be displayed");
+
+        healthPolicyPage.enterDateOfBirth(dateOfBirth);
+        healthPolicyPage.clickVerifyAndLinkButton();
+        healthPolicyPage.waitForVerificationToLoad();
+
+        legalTermsPage.isPolicyLinkedScreenDisplayed();
+        legalTermsPage.isViewPolicyButtonDisplayed();
+        legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+        
+        ReportStep.infoWithScreenshot("Health Policy with Emirates ID linked flow validated successfully", "HealthPolicyLinked");
+    }
+
+     @Test(
+            groups = { "functional", "sprint2", "healthUpload" },
+            description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
+    )
+    public void linkHealthFlowByUploadingImage() {
+        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
+        legalTermsPage = createPage(LegalTermsPage::new);
+        AuthFlow.loginAndReachDashboard(healthPolicyPage::waitForDashboardToLoad);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> data = (Map<String, Object>) DataLoader.get("sukoon-content.json", "healthPolicy");
+       
+       
+        String emiratedID = (String) data.get("emiratesIdOption");
+        String dateOfBirth = (String) data.get("dateOfBirthLabel");
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        ReportStep.info("Opening the health policy journey");
+        healthPolicyPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+        legalTermsPage.waitForTermsModalToLoad();
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+
+        legalTermsPage.clickAgreeButtonModal();
+
+        healthPolicyPage.waitForPolicySelectionToLoad();
+
+        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
+
+        ReportStep.info("Selecting Emirates ID");
+        healthPolicyPage.clickEmiratesIdOption();
+        healthPolicyPage.waitForEmiratesIdScreenToLoad();
+
+        //ssoPage.closeKeyboardIfVisible();
+
+        
+        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        
+        healthPolicyPage.clickEmiratesUpload();
+        healthPolicyPage.clickGalleryUpload();
+
+
+        //healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.clickHealthCardNextButton();
+        healthPolicyPage.waitForDateOfBirthScreenToLoad();
+
+        //Assert.assertTrue(healthPolicyPage.isDateOfBirthStepDisplayed(), "Add Date of Birth step should be displayed");
+        Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(), "Date of Birth field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(), "Verify and Link button should be displayed");
+
+        healthPolicyPage.enterDateOfBirth(dateOfBirth);
+        healthPolicyPage.clickVerifyAndLinkButton();
+        healthPolicyPage.waitForVerificationToLoad();
+
+        legalTermsPage.isPolicyLinkedScreenDisplayed();
+        legalTermsPage.isViewPolicyButtonDisplayed();
+        legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+        
+        ReportStep.infoWithScreenshot("Health Policy with Emirates ID linked flow validated successfully", "HealthPolicyLinked");
+    }
+
+
+}

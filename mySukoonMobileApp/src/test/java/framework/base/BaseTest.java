@@ -21,10 +21,12 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.lang.reflect.Method;
+import java.util.function.Function;
 
 public class BaseTest {
 
     private static final Logger logger = LoggerUtils.getLogger(BaseTest.class);
+    protected String currentTestMethodName;
 
     // ============================================
     // TEST SETUP
@@ -59,6 +61,7 @@ public class BaseTest {
         String className = this.getClass().getSimpleName();
 
         String methodName = method.getName();
+        currentTestMethodName = methodName;
         String env = ConfigManager.getEnv();
         String device = ConfigManager.getDevice();
         String platform = ConfigManager.getPlatform();
@@ -242,6 +245,15 @@ public class BaseTest {
     public static AppiumDriver getDriver() {
 
         return DriverManager.getDriver();
+    }
+
+    // ============================================
+    // PAGE FACTORY
+    // ============================================
+
+    protected <T> T createPage(Function<AppiumDriver, T> pageFactory) {
+
+        return pageFactory.apply(getDriver());
     }
 
 // ============================================
