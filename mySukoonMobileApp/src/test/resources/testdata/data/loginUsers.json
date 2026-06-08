@@ -1,0 +1,24 @@
+{
+  "defaultPassword": "Test@123",
+ 
+  "validUser": {
+    "email": "valid.user@test.com"
+  },
+ 
+  "healthUser": {
+    "email": "health.user@test.com"
+  },
+ 
+  "motorUser": {
+    "email": "motor.user@test.com"
+  },
+ 
+  "claimsUser": {
+    "email": "claims.user@test.com"
+  },
+ 
+  "multiClaimsUser": {
+    "email": "new.password@test.com",
+    "password": "NewPassword@123"
+  }
+}

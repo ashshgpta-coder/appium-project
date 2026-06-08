@@ -32,7 +32,7 @@ public class BrowserStackMediaUploader {
 
             logger.info("Starting BrowserStack media upload");
 
-            File file = new File("src/test/resources/testdata/" + relativeFilePath);
+            File file = new File("src/test/resources/testdata/media" + relativeFilePath);
 
             if (!file.exists()) {
 

@@ -1,0 +1,37 @@
+{
+  "self": {
+    "emiratesId": "784198912345678",
+    "dob": "01-01-1990",
+    "policyNumber": "HLT001"
+  },
+ 
+  "selfPlusOneDependent": {
+    "emiratesId": "784198923456789",
+    "dob": "15-06-1985",
+    "policyNumber": "HLT002",
+ 
+    "dependent1": {
+      "name": "Sara Ahmed",
+      "dob": "10-02-2015",
+      "relationship": "Daughter"
+    }
+  },
+ 
+  "selfPlusTwoDependents": {
+    "emiratesId": "784198934567890",
+    "dob": "20-08-1982",
+    "policyNumber": "HLT003",
+ 
+    "dependent1": {
+      "name": "Sara Ahmed",
+      "dob": "10-02-2015",
+      "relationship": "Daughter"
+    },
+ 
+    "dependent2": {
+      "name": "Omar Ahmed",
+      "dob": "18-11-2018",
+      "relationship": "Son"
+    }
+  }
+}

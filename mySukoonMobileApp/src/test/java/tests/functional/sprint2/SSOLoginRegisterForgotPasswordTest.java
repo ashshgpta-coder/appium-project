@@ -6,6 +6,7 @@ import framework.driver.DriverManager;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
+import framework.utils.DebugUtil;
 import framework.utils.EmailUtils;
 import framework.utils.UserDataUtils;
 import io.appium.java_client.AppiumBy;
@@ -95,7 +96,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 ReportStep.info("Registration flow completed successfully");
         }
 
-        @Test(groups = { "funcnow", "sprint2",
+        @Test(groups = { "funcnow123", "sprint2",
                         "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
         public void testSignInWithEmailPasswordFlow() {
 
@@ -112,7 +113,9 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
 
                 welcomePage.clickGetStarted();
                 welcomePage.clickIamSukoonCustomer();
+                DebugUtil.pause();
                 welcomePage.clickSignInWithEmail();
+                DebugUtil.pause();
 
                 ReportStep.info("Entering email and password");
 
