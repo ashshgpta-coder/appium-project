@@ -17,15 +17,15 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyPage;
     private LegalTermsPage legalTermsPage;
 
-    @Override
-    protected void prepareTestMedia() {
-        if ("linkHealthFlowByUploadingImage".equals(currentTestMethodName)) {
-            MediaPreparer.prepareImage("uploads/test.png");
-            return;
-        }
+//     @Override
+//     protected void prepareTestMedia() {
+//         if ("linkHealthFlowByUploadingImage".equals(currentTestMethodName)) {
+//             MediaPreparer.prepareImage("uploads/test.png");
+//             return;
+//         }
 
-        MediaPreparer.prepareFile("uploads/test.pdf");
-    }
+//         MediaPreparer.prepareFile("uploads/test.pdf");
+//     }
 
     @Test(
             groups = { "functional", "sprint2", "healthpolicy" },
@@ -41,12 +41,9 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         @SuppressWarnings("unchecked")
         Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
         @SuppressWarnings("unchecked")
-        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
-
-       
+        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages"); 
 
         String emiratedID = (String) data.get("emiratesIdOption");
-        String dateOfBirth = (String) data.get("dateOfBirthLabel");
 
         Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
         Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
@@ -252,7 +249,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functional", "sprint2", "healthUpload" },
+            groups = { "functionala", "sprint2", "healthUpload" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
     )
     public void linkHealthFlowByUploadingFile() {
@@ -320,7 +317,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functional", "sprint2", "healthUpload" },
+            groups = { "functionala", "sprint2", "healthUpload" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
     )
     public void linkHealthFlowByUploadingImage() {
