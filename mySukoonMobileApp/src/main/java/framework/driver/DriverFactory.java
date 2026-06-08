@@ -46,7 +46,7 @@ public class DriverFactory {
 
         String execution = ConfigManager.getExecution();
 
-        boolean debug = Boolean.parseBoolean(System.getProperty("debug", "true"));
+        boolean debug = Boolean.parseBoolean(System.getProperty("debug", "false"));
 
         boolean video = Boolean.parseBoolean(System.getProperty("video", "true"));
 
@@ -166,6 +166,9 @@ public class DriverFactory {
                 bstackOptions.put("sessionName", testName);
 
                 bstackOptions.put("debug", debug);
+                if (debug) {
+                    bstackOptions.put("interactiveDebugging", true);
+                }
 
                 bstackOptions.put("video", video);
 
@@ -344,6 +347,10 @@ public class DriverFactory {
                 bstackOptions.put("sessionName", testName);
 
                 bstackOptions.put("debug", debug);
+                  if (debug) {
+                    bstackOptions.put("interactiveDebugging", true);
+                }
+
 
                 bstackOptions.put("video", video);
 
