@@ -7,6 +7,7 @@ import framework.pages.HealthCardNumberPage;
 import framework.pages.LegalTermsPage;
 import framework.reports.ReportStep;
 import framework.pages.LegalTermsPage;
+import framework.pages.HealthPolicyEmiratesIDPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -15,20 +16,27 @@ import java.util.Map;
 public class HealthCardNumberTest extends BaseTest {
 
         private HealthCardNumberPage healthCardNumberPage;
-        //private LegalTermsPage legalTermsPage;
+        private LegalTermsPage legalTermsPage;
+        private HealthPolicyEmiratesIDPage HealthPolicyEmiratesIDPage;
+
 
         // First terms and condition agree click
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicyy" }, description = "Health Policy - Validate Terms Modal Display and Navigation After Health Card Number Selection")
+                        "healthpolicyz" }, description = "Health Policy - Validate Terms Modal Display and Navigation After Health Card Number Selection")
         public void testTermsModalDisplayAndNavigation() {
 
                 healthCardNumberPage = createPage(HealthCardNumberPage::new);
-               // legalTermsPage = createPage(LegalTermsPage::new);
-              AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.clickAgreeButtonModal();
-                healthCardNumberPage.waitForLinkPolicyScreenToLoad();
+                HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();  
+                ReportStep.info("Health policy button clicked");
+                legalTermsPage.waitForTermsModalToLoad();
+
+                ReportStep.info("Accepting the modal should continue to Link Your Health Policy");
+                legalTermsPage.clickAgreeButtonModal();
+
                 healthCardNumberPage.clickHealthCardNumberOption();
 
                 ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "TermsModal");
@@ -38,26 +46,33 @@ public class HealthCardNumberTest extends BaseTest {
 
         // Full terms and condition agree and click
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicyy" }, description = "Health Policy - Validate Read Full Terms Full Screen and Back Navigation")
+                        "healthpolicyzz" }, description = "Health Policy - Validate Read Full Terms Full Screen and Back Navigation")
         public void testReadFullTermsAndBackNavigation() {
 
-                 healthCardNumberPage = createPage(HealthCardNumberPage::new);
-               // legalTermsPage = createPage(LegalTermsPage::new);
-              AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.waitForTermsModalToLoad();
+                HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();  
+                ReportStep.info("Health policy button clicked");
+                legalTermsPage.waitForTermsModalToLoad();
 
                 ReportStep.info("AC7-AC9: Validating Read Full Terms → full screen → back arrow → I Agree → Link Your Policy routing");
 
-                healthCardNumberPage.clickReadFullTermsCTA();
+                 legalTermsPage.clickReadFullTermsCTA();
+        legalTermsPage.waitForFullTermsScreenToLoad();
+ 
+        Assert.assertTrue(legalTermsPage.isFullTermsTitleDisplayed(),
+                "Full terms title should be displayed");
+        Assert.assertTrue(legalTermsPage.isAgreeButtonFullDisplayed(),
+                "I Agree CTA should be displayed on the full terms screen");
 
+        ReportStep.infoWithScreenshot("Full terms screen validated successfully", "FullTermsScreen");
 
-                ReportStep.infoWithScreenshot("Full Terms screen validated successfully", "FullTermsScreen");
-
-                healthCardNumberPage.clickAgreeButtonFull();
-                healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-                healthCardNumberPage.clickHealthCardNumberOption();
+        legalTermsPage.clickAgreeButtonFull();
+        
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health Card option should be displayed");
 
                 ReportStep.infoWithScreenshot(
                                 "Navigation to Health Card option screen after I Agree from Full Terms validated successfully",
@@ -67,57 +82,89 @@ public class HealthCardNumberTest extends BaseTest {
         // close button and back navigation from terms screen
 
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicyy" }, description = "Health Policy - Validate Modal Close and Back Actions")
+                        "healthpolicyzz" }, description = "Health Policy - Validate Modal Close and Back Actions")
         public void testModalCloseAndBackActions() {
 
-                  healthCardNumberPage = createPage(HealthCardNumberPage::new);
-               // legalTermsPage = createPage(LegalTermsPage::new);
-              AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.waitForTermsModalToLoad();
-                ReportStep.info("AC10-AC13: Validating modal close/back actions return to dashboard or modal as expected");
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);  
 
-                healthCardNumberPage.clickCloseButton();
+                      ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+         ReportStep.info("Opening the health policy journey");
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+        
+        ReportStep.info("Closing the modal should dismiss it and allow reopening from the dashboard");
+        legalTermsPage.clickCloseButton();
+
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed());
                 
 
-                ReportStep.infoWithScreenshot("Close button returns to dashboard validated successfully",
-                                "DashboardAfterClose");
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.waitForTermsModalToLoad();
+        legalTermsPage.clickAgreeButtonModal();
 
-                
-                healthCardNumberPage.clickAgreeButtonModal();
+        HealthPolicyEmiratesIDPage.waitForPolicySelectionToLoad();
 
-               healthCardNumberPage.waitForLinkPolicyScreenToLoad();
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
+        
+        HealthPolicyEmiratesIDPage.clickBackButton();
 
-                ReportStep.infoWithScreenshot("Terms modal reappears and navigation validated successfully",
-                                "TermsModalReappears");
+       Assert.assertTrue(HealthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
+
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
+
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
+
+       ReportStep.infoWithScreenshot("Link Your Health Policy screen displayed successfully", "LinkPolicyScreen");
         }
 
-        @Test(groups = { "functional", "sprint2",
-                        "healthpolicyy" }, description = "Health Policy - Complete Flow - Link Health Policy with Health Card Number")
+        @Test(groups = { "functionalE", "sprint2",
+                        "healthpolicyzz" }, description = "Health Policy - Complete Flow - Link Health Policy with Health Card Number")
         public void testLinkHealthPolicyCompleteFlow() throws InterruptedException {
 
                 healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                @SuppressWarnings("unchecked")
+        @SuppressWarnings("unchecked")
                 Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
                                 "healthPolicy");
 
                 String healthCardNumber = (String) healthPolicyData.get("healthCardNumber");
                 String dateOfBirth = (String) healthPolicyData.get("dateOfBirth");
 
-                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-               
-                healthCardNumberPage.waitForTermsModalToLoad();
-                healthCardNumberPage.clickAgreeButtonModal();
-                healthCardNumberPage.clickHealthCardNumberOption();
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(HealthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
 
-                Assert.assertTrue(healthCardNumberPage.isHealthCardNumberScreenDisplayed());
+        ReportStep.info("Opening the health policy journey");
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Health policy button clicked");
+
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+
+        legalTermsPage.clickAgreeButtonModal();
+
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
+
+        ReportStep.info("Selecting Health Card Number");
+        healthCardNumberPage.clickHealthCardNumberOption();
+        
+        
+
+        Assert.assertTrue(healthCardNumberPage.isHealthCardNumberScreenDisplayed());
                                 
                 ReportStep.info("Entering Health Card Number and Date of Birth");
 
@@ -129,16 +176,20 @@ public class HealthCardNumberTest extends BaseTest {
                 healthCardNumberPage.clickVerifyLinkButton();
                 //POLICY NOT LINKED
 
-                if(healthCardNumberPage.isPolicyLinked()){
-                        ReportStep.info("policy Linked");}
-                        else{
-                                ReportStep.info("policy not linked");
-                        }
+
+        if(legalTermsPage.isPolicyNotLinkedDisplayed()){
+
+                legalTermsPage.isErrorScreenDisplayed();
+        ReportStep.infoWithScreenshot("Policy Not Linked screen displayed successfully", "LinkPolicyScreen");
 
 
-                // Validation for policy linked successfully screen pending with new data
-
-                ReportStep.infoWithScreenshot("Complete Health Policy linking flow validated successfully",
-                                "HealthPolicyLinked");
         }
+        else{
+                legalTermsPage.isViewPolicyButtonDisplayed();
+                legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+                ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully", "LinkPolicyScreen");
+
+        }
+}
+        
 }

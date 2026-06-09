@@ -29,6 +29,8 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By androidEmiratesIdOption = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"emirates-id-option\")");
     private final By iosEmiratesIdOption = AppiumBy.accessibilityId("emirates-id-option");
+    private final By iosBackButton = AppiumBy.accessibilityId("link-your-policy-header-left-button");
+    private final By androidBackButton = AppiumBy.accessibilityId("Go back"); //new UiSelector().resourceId("link-your-policy-header-left-button")
 
     // ================================
     // EMIRATES ID FLOW / UPLOAD
@@ -49,15 +51,15 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     // HEALTH CARD NUMBER SCREEN
     // ================================
 
-    private final By androidHealthCardNumberField = AppiumBy.androidUIAutomator(
-            "new UiSelector().resourceId(\"link-health-policy-emirates-id-screen-input\")");
+    private final By androidEmiratesIdField = AppiumBy.androidUIAutomator(
+            "new UiSelector().resourceId(\"EmiratesIdScreen-step-1-input\")");
     private final By iosEmiratedIdField = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-input");
-    private final By androidHealthCardNextButton = AppiumBy.accessibilityId("NEXT");
+    private final By androidHealthCardNextButton = AppiumBy.accessibilityId("NEXT");  //new UiSelector().resourceId("EmiratesIdScreen-step-1-cta")
     private final By iosHealthCardNextButton = AppiumBy.accessibilityId("NEXT");
     private final By androidDateOfBirthField = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"EmiratesIdScreen-step-2-input\")");
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("EmiratesIdScreen-step-2-input");
-    private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
+    private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("Verify & Link Policy"); //new UiSelector().resourceId("EmiratesIdScreen-step-2-cta")
     private final By iosVerifyAndLinkButton = AppiumBy.accessibilityId("EmiratesIdScreen-step-2-cta");
 
     // ================================
@@ -178,21 +180,25 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     }
 
     public boolean isEmiratedIDDisplayed() {
-        return isDisplayed(androidHealthCardNumberField, iosEmiratedIdField);
+        return isDisplayed(androidEmiratesIdField, iosEmiratedIdField);
     }
 
-    public void enterEmiratesID(String healthCardNumber) {
+          public void clickBackButton() {
+        click(androidBackButton, iosBackButton);
+    }
+
+    public void enterEmiratesID(String emiratesID) {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
             WebElement healthCardField = driver.findElement(iosEmiratedIdField);
             staticWait(5);
-            healthCardField.sendKeys(healthCardNumber);
+            healthCardField.sendKeys(emiratesID);
         } else {
-            WebElement healthCardField = waitUtils.waitForVisibility(androidHealthCardNumberField);
+            WebElement healthCardField = waitUtils.waitForVisibility(androidEmiratesIdField);
             healthCardField.click();
             healthCardField.clear();
-            healthCardField.sendKeys(healthCardNumber);
+            healthCardField.sendKeys(emiratesID);
         }
     }
 

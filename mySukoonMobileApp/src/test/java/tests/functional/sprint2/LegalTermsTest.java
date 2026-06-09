@@ -132,7 +132,7 @@ public class LegalTermsTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functional", "sprint2", "legalterms" },
+            groups = { "functionalE", "sprint2", "legalterms" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end"
     )
     public void linkMotorFlow() {

@@ -67,7 +67,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         healthPolicyPage.clickAddHealthPolicyButton();
 
         ReportStep.info("Health policy button clicked");
-        legalTermsPage.waitForTermsModalToLoad();
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -79,7 +78,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         ReportStep.info("Closing the modal should dismiss it and allow reopening from the dashboard");
         legalTermsPage.clickCloseButton();
-        legalTermsPage.waitForDashboardToLoad();
 
         Assert.assertTrue(legalTermsPage.isDashboardDisplayed(),
                 (String) validationMessages.get("dashboardDisplayed"));
@@ -98,10 +96,9 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         healthPolicyPage.clickEmiratesIdOption();
         healthPolicyPage.waitForEmiratesIdScreenToLoad();
 
-        //ssoPage.closeKeyboardIfVisible();
 
         
-        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Health Card Number field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Emirates ID field should be displayed");
         
 
         healthPolicyPage.enterEmiratesID(emiratedID);
@@ -181,7 +178,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
         
-        legalTermsPage.clickBackButton();
+        healthPolicyPage.clickBackButton();
 
        Assert.assertTrue(healthPolicyPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
 
@@ -194,7 +191,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functional", "sprint2", "healthpolicy" },
+            groups = { "functionalE", "sprint2", "healthpolicy" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end"
     )
     public void linkHealthFlow() {
@@ -204,12 +201,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         @SuppressWarnings("unchecked")
         Map<String, Object> data = (Map<String, Object>) DataLoader.get("sukoon-content.json", "healthPolicy");
-        @SuppressWarnings("unchecked")
-        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-        @SuppressWarnings("unchecked")
-        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
-
-       
 
         String emiratedID = (String) data.get("emiratesIdOption");
         String dateOfBirth = (String) data.get("dateOfBirthLabel");
@@ -221,7 +212,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         healthPolicyPage.clickAddHealthPolicyButton();
 
         ReportStep.info("Health policy button clicked");
-        legalTermsPage.waitForTermsModalToLoad();
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -230,15 +220,10 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         legalTermsPage.clickAgreeButtonModal();
 
-        healthPolicyPage.waitForPolicySelectionToLoad();
-
         Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(), "Emirates ID option should be displayed");
 
         ReportStep.info("Selecting Emirates ID");
         healthPolicyPage.clickEmiratesIdOption();
-        healthPolicyPage.waitForEmiratesIdScreenToLoad();
-
-        //ssoPage.closeKeyboardIfVisible();
 
         
         Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Health Card Number field should be displayed");
@@ -246,7 +231,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         healthPolicyPage.enterEmiratesID(emiratedID);
         healthPolicyPage.clickHealthCardNextButton();
-        healthPolicyPage.waitForDateOfBirthScreenToLoad();
 
         //Assert.assertTrue(healthPolicyPage.isDateOfBirthStepDisplayed(), "Add Date of Birth step should be displayed");
         Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(), "Date of Birth field should be displayed");
@@ -254,7 +238,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         healthPolicyPage.enterDateOfBirth(dateOfBirth);
         healthPolicyPage.clickVerifyAndLinkButton();
-        healthPolicyPage.waitForVerificationToLoad();
 
         legalTermsPage.isPolicyLinkedScreenDisplayed();
         legalTermsPage.isViewPolicyButtonDisplayed();

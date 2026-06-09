@@ -98,18 +98,18 @@ public class LegalTermsPage extends BasePage {
     // ANDROID LOCATORS - MOTOR POLICY LINKED SCREEN
     // ================================
 
-    private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");  
-    private final By androidPolicyLinkedText = AppiumBy.accessibilityId("View your coverage, track renewals, and file claims anytime from the app");                                                      
-    private final By androidViewpolicyButton = AppiumBy.accessibilityId("View Policy Details");
-    private final By androidBacktoHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
+    private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");  //new UiSelector().resourceId("policy-linked-success-screen-title") 
+    private final By androidPolicyLinkedText = AppiumBy.accessibilityId("View your coverage, track renewals, and file claims anytime from the app"); //new UiSelector().resourceId("policy-linked-success-screen-description")                                                      
+    private final By androidViewpolicyButton = AppiumBy.accessibilityId("View Policy Details"); //new UiSelector().resourceId("policy-linked-success-screen-view-policy-details")
+    private final By androidBacktoHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home"); //new UiSelector().resourceId("policy-linked-success-screen-back-to-home")
 
     //---------- MOTOR POLICY NOT LINKED SCREEN--------//
 
     
-    private final By androidPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");                                                               
-    private final By androidTryAgain = AppiumBy.accessibilityId("TRY Again");
-    private final By androidBacktoHomePolicyNotLinkedButton = AppiumBy.accessibilityId("Back to home");
-    private final By androidErrorScreen = AppiumBy.id("policy-not-linked-error-screen-feedback-description");                                                                  
+    private final By androidPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");    //new UiSelector().resourceId("policy-not-linked-error-screen-feedback-title")                                                            
+    private final By androidTryAgain = AppiumBy.accessibilityId("TRY Again"); //TRY Again // new UiSelector().resourceId("policy-not-linked-error-screen-try-again")
+    private final By androidBacktoHomePolicyNotLinkedButton = AppiumBy.accessibilityId("Back to home");   //new UiSelector().resourceId("policy-not-linked-error-screen-back-to-home")
+    private final By androidErrorScreen = AppiumBy.id("policy-not-linked-error-screen-feedback-description");   //new UiSelector().resourceId("policy-not-linked-error-screen-feedback-description"). // We’re sorry! You have no active policies. Please contact your insurance advisor.                                                                
    
 
     // ================================
