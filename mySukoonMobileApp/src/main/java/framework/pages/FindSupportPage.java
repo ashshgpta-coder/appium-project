@@ -63,7 +63,7 @@ public class FindSupportPage extends BasePage {
                         "//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
 
         // Back Button - Android
-        private final By backButtonAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BACK_BUTTON");
+        private final By backButtonAndroid = AppiumBy.accessibilityId("Go back");
 
         // ================================
         // IOS LOCATORS
