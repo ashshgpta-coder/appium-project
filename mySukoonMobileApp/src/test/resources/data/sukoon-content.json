@@ -422,8 +422,8 @@
     }
   },
   "sso": {
-    "defaultPassword": "Test@123",
-    "registeredEmail": "sukone@yopmail.com",
+    "defaultPassword": "test@123",
+    "registeredEmail": "dummy1@yopmail.com",
     "UAEMobileNumber": "501234567",
     "trafficCardNumber": "41113594",
     "chassisNumber": "FFBAHLMKITTTVTUEE",

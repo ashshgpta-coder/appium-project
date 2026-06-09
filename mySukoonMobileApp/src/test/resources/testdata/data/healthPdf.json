@@ -1,7 +1,7 @@
 {
   "self": {
     "policyNumber": "HLT001",
-    "file": "documents/health-self.pdf"
+    "file": "documents/test.pdf"
   },
  
   "selfPlusOneDependent": {

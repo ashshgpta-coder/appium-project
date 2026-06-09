@@ -7,6 +7,8 @@ import framework.media.MediaPreparer;
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.LegalTermsPage;
 import framework.reports.ReportStep;
+import framework.utils.DataReader;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -20,11 +22,24 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 //     @Override
 //     protected void prepareTestMedia() {
 //         if ("linkHealthFlowByUploadingImage".equals(currentTestMethodName)) {
-//             MediaPreparer.prepareImage("uploads/test.png");
+//             MediaPreparer.prepareImage("images/test.png");
 //             return;
 //         }
 
-//         MediaPreparer.prepareFile("uploads/test.pdf");
+//         MediaPreparer.prepareFile("documents/test.pdf");
+//     }
+
+//    @Override
+//     protected void prepareTestMedia() {
+//          //MediaPreparer.prepareImage(
+//           //      "uploads/test.png");
+//          MediaPreparer.prepareImage(
+//             DataReader.get(
+//                     "data/healthPdf.json",
+//                     "self.file"));
+
+
+
 //     }
 
     @Test(
@@ -86,10 +101,10 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         //ssoPage.closeKeyboardIfVisible();
 
         
-        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Health Card Number field should be displayed");
         
 
-        healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.enterEmiratesID(emiratedID);
         healthPolicyPage.clickHealthCardNextButton();
         healthPolicyPage.waitForDateOfBirthScreenToLoad();
 
@@ -226,10 +241,10 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         //ssoPage.closeKeyboardIfVisible();
 
         
-        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Health Card Number field should be displayed");
         
 
-        healthPolicyPage.enterHealthCardNumber(emiratedID);
+        healthPolicyPage.enterEmiratesID(emiratedID);
         healthPolicyPage.clickHealthCardNextButton();
         healthPolicyPage.waitForDateOfBirthScreenToLoad();
 
@@ -249,7 +264,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functionala", "sprint2", "healthUpload" },
+            groups = { "functionala", "sprint2", "healthUploadPdf" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
     )
     public void linkHealthFlowByUploadingFile() {
@@ -291,11 +306,13 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         //ssoPage.closeKeyboardIfVisible();
 
         
-        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Health Card Number field should be displayed");
         
         healthPolicyPage.clickEmiratesUpload();
-        healthPolicyPage.clickFileUpload();
+       healthPolicyPage.clickFileUpload();
+        healthPolicyPage.selectIosFileFromInjectedFiles();
 
+        healthPolicyPage.waitForEmiratesIdScreenToLoad();
 
         //healthPolicyPage.enterHealthCardNumber(emiratedID);
         healthPolicyPage.clickHealthCardNextButton();
@@ -317,7 +334,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
      @Test(
-            groups = { "functionala", "sprint2", "healthUpload" },
+            groups = { "functionala", "sprint2", "healthUploadImage" },
             description = "Req: AC7 - AC9 | Link Motor - Full flow end to end by uploading file"
     )
     public void linkHealthFlowByUploadingImage() {
@@ -359,7 +376,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         //ssoPage.closeKeyboardIfVisible();
 
         
-        Assert.assertTrue(healthPolicyPage.isHealthCardNumberFieldDisplayed(), "Health Card Number field should be displayed");
+        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(), "Emirates field should be displayed");
         
         healthPolicyPage.clickEmiratesUpload();
         healthPolicyPage.clickGalleryUpload();

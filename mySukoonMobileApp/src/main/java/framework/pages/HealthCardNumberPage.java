@@ -3,12 +3,11 @@ package framework.pages;
 import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 public class HealthCardNumberPage extends BasePage {
 
@@ -17,20 +16,16 @@ public class HealthCardNumberPage extends BasePage {
     }
 
     // ================================
-    // ANDROID LOCATORS - LEGAL TERMS MODAL
+    // LEGAL TERMS MODAL
     // ================================
 
     private final By androidModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
     private final By androidModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
     private final By androidAgreeButtonModal = AppiumBy.androidUIAutomator("new UiSelector().text(\"I AGREE\")");
-    private final By androidReadFullTermsCTA = AppiumBy
-            .androidUIAutomator("new UiSelector().text(\"READ FULL TERMS & CONDITIONS\")");
-    private final By androidCloseButton = AppiumBy
-            .androidUIAutomator("new UiSelector().className(\"com.horcrux.svg.SvgView\").instance(0)");
-
-    // ================================
-    // IOS LOCATORS - LEGAL TERMS MODAL
-    // ================================
+    private final By androidReadFullTermsCTA = AppiumBy.androidUIAutomator(
+            "new UiSelector().text(\"READ FULL TERMS & CONDITIONS\")");
+    private final By androidCloseButton = AppiumBy.androidUIAutomator(
+            "new UiSelector().className(\"com.horcrux.svg.SvgView\").instance(0)");
 
     private final By iosModalTitle = AppiumBy.accessibilityId("TERMS AND CONDITIONS AGREEMENT:");
     private final By iosModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
@@ -39,61 +34,28 @@ public class HealthCardNumberPage extends BasePage {
     private final By iosCloseButton = AppiumBy.accessibilityId("legal-terms-manager-bottom-sheet-close-button");
 
     // ================================
-    // ANDROID LOCATORS - FULL TERMS SCREEN
+    // FULL TERMS SCREEN
     // ================================
 
-    private final By androidFullTermsScreen = AppiumBy.accessibilityId("legal-terms-of-use-header-title");
     private final By androidBackArrow = AppiumBy.accessibilityId("Go back to previous screen");
     private final By androidAgreeButtonFull = AppiumBy.accessibilityId("androidAgreeButtonFull");
-    private final By androidFullTermsTitle = AppiumBy.id("legal-terms-content-title-text");
     private final By androidFullTermsBody = AppiumBy.id("legal-terms-content-section-content-14");
 
-    // ================================
-    // IOS LOCATORS - FULL TERMS SCREEN
-    // ================================
-
-    private final By iosFullTermsScreen = AppiumBy.accessibilityId("legal-terms-of-use-header-title");
     private final By iosBackArrow = AppiumBy.accessibilityId("legal-terms-of-use-header-left-button");
     private final By iosAgreeButtonFull = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
-    private final By iosFullTermsTitle = AppiumBy.accessibilityId("TODO_FULL_TERMS_TITLE");
     private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
 
     // ================================
-    // ANDROID LOCATORS - LOADER & WEBVIEW
+    // LINK YOUR POLICY SCREEN
     // ================================
 
-    private final By androidLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
-    private final By androidHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
-
-    // ================================
-    // IOS LOCATORS - LOADER & WEBVIEW
-    // ================================
-
-    private final By iosLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
-    private final By iosHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
-
-    // ================================
-    // ANDROID LOCATORS - LINK YOUR POLICY SCREEN
-    // ================================
-
-    private final By androidLinkPolicyScreen = AppiumBy.accessibilityId("TODO_LINK_POLICY_SCREEN");
-    private final By androidLinkPolicyTitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_TITLE");
-    private final By androidLinkPolicySubtitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_SUBTITLE");
     private final By androidEmiratesIdOption = AppiumBy.accessibilityId("TODO_EMIRATES_ID_OPTION");
     private final By androidHealthCardNumberOption = AppiumBy.accessibilityId("TODO_HEALTH_CARD_NUMBER_OPTION");
-
-    // ================================
-    // IOS LOCATORS - LINK YOUR POLICY SCREEN
-    // ================================
-
-    private final By iosLinkPolicyScreen = AppiumBy.accessibilityId("link-your-policy-header");
-    private final By iosLinkPolicyTitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_TITLE");
-    private final By iosLinkPolicySubtitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_SUBTITLE");
     private final By iosEmiratesIdOption = AppiumBy.accessibilityId("TODO_EMIRATES_ID_OPTION");
     private final By iosHealthCardNumberOption = AppiumBy.accessibilityId("health-card-option");
 
     // ================================
-    // ANDROID LOCATORS - HEALTH CARD NUMBER SCREEN
+    // HEALTH CARD NUMBER SCREEN
     // ================================
 
     private final By androidHealthCardNumberScreen = AppiumBy.accessibilityId("TODO_HEALTH_CARD_NUMBER_SCREEN");
@@ -102,78 +64,31 @@ public class HealthCardNumberPage extends BasePage {
     private final By androidNextButton = AppiumBy.accessibilityId("TODO_NEXT_BUTTON");
     private final By androidVerifyLinkButton = AppiumBy.accessibilityId("TODO_VERIFY_LINK_BUTTON");
 
-    // ================================
-    // IOS LOCATORS - HEALTH CARD NUMBER SCREEN
-    // ================================
-
-    private final By iosHealthCardNumberScreen = AppiumBy
-            .accessibilityId("HealthCardLinkingScreen-step-1-card-wrapper");
+    private final By iosHealthCardNumberScreen = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-card-wrapper");
     private final By iosHealthCardNumberField = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-input");
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-2-input");
     private final By iosNextButton = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-cta");
     private final By iosVerifyLinkButton = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-2-cta");
 
     // ================================
-    // ANDROID LOCATORS - DASHBOARD
+    // DASHBOARD
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidAddHealthPolicyButton = AppiumBy.accessibilityId("TODO_ADD_HEALTH_POLICY_BUTTON");
-    private final By androidWelcomeTitle = AppiumBy.accessibilityId("Welcome back");
-
-    // ================================
-    // IOS LOCATORS - DASHBOARD
-    // ================================
-
     private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
     private final By iosAddHealthPolicyButton = AppiumBy.accessibilityId("options-health-insurance");
-    private final By iosWelcomeTitle = AppiumBy.accessibilityId("Welcome back");
+
+    // ================================
+    // VERIFYING / SUCCESS
+    // ================================
+
     private final By androidPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
     private final By iosPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
-
-    // ================================
-    // LINK YOUR POLICY SCREEN - VALIDATIONS
-    // ================================
-
-    public boolean isLinkPolicyScreenDisplayed() {
-        return isDisplayed(androidLinkPolicyScreen, iosLinkPolicyScreen);
-    }
-
-    public boolean isLinkPolicyTitleDisplayed() {
-        return isDisplayed(androidLinkPolicyTitle, iosLinkPolicyTitle);
-    }
-
-    public String getLinkPolicyTitle() {
-        return getText(androidLinkPolicyTitle, iosLinkPolicyTitle);
-    }
-
-    public boolean isLinkPolicySubtitleDisplayed() {
-        return isDisplayed(androidLinkPolicySubtitle, iosLinkPolicySubtitle);
-    }
-
-    public String getLinkPolicySubtitle() {
-        return getText(androidLinkPolicySubtitle, iosLinkPolicySubtitle);
-    }
-
-    public boolean isEmiratesIdOptionDisplayed() {
-        return isDisplayed(androidEmiratesIdOption, iosEmiratesIdOption);
-    }
-
-    public boolean isHealthCardNumberOptionDisplayed() {
-        return isDisplayed(androidHealthCardNumberOption, iosHealthCardNumberOption);
-    }
-
-    // ================================
-    // LINK YOUR POLICY SCREEN - ACTIONS
-    // ================================
-
-    public void clickEmiratesIdOption() {
-        click(androidEmiratesIdOption, iosEmiratesIdOption);
-    }
-
-    public void clickHealthCardNumberOption() {
-        click(androidHealthCardNumberOption, iosHealthCardNumberOption);
-    }
+    private final By androidViewPolicyButton = AppiumBy.accessibilityId("View Policy Details");
+    private final By iosViewPolicyButton = AppiumBy.accessibilityId("View Policy Details");
+    private final By androidBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
+    private final By iosBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
 
     // ================================
     // LEGAL TERMS MODAL - VALIDATIONS
@@ -187,16 +102,8 @@ public class HealthCardNumberPage extends BasePage {
         return isDisplayed(androidModalTitle, iosModalTitle);
     }
 
-    public String getModalTitle() {
-        return getText(androidModalTitle, iosModalTitle);
-    }
-
     public boolean isModalBodyDisplayed() {
         return isDisplayed(androidModalBody, iosModalBody);
-    }
-
-    public String getModalBodyText() {
-        return getText(androidModalBody, iosModalBody);
     }
 
     public boolean isAgreeButtonModalDisplayed() {
@@ -231,24 +138,8 @@ public class HealthCardNumberPage extends BasePage {
     // FULL TERMS SCREEN - VALIDATIONS
     // ================================
 
-    public boolean isFullTermsScreenDisplayed() {
-        return isDisplayed(androidFullTermsScreen, iosFullTermsScreen);
-    }
-
-    public boolean isFullTermsPageTitleDisplayed() {
-        return isDisplayed(androidFullTermsTitle, iosFullTermsTitle);
-    }
-
-    public String getFullTermsTitle() {
-        return getText(androidFullTermsTitle, iosFullTermsTitle);
-    }
-
     public boolean isFullTermsBodyDisplayed() {
         return isDisplayed(androidFullTermsBody, iosFullTermsBody);
-    }
-
-    public String getFullTermsBodyText() {
-        return getText(androidFullTermsBody, iosFullTermsBody);
     }
 
     public boolean isBackArrowDisplayed() {
@@ -272,23 +163,23 @@ public class HealthCardNumberPage extends BasePage {
     }
 
     // ================================
-    // LOADER - VALIDATIONS
+    // LINK YOUR POLICY SCREEN - VALIDATIONS
     // ================================
 
-    public boolean isLoaderDisplayed() {
-        return isDisplayed(androidLoaderScreen, iosLoaderScreen);
-    }
-
-    public boolean waitForLoaderToDisappear() {
-        return waitForInvisibility(androidLoaderScreen, iosLoaderScreen);
+    public boolean isEmiratesIdOptionDisplayed() {
+        return isDisplayed(androidEmiratesIdOption, iosEmiratesIdOption);
     }
 
     // ================================
-    // WEBVIEW - VALIDATIONS
+    // LINK YOUR POLICY SCREEN - ACTIONS
     // ================================
 
-    public boolean isWebViewDisplayed() {
-        return isDisplayed(androidHyperlinkWebView, iosHyperlinkWebView);
+    public void clickEmiratesIdOption() {
+        click(androidEmiratesIdOption, iosEmiratesIdOption);
+    }
+
+    public void clickHealthCardNumberOption() {
+        click(androidHealthCardNumberOption, iosHealthCardNumberOption);
     }
 
     // ================================
@@ -323,12 +214,9 @@ public class HealthCardNumberPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            // closeIOSKeyboard();
             WebElement healthCardField = driver.findElement(iosHealthCardNumberField);
-            // healthCardField.clear();
             staticWait(5);
             healthCardField.sendKeys(healthCardNumber);
-            System.out.println("Entered Health Card Number: " + healthCardField.getAttribute("value"));
         } else {
             WebElement healthCardField = waitUtils.waitForVisibility(androidHealthCardNumberField);
             healthCardField.click();
@@ -341,11 +229,9 @@ public class HealthCardNumberPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            // closeIOSKeyboard();
             WebElement dobField = driver.findElement(iosDateOfBirthField);
             staticWait(5);
             dobField.sendKeys(dateOfBirth);
-            System.out.println("Entered Date of Birth: " + dobField.getAttribute("value"));
         } else {
             WebElement dobField = waitUtils.waitForVisibility(androidDateOfBirthField);
             dobField.click();
@@ -374,16 +260,40 @@ public class HealthCardNumberPage extends BasePage {
         return isDisplayed(androidAddHealthPolicyButton, iosAddHealthPolicyButton);
     }
 
-    public boolean isWelcomeButtonDisplayed() {
-        return isDisplayed(androidWelcomeTitle, iosWelcomeTitle);
-    }
-
     // ================================
     // DASHBOARD - ACTIONS
     // ================================
 
     public void clickAddHealthPolicyButton() {
         click(androidAddHealthPolicyButton, iosAddHealthPolicyButton);
+    }
+
+    // ================================
+    // VERIFYING / SUCCESS
+    // ================================
+
+    public boolean isPolicyLinkedScreenDisplayed() {
+        return isDisplayed(androidPolicyLinked, iosPolicyLinked);
+    }
+
+    public boolean isViewPolicyButtonDisplayed() {
+        return isDisplayed(androidViewPolicyButton, iosViewPolicyButton);
+    }
+
+    public boolean isBackToHomePolicyLinkedButtonDisplayed() {
+        return isDisplayed(androidBackToHomePolicyLinkedButton, iosBackToHomePolicyLinkedButton);
+    }
+
+    public void clickViewPolicyButton() {
+        click(androidViewPolicyButton, iosViewPolicyButton);
+    }
+
+    public void clickBackToHomePolicyLinkedButton() {
+        click(androidBackToHomePolicyLinkedButton, iosBackToHomePolicyLinkedButton);
+    }
+
+    public boolean isPolicyLinked() {
+        return isDisplayed(androidPolicyLinked, iosPolicyLinked);
     }
 
     // ================================
@@ -395,11 +305,11 @@ public class HealthCardNumberPage extends BasePage {
     }
 
     public void waitForFullTermsScreenToLoad() {
-        isDisplayed(androidFullTermsScreen, iosFullTermsScreen);
+        isDisplayed(androidFullTermsBody, iosFullTermsBody);
     }
 
     public void waitForLinkPolicyScreenToLoad() {
-        isDisplayed(androidLinkPolicyScreen, iosLinkPolicyScreen);
+        isDisplayed(androidHealthCardNumberOption, iosHealthCardNumberOption);
     }
 
     public void waitForDashboardToLoad() {
@@ -444,9 +354,5 @@ public class HealthCardNumberPage extends BasePage {
         } catch (Exception e) {
             System.out.println("Return button not found");
         }
-    }
-
-    public boolean isPolicyLinked() {
-        return isDisplayed(androidPolicyLinked, iosPolicyLinked);
     }
 }

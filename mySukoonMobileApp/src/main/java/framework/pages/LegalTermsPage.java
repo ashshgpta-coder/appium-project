@@ -89,10 +89,10 @@ public class LegalTermsPage extends BasePage {
     private final By iosLinkPolicyTitle = AppiumBy.accessibilityId("Link Motor Policy");                                                               
     private final By iosTrafficCardField = AppiumBy.id("link-motor-policy-traffic-file-number-screen-input");
     private final By iosChassisNumberField = AppiumBy.id("link-motor-policy-chassis-number-screen-input");                                                                  
-    private final By iosNextButton = AppiumBy.accessibilityId("NEXT");
-    private final By iosBackButton = AppiumBy.accessibilityId("link-your-policy-header-left-button");
-    private final By iosChassisScreen = AppiumBy.id("link-motor-policy-chassis-number-screen-step-card");    
-    private final By iosVerifyandLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
+    private final By iosNextButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-cta");
+    private final By iosBackButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-back-button");
+    private final By iosChassisScreen = AppiumBy.id("link-motor-policy-chassis-number-screen-input");    
+    private final By iosVerifyandLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
 
     // ================================
     // ANDROID LOCATORS - MOTOR POLICY LINKED SCREEN
