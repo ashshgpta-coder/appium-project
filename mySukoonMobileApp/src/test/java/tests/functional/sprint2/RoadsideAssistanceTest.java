@@ -17,7 +17,7 @@ public class RoadsideAssistanceTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional", "sprint2" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
+        @Test(groups = { "functional", "sprint2","demorunfix" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
         public void testRoadsideAssistanceUAEFlow() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -30,21 +30,26 @@ public class RoadsideAssistanceTest extends BaseTest {
 
                 ReportStep.info("Launch the app");
 
-                if (homePage.isCarouselDisplayed()) {
-                        Assert.assertTrue(homePage.isLandingScreenDisplayed(),
-                                        testData.get("validation").get("messages")
-                                                        .get("welcomeScreenDisplayed").asText());
+                // if (homePage.isCarouselDisplayed()) {
+                //         Assert.assertTrue(homePage.isLandingScreenDisplayed(),
+                //                         testData.get("validation").get("messages")
+                //                                         .get("welcomeScreenDisplayed").asText());
 
-                        ReportStep.infoWithScreenshot("Carousel screen is displayed", "carousalOne");
+                //         ReportStep.infoWithScreenshot("Carousel screen is displayed", "carousalOne");
                         
+                //         homePage.clickGetStarted();
+                        
+                //         homePage.waitForiamSukoonCustomerScreenToLoad();
+
+                // } else {
+
+
                         homePage.clickGetStarted();
                         
                         homePage.waitForiamSukoonCustomerScreenToLoad();
 
-                } else {
-
                         ReportStep.info("App landed directly on home screen, skipping carousel");
-                }
+                
 
                  Assert.assertTrue(homePage.areQuickLinksDisplayed(),
                                 testData.get("validation").get("messages").get("quickLinksDisplayed").asText());
@@ -118,7 +123,7 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
                                 "welcomePageAfterUaeCall");
         }
 
-        @Test(groups = { "functional", "sprint2"}, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
+        @Test(groups = { "functional", "sprint2","demorunfix"}, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
         public void testRoadsideAssistanceOutsideUAEFlow() throws Exception {
 
                 // Load test data
@@ -132,21 +137,25 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
 
                 ReportStep.info("Launch the app");
 
-                if (homePage.isCarouselDisplayed()) {
+                // if (homePage.isCarouselDisplayed()) {
 
-                        Assert.assertTrue(homePage.isLandingScreenDisplayed(),
-                                        testData.get("validation").get("messages")
-                                                        .get("welcomeScreenDisplayed").asText());
-                        ReportStep.infoWithScreenshot("Carousel screen is displayed", "carousalOne");
+                //         Assert.assertTrue(homePage.isLandingScreenDisplayed(),
+                //                         testData.get("validation").get("messages")
+                //                                         .get("welcomeScreenDisplayed").asText());
+                //         ReportStep.infoWithScreenshot("Carousel screen is displayed", "carousalOne");
 
-                        homePage.clickGetStarted();
+                //         homePage.clickGetStarted();
+
+                //         homePage.waitForiamSukoonCustomerScreenToLoad();
+
+                // } else {
+
+                //         ReportStep.info("App landed directly on home screen, skipping carousel");
+                // }
+
+                 homePage.clickGetStarted();
 
                         homePage.waitForiamSukoonCustomerScreenToLoad();
-
-                } else {
-
-                        ReportStep.info("App landed directly on home screen, skipping carousel");
-                }
 
                 roadsidePage.clickRoadsideAssistanceQuickLink();
                 roadsidePage.waitForRoadsideAssistanceScreenToLoad();

@@ -293,6 +293,7 @@ public class HomePage extends BasePage {
         public String getLandingScreenTitle() {
                 return getText(androidScreenTitle, iosScreenTitle);
         }
+        
 
         public List<String> getExpectedQuickLinks(JsonNode testData) {
 

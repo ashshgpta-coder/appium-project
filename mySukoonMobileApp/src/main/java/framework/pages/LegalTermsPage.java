@@ -20,7 +20,6 @@ public class LegalTermsPage extends BasePage {
     // ANDROID LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By androidTermsModal = AppiumBy.accessibilityId("TODO_TERMS_MODAL");
     private final By androidModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
     private final By androidModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
     private final By androidAgreeButtonModal = AppiumBy.accessibilityId("TODO_AGREE_MODAL");
@@ -33,12 +32,11 @@ public class LegalTermsPage extends BasePage {
     // IOS LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By iosTermsModal = AppiumBy.accessibilityId("TODO_TERMS_MODAL");
     private final By iosModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
     private final By iosModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
     private final By iosAgreeButtonModal = AppiumBy.accessibilityId("TODO_AGREE_MODAL");
-    private final By iosReadFullTermsCTA = AppiumBy.accessibilityId("TODO_READ_FULL_TERMS");
-    private final By iosCloseButton = AppiumBy.accessibilityId("TODO_CLOSE_MODAL");
+    private final By iosReadFullTermsCTA = AppiumBy.accessibilityId("legal-terms-read-full-button");
+    private final By iosCloseButton = AppiumBy.accessibilityId("legal-terms-manager-bottom-sheet-close-button");
 
     // ================================
     // ANDROID LOCATORS - FULL TERMS SCREEN
@@ -55,10 +53,10 @@ public class LegalTermsPage extends BasePage {
     // ================================
 
     private final By iosFullTermsScreen = AppiumBy.accessibilityId("TODO_FULL_TERMS_SCREEN");
-    private final By iosBackArrow = AppiumBy.accessibilityId("TODO_BACK_ARROW");
-    private final By iosAgreeButtonFull = AppiumBy.accessibilityId("TODO_AGREE_FULL");
-    private final By iosFullTermsTitle = AppiumBy.accessibilityId("TODO_FULL_TERMS_TITLE");
-    private final By iosFullTermsBody = AppiumBy.accessibilityId("TODO_FULL_TERMS_BODY");
+    private final By iosBackArrow = AppiumBy.accessibilityId("legal-terms-of-use-header-left-button");
+    private final By iosAgreeButtonFull = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
+    private final By iosFullTermsTitle = AppiumBy.accessibilityId("legal-terms-of-use-header");
+    private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
 
     // ================================
     // ANDROID LOCATORS - LOADER & WEBVIEW
@@ -92,7 +90,7 @@ public class LegalTermsPage extends BasePage {
     private final By iosLinkPolicyTitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_TITLE");
     private final By iosTrafficCardField = AppiumBy.accessibilityId("TODO_TRAFFIC_CARD_FIELD");
     private final By iosChassisNumberField = AppiumBy.accessibilityId("TODO_CHASSIS_NUMBER_FIELD");
-    private final By iosNextButton = AppiumBy.accessibilityId("TODO_NEXT_BUTTON");
+    private final By iosNextButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-cta");
 
     // ================================
     // ANDROID LOCATORS - DASHBOARD
@@ -126,7 +124,6 @@ public class LegalTermsPage extends BasePage {
     private final By androidChasisField = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-input");
     private final By iosChasisLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
     private final By androidChasisLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
-    private final By iosTapTitle = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-subtitle");
     private final By androidPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
     private final By iosPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
 
@@ -174,7 +171,7 @@ public class LegalTermsPage extends BasePage {
     // ================================
 
     public void clickAgreeButtonModal() {
-        click(androidAgreeButtonModal, iosAgreeButtonModal);
+        click(androidAgreeButtonModal, iosAgree);
     }
 
     public void clickReadFullTermsCTA() {

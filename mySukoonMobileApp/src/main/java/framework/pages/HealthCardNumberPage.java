@@ -20,7 +20,6 @@ public class HealthCardNumberPage extends BasePage {
     // ANDROID LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By androidTermsModal = AppiumBy.accessibilityId("TODO_TERMS_MODAL");
     private final By androidModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
     private final By androidModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
     private final By androidAgreeButtonModal = AppiumBy.androidUIAutomator("new UiSelector().text(\"I AGREE\")");
@@ -33,7 +32,6 @@ public class HealthCardNumberPage extends BasePage {
     // IOS LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By iosTermsModal = AppiumBy.accessibilityId("TODO_TERMS_MODAL");
     private final By iosModalTitle = AppiumBy.accessibilityId("TERMS AND CONDITIONS AGREEMENT:");
     private final By iosModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
     private final By iosAgreeButtonModal = AppiumBy.accessibilityId("legal-terms-preview-agree-button");

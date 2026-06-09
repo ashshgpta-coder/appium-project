@@ -601,6 +601,9 @@
     }
   },
   "motorPolicy": {
+    "tcNumber":"67684695",
+    "chasisNumber":"LFKXMCABFKEOHSBYY",
+
     "termsModal": {
       "title": "Legal Terms of Use",
       "heading": "TERMS AND CONDITIONS AGREEMENT:",
