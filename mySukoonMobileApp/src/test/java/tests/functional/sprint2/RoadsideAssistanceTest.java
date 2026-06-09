@@ -17,7 +17,7 @@ public class RoadsideAssistanceTest extends BaseTest {
 
         private JsonNode testData;
 
-        @Test(groups = { "functional", "sprint2","demorunfix" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
+        @Test(groups = { "functional", "sprint2","demorun" }, description = "Req:268991 | AC1 & AC3 | Validate Roadside Assistance flow with UAE call options")
         public void testRoadsideAssistanceUAEFlow() throws Exception {
 
                 ObjectMapper mapper = new ObjectMapper();
@@ -123,7 +123,7 @@ ReportStep.info("AC1 : Tap on 'Roadside Assistance' and verify Two Contact Optio
                                 "welcomePageAfterUaeCall");
         }
 
-        @Test(groups = { "functional", "sprint2","demorunfix"}, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
+        @Test(groups = { "functional", "sprint2","demorun"}, description = "Req:268991 | AC4 & AC5 | Validate Roadside Assistance flow with Outside UAE call options")
         public void testRoadsideAssistanceOutsideUAEFlow() throws Exception {
 
                 // Load test data
