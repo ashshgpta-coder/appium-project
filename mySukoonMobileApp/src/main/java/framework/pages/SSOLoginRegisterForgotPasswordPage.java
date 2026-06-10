@@ -170,11 +170,11 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By iosBiometricCloseButton = AppiumBy.accessibilityId("bottom-sheet-modal-close-button");
 
     // Dashboard Bottom Navigation
-    private final By iosHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
-    private final By iosBuyNowTab = AppiumBy.accessibilityId("Buy Now, tab, 2 of 5");
-    private final By iosServicesTab = AppiumBy.accessibilityId("Services, tab, 3 of 5");
-    private final By iosClaimsTab = AppiumBy.accessibilityId("Claims, tab, 4 of 5");
-    private final By iosSOSTab = AppiumBy.accessibilityId("SOS, tab, 5 of 5");
+    private final By iosHomeTab = AppiumBy.accessibilityId("Home");
+    private final By iosBuyNowTab = AppiumBy.accessibilityId("Buy Now");
+    private final By iosServicesTab = AppiumBy.accessibilityId("Services");
+    private final By iosClaimsTab = AppiumBy.accessibilityId("Claims");
+    private final By iosSOSTab = AppiumBy.accessibilityId("SOS");
 
     // ================================
     // SIGN IN SCREEN - VALIDATIONS

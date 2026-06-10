@@ -33,6 +33,15 @@ public final class AuthFlow {
                 waitForDashboardToLoad);
     }
 
+    public static void loginAndReachDashboard(String email, Runnable waitForDashboardToLoad) {
+        Map<String, Object> ssoData = getSsoData();
+
+        loginAndReachDashboard(
+                email,
+                (String) ssoData.get("defaultPassword"),
+                waitForDashboardToLoad);
+    }
+
     public static void loginAndReachDashboard(
             String email,
             String password,
@@ -71,5 +80,22 @@ public final class AuthFlow {
     @SuppressWarnings("unchecked")
     private static Map<String, Object> getSsoData() {
         return (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+    }
+
+    public static String resolveRegisteredEmail(Map<String, Object> ssoData, String registeredEmailKey) {
+        if (registeredEmailKey != null && !registeredEmailKey.trim().isEmpty()) {
+
+            String selectedKey = registeredEmailKey.trim();
+            Object selectedEmail = ssoData.get(selectedKey);
+
+            if (selectedEmail == null || selectedEmail.toString().trim().isEmpty()) {
+                throw new IllegalArgumentException(
+                        "No email found in sukoon-content.json for registeredEmailKey='" + selectedKey + "'");
+            }
+
+            return selectedEmail.toString().trim();
+        }
+
+        return (String) ssoData.get("registeredEmail");
     }
 }

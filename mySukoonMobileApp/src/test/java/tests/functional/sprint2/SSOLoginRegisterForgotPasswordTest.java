@@ -86,7 +86,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 ReportStep.info("Registration flow completed successfully");
         }
 
-        @Test(groups = { "functional", "sprint2",
+        @Test(groups = { "functional", "sprint2","policy",
                         "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
         public void testSignInWithEmailPasswordFlow() {
 

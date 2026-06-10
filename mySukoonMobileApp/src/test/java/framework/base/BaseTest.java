@@ -85,13 +85,15 @@ public class BaseTest {
         // Build readable session name
         // --------------------------------------------
 
-        /*String testName =
-                env + "_"
-                        + className
-                        + "."
-                        + readableName
-                        + "_"
-                        + device;*/
+        /*
+         * String testName =
+         * env + "_"
+         * + className
+         * + "."
+         * + readableName
+         * + "_"
+         * + device;
+         */
 
         String testName = TestNameBuilder.build(method);
 
@@ -147,7 +149,8 @@ public class BaseTest {
                 logger.info("Status : {}", status);
                 logger.info("Reason : {}", safeReason);
 
-                String executorCommand = String.format("browserstack_executor: " + "{\"action\":\"setSessionStatus\"," + "\"arguments\":{" + "\"status\":\"%s\"," + "\"reason\":\"%s\"" + "}}", status, safeReason);
+                String executorCommand = String.format("browserstack_executor: " + "{\"action\":\"setSessionStatus\","
+                        + "\"arguments\":{" + "\"status\":\"%s\"," + "\"reason\":\"%s\"" + "}}", status, safeReason);
 
                 logger.debug("BrowserStack Executor Command : {}", executorCommand);
 
@@ -374,9 +377,9 @@ public class BaseTest {
         return pageFactory.apply(getDriver());
     }
 
-// ============================================
-// PLATFORM SKIP HELPERS
-// ============================================
+    // ============================================
+    // PLATFORM SKIP HELPERS
+    // ============================================
 
     protected void skipOnIos() {
 
