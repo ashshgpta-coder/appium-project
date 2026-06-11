@@ -4,15 +4,25 @@ import data.DataLoader;
 import framework.base.BaseTest;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
+import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
 import framework.pages.LegalTermsPage;
 import framework.reports.ReportStep;
+import framework.utils.DataReader;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.Map;
 
 public class LegalTermsTest extends BaseTest {
+
+         @Override
+    protected void prepareTestMedia() {
+        // Prepare media used by the upload flows.
+        MediaPreparer.prepareFile(
+        DataReader.get("data/healthPdf.json", "selfMulkiya.file"));
+    }
 
     private LegalTermsPage legalTermsPage;
     private HealthCardNumberPage healthCardNumberPage;
@@ -178,6 +188,50 @@ public class LegalTermsTest extends BaseTest {
         legalTermsPage.clickChassisfield();
 
         legalTermsPage.enterChasisNumber(chassisNumber);
+        legalTermsPage.clickVerifyandLinkButton();
+
+        if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
+            legalTermsPage.isErrorScreenDisplayed();
+            ReportStep.infoWithScreenshot("Policy Not Linked screen displayed successfully",
+                    "LinkPolicyScreen");
+        } else {
+            legalTermsPage.isViewPolicyButtonDisplayed();
+            legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+            ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
+                    "LinkPolicyScreen");
+        }
+    }
+
+
+    @Test(groups = {"functionalE", "sprint2", "policyE", "motorpolicyUpload"},
+            description = "Link Motor Policy (File Upload) - Full flow end to end")
+    public void linkMotorFlowUploadingFile() {
+        legalTermsPage = createPage(LegalTermsPage::new);
+        healthCardNumberPage = createPage(HealthCardNumberPage::new);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+
+
+        String registeredEmail = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? AuthFlow.resolveRegisteredEmail(ssoData, "iosauto3")
+                : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto4");
+
+        // Open the journey and accept the modal.
+        ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+        PolicyJourneyFlow.loginAndAssertDashboard(
+                registeredEmail,
+                legalTermsPage::waitForDashboardToLoad,
+                legalTermsPage::isDashboardDisplayed,
+                legalTermsPage::isAddMotorPolicyButtonDisplayed,
+                "Add Motor Policy CTA should be displayed on dashboard");
+        PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
+
+        Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
+                "Link Your Motor Policy title should be displayed");
+
+
+        legalTermsPage.clickLinkPolicy();
         legalTermsPage.clickVerifyandLinkButton();
 
         if (legalTermsPage.isPolicyNotLinkedDisplayed()) {

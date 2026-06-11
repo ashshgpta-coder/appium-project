@@ -56,15 +56,14 @@ public class GoSaverPolicyPage extends BasePage {
     // GO SAVER POLICY SCREEN
     // ================================
 
-
     private final By androidPlanNumberField = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"link-go-saver-form-plan-number\")"); //id- link-go-saver-form-plan-number
     private final By iosPlanNumberField = AppiumBy.accessibilityId("link-go-saver-form-plan-number");
     private final By androidDateOfBirthField = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"link-go-saver-form-dob\")"); //id - link-go-saver-form-dob.  // email- new UiSelector().resourceId("link-go-saver-form-email")
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("link-go-saver-form-dob"); // email - link-go-saver-form-email
-    private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
-    private final By iosVerifyAndLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
+    private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("VERIFY & LINK POLICY"); //ui - new UiSelector().resourceId("go-saver-template-cta-button")
+    private final By iosVerifyAndLinkButton = AppiumBy.iOSClassChain("go-saver-template-cta-button"); //chain- go-saver-template-cta-button
     private final By androidBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"go-saver-template-header-left-button\")");// id - go-saver-template-header-left-button
     private final By iosBackButton = AppiumBy.accessibilityId("go-saver-template-header-left-button"); // ios class - **/XCUIElementTypeButton[`name == "go-saver-template-header-left-button"`]
 
@@ -182,8 +181,6 @@ public class GoSaverPolicyPage extends BasePage {
     // ================================
     // GO SAVER POLICY SCREEN
     // ================================
-
-
 
     public boolean isPlanNumberFieldDisplayed() {
         return isDisplayed(androidPlanNumberField, iosPlanNumberField);

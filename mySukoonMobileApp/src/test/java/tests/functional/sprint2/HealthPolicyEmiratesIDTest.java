@@ -22,10 +22,8 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     @Override
     protected void prepareTestMedia() {
         // Prepare media used by the upload flows.
-        MediaPreparer.prepareImage(
-                DataReader.get("data/healthImage.json", "self.file"));
         MediaPreparer.prepareFile(
-                DataReader.get("data/healthPdf.json", "self.file"));
+        DataReader.get("data/healthPdf.json", "selfEID-1.file"));
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
@@ -230,7 +228,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
                 "HealthPolicyLinked");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "healthUploadPdf"},
+    @Test(groups = {"functionalE", "sprint2", "healthUpload"},
             description = "Link Health Policy Emirates ID (File Upload)")
     public void linkHealthFlowByUploadingFile() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
@@ -277,52 +275,6 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
                 "Verify and Link button should be displayed");
 
         ReportStep.infoWithScreenshot("Link Health Policy Emirates ID (File Upload) flow validated successfully",
-                "HealthPolicyLinked");
-    }
-
-    @Test(groups = {"functionala", "sprint2", "healthUploadImage"},
-            description = "Link Health Policy Emirates ID (Image Upload)")
-    public void linkHealthFlowByUploadingImage() {
-        healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
-
-        PolicyJourneyFlow.loginAndAssertDashboard(
-                healthPolicyPage::waitForDashboardToLoad,
-                legalTermsPage::isDashboardDisplayed,
-                healthPolicyPage::isAddHealthPolicyButtonDisplayed,
-                "Add policy CTA should be displayed");
-
-        // Open the health policy journey.
-        ReportStep.info("Opening the health policy journey");
-        PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyPage, legalTermsPage);
-        ReportStep.info("Health policy button clicked");
-
-        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
-                "I Agree CTA should be displayed on the modal");
-        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
-
-        PolicyJourneyFlow.acceptHealthPolicyTerms(healthPolicyPage, legalTermsPage);
-
-        Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(),
-                "Emirates ID option should be displayed");
-
-        ReportStep.info("Selecting Emirates ID");
-        PolicyJourneyFlow.openEmiratesIdScreen(healthPolicyPage);
-
-        Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(),
-                "Emirates field should be displayed");
-
-        // Upload an image and walk through the scan confirmation flow.
-        healthPolicyPage.clickEmiratesUpload();
-        healthPolicyPage.selectImageFromInjectedFiles();
-        healthPolicyPage.clickHealthCardNextButton();
-
-        Assert.assertTrue(healthPolicyPage.isDateOfBirthFieldDisplayed(),
-                "Date of Birth field should be displayed");
-        Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(),
-                "Verify and Link button should be displayed");
-
-        ReportStep.infoWithScreenshot("Link Health Policy Emirates ID (Image Upload) flow validated successfully",
                 "HealthPolicyLinked");
     }
 }

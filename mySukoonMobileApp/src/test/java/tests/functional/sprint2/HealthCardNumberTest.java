@@ -4,17 +4,27 @@ import data.DataLoader;
 import framework.base.BaseTest;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
+import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.LegalTermsPage;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.reports.ReportStep;
+import framework.utils.DataReader;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.Map;
 
 public class HealthCardNumberTest extends BaseTest {
+
+         @Override
+    protected void prepareTestMedia() {
+        // Prepare media used by the upload flows.
+        MediaPreparer.prepareFile(
+        DataReader.get("data/healthPdf.json", "selfHC-1.file"));
+    }
 
     private HealthCardNumberPage healthCardNumberPage;
     private LegalTermsPage legalTermsPage;

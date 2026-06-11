@@ -1,16 +1,34 @@
 {
-  "self": {
+  "selfDummy": {
     "policyNumber": "HLT001",
     "file": "documents/test.pdf"
   },
- 
   "selfPlusOneDependent": {
     "policyNumber": "HLT002",
     "file": "documents/health-self-plus-one-dependent.pdf"
   },
- 
   "selfPlusTwoDependents": {
     "policyNumber": "HLT003",
     "file": "documents/health-self-plus-two-dependents.pdf"
+  },
+   "selfEID-1": {
+    "policyNumber": "HLT002",
+    "file": "documents/E-ID67.pdf"
+  },
+  "selfEID-2": {
+    "policyNumber": "HLT003",
+    "file": "documents/EID-646.pdf"
+  },
+  "selfHC-1": {
+    "policyNumber": "HLT002",
+    "file": "documents/HC-8458855.pdf"
+  },
+  "selfHC-2": {
+    "policyNumber": "HLT003",
+    "file": "documents/HC-11210233.pdf"
+  },
+   "selfMulkiya": {
+    "policyNumber": "HLT002",
+    "file": "documents/Mulikiya.pdf"
   }
 }

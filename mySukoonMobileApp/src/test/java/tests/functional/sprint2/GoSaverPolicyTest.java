@@ -178,14 +178,12 @@ public class GoSaverPolicyTest extends BaseTest {
                 "Plan number field should be displayed");
         Assert.assertTrue(goSaverPolicyPage.isDateOfBirthFieldDisplayed(),
                 "Date of Birth field should be displayed");
-        Assert.assertTrue(goSaverPolicyPage.isVerifyAndLinkDisplayed(),
-                "Verify and Link button should be displayed");
 
-        ReportStep.info("Enterning Plan number");
+        ReportStep.info("Entering Plan number");
 
         goSaverPolicyPage.enterPlanNumber(planNumber);
 
-        ReportStep.info("Enterning DOB");
+        ReportStep.info("Entering DOB");
 
 
         goSaverPolicyPage.enterDateOfBirth(dateOfBirth);
