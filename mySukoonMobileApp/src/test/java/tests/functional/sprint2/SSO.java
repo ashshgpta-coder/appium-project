@@ -11,7 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import java.util.Map;
 
-public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
+public class SSO extends BaseTest {
 
         private SSOLoginRegisterForgotPasswordPage ssoPage;
 

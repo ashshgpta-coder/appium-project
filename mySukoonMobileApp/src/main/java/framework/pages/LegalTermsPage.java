@@ -5,6 +5,9 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class LegalTermsPage extends BasePage {
 
     public LegalTermsPage(AppiumDriver driver) {
@@ -308,12 +311,64 @@ public class LegalTermsPage extends BasePage {
         click(androidNextButton, iosNextButton);
     }
 
-        public void clickBackButton() {
+    public void clickBackButton() {
         click(androidBackButton, iosBackButton);
     }
 
      public void clickVerifyandLinkButton() {
         click(androidVerifyandLinkButton, iosVerifyandLinkButton);
+    }
+
+    // Backward-compatible aliases used by merged test flows.
+    public boolean isLinkPolicyScreenLoaded() {
+        return isLinkPolicyTitleDisplayed();
+    }
+
+    public void clickBackPolicyScreen() {
+        clickBackButton();
+    }
+
+    public boolean isWelcomeButtonDisplayed() {
+        return isAddMotorPolicyButtonDisplayed();
+    }
+
+    public void clickFullTcAgree() {
+        clickAgreeButtonFull();
+    }
+
+    public void enterMotorTC(String trafficCard) {
+        enterTrafficCardNumber(trafficCard);
+    }
+
+    public void clicknextButtonLinkPolicy() {
+        clickNextButton();
+    }
+
+    public void enterChasis(String chasisNumber) {
+        enterChasisNumber(chasisNumber);
+    }
+
+    public void clicknextButtonLinkPolicyChasis() {
+        clickVerifyandLinkButton();
+    }
+
+    public boolean isPolicyLinked() {
+        return isPolicyLinkedScreenDisplayed();
+    }
+
+    public void scrollToText(String text) {
+        super.scrollToText(text);
+    }
+
+    public void scrollToBottomIOS() {
+        try {
+            Map<String, Object> params = new HashMap<>();
+            params.put("direction", "up");
+            params.put("velocity", 1200);
+            driver.executeScript("mobile: swipe", params);
+        } catch (Exception e) {
+            System.out.println("Unable to scroll to bottom on iOS");
+        }
     }
 
     // ================================

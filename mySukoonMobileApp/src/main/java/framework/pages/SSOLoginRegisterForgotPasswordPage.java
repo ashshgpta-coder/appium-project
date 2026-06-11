@@ -13,6 +13,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
+
+import com.aventstack.extentreports.util.Assert;
+
 import java.time.Duration;
 
 public class SSOLoginRegisterForgotPasswordPage extends BasePage {
@@ -235,8 +238,12 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
+            //staticWait(4);
+            
 
             WebElement emailField = waitUtils.waitForVisibility(iosEmailField);
+          
+            
 
             tap(iosEmailField);
 
@@ -257,6 +264,11 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
             emailField.clear();
             emailField.sendKeys(email);
         }
+    }
+
+    private Object EmailElementsDisplayed() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'EmailElementsDisplayed'");
     }
 
     public void enterPassword(String password) {
@@ -290,6 +302,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     public void tap(By locator) {
+         staticWait(4);
 
         WebElement element = driver.findElement(locator);
 
@@ -602,4 +615,40 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     public boolean isSOSTabDisplayed() {
         return isDisplayed(androidSOSTab, iosSOSTab);
     }
+
+     public boolean isSignInDisplayed() {
+        return (isDisplayed(androidEmailField, iosEmailField) && isDisplayed(androidPasswordField, iosPasswordField)) ;
+    }
+
+    // ================================
+    // WAIT HELPERS
+    // ================================
+
+    // public void waitForSignInScreenToLoad() {
+    // staticWait(6);
+    // }
+
+    // public void waitForRegisterScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForForgotPasswordScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForBiometricScreenToLoad() {
+    // staticWait(6);
+    // }
+
+    // public void waitForDashboardToLoad() {
+    // staticWait(4);
+    // }
+
+    // public void waitForOTPField() {
+    // staticWait(2);
+    // }
+
+    // public void waitForRegistration() {
+    // staticWait(6);
+    // }
 }

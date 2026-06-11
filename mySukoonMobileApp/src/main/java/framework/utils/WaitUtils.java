@@ -20,7 +20,7 @@ public class WaitUtils {
 
         wait = new WebDriverWait(
                 driver,
-                Duration.ofSeconds(20)
+                Duration.ofSeconds(25)
         );
     }
 

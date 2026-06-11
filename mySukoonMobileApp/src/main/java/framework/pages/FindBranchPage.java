@@ -123,6 +123,10 @@ public class FindBranchPage extends BasePage {
 
     private final By callButtonAndroid=AppiumBy.iOSNsPredicateString("name CONTAINS 'branch-card-' AND name ENDSWITH '-actions-contact-button'");
 
+    private final By iosHealthQuickLink = AppiumBy.accessibilityId("quick-footer-card-medical-emergency");
+
+    private final By androidHealthQuickLink=AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-medical-emergency\")");
+
     // ================================
     // NAVIGATION ACTIONS
     // ================================
@@ -132,6 +136,9 @@ public class FindBranchPage extends BasePage {
      */
     public void clickFindBranchQuickLink() {
         click(androidFindBranchQuickLink, iosFindBranchQuickLink);
+    }
+    public void clickMedicalQuickLink() {
+        click(androidHealthQuickLink, iosHealthQuickLink);
     }
 
     /**

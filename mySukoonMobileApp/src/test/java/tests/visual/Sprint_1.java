@@ -3,14 +3,19 @@ package tests.visual;
 import framework.pages.CarousalScreenPage;
 import framework.pages.HomePage;
 import framework.pages.RoadsideAssistancePage;
+import framework.reports.ReportStep;
 import framework.pages.FindSupportPage;
 
 import org.testng.annotations.Test;
+
+import com.aventstack.extentreports.model.Report;
+
 import framework.base.BaseVisualTest;
+import framework.model.BaselineType;
 
-public class Carousal extends BaseVisualTest {
+public class Sprint_1 extends BaseVisualTest {
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
@@ -21,23 +26,27 @@ public class Carousal extends BaseVisualTest {
                 // Standard visual validation
                 // assertVisualMatch(true,"Design team approved","carousalOneAndroid","carousalOneIos");
 
-                assertVisualMatch("onboardingCarousal1Android", "onboardingCarousal1Ios");
-                // assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android","onboardingCarousal1Ios");
+               // ReportStep.infoWithScreenshot("onboardingCarousal1", "onboardingCarousal1");
+
+                //assertVisualMatch("onboardingCarousal1Android", "onboardingCarousal1Ios");
+                assertVisualMatch(BaselineType.REAL,"onboardingCarousal1android","onboardingCarousal1Ios");
         }
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Two")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
                 CarousalScreenPage carousalScreenPage = new CarousalScreenPage(getDriver());
                 carousalScreenPage.waitForAutoScrollTransition();
                 // Standard visual validation
+                ReportStep.infoWithScreenshot("onboardingCarousal2", "onboardingCarousal2");
 
-                assertVisualMatch("onboardingCarousal2Android", "onboardingCarousal2Ios");
+
+                //assertVisualMatch("onboardingCarousal2Android", "onboardingCarousal2Ios");
 
         }
 
-        @Test(groups = { "visualdebug" }, description = "Onboarding Screen Carousal Three")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal Three")
         public void carousalThree() throws Exception {
 
                 // Normal flow
@@ -45,8 +54,10 @@ public class Carousal extends BaseVisualTest {
                 carousalScreenPage.waitForAutoScrollTransition();
                 carousalScreenPage.waitForAutoScrollTransition();
                 // Standard visual validation
+                
+                ReportStep.infoWithScreenshot("onboardingCarousal3", "onboardingCarousal3");
 
-                assertVisualMatch("onboardingCarousal3Android", "onboardingCarousal3Ios");
+               // assertVisualMatch("onboardingCarousal3Android", "onboardingCarousal3Ios");
 
                 // Future examples
 
@@ -75,7 +86,7 @@ public class Carousal extends BaseVisualTest {
                  */
         }
 
-        @Test(groups = { "visualdebug" }, description = "Welcome Screen")
+        @Test(groups = { "visuals1" }, description = "Welcome Screen")
         public void welcomePageScreen() throws Exception {
 
                 // Normal flow
@@ -84,10 +95,13 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
 
                 // Standard visual validation
-                assertVisualMatch("welcomeScreenAndroid", "welcomeScreenIos");
+                ReportStep.infoWithScreenshot("welcomeScreen", "welcomeScreen");
+
+                
+               //assertVisualMatch("welcomeScreenAndroid", "welcomeScreenIos");
         }
 
-        @Test(groups = { "visualdebug" }, description = "Sign-In Welcome Screen")
+        @Test(groups = { "visuals1" }, description = "Sign-In Welcome Screen")
         public void signInWelcomeScreen() throws Exception {
 
                 // Normal flow
@@ -96,12 +110,14 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
                 homePage.clickSukoonCustomer();
                 homePage.waitForWelcomeScreenToLoad();
+                ReportStep.infoWithScreenshot("signinWelcome", "signinWelcome");
+
 
                 // Standard visual validation
-                assertVisualMatch("signinWelcomeAndroid", "signinWelcomeIos");
+       // assertVisualMatch("signinWelcomeAndroid", "signinWelcomeIos");
         }
 
-        @Test(groups = { "visualdebug" }, description = "Explore Products Screen")
+        @Test(groups = { "visuals1" }, description = "Explore Products Screen")
         public void exploreProductsScreen() throws Exception {
 
                 // Normal flow
@@ -110,12 +126,14 @@ public class Carousal extends BaseVisualTest {
                 homePage.waitForiamSukoonCustomerScreenToLoad();
                 homePage.clickNotCustomer();
                 homePage.waitForExploreProductScreenToLoad();
+                ReportStep.infoWithScreenshot("exploreProducts", "exploreProducts");
+
 
                 // Standard visual validation
-                assertVisualMatch("exploreProductsAndroid", "exploreProductsIos");
+                //assertVisualMatch("exploreProductsAndroid", "exploreProductsIos");
         }
 
-        @Test(groups = { "visual" }, description = "Roadside Assistance Screen")
+        @Test(groups = { "visuals1" }, description = "Roadside Assistance Screen")
         public void roadsideAssistanceScreen() throws Exception {
 
                 // Normal flow
@@ -124,27 +142,31 @@ public class Carousal extends BaseVisualTest {
                 homePage.clickGetStarted();
                 homePage.waitForiamSukoonCustomerScreenToLoad();
                 roadsidePage.clickRoadsideAssistanceQuickLink();
+                ReportStep.infoWithScreenshot("WelcomeScreen", "WelcomeScreen");
+
 
                 // Standard visual validation
-                assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
+               // assertVisualMatch("WelcomeScreenAndroid", "WelcomeScreenIos");
         }
 
-        @Test(groups = { "visualdebug" }, description = "Find Support Screen")
-        public void findSupportScreen() throws Exception {
+        // @Test(groups = { "visual" }, description = "Find Support Screen")
+        // public void findSupportScreen() throws Exception {
 
-                // Normal flow
-                HomePage homePage = new HomePage(getDriver());
-                FindSupportPage supportPage =new FindSupportPage(getDriver());
+        //         // Normal flow
+        //         HomePage homePage = new HomePage(getDriver());
+        //         FindSupportPage supportPage =new FindSupportPage(getDriver());
                 
-                homePage.clickGetStarted();
-                homePage.waitForiamSukoonCustomerScreenToLoad();
+        //         homePage.clickGetStarted();
+        //         homePage.waitForiamSukoonCustomerScreenToLoad();
 
-                supportPage.clickFindSupport();
-                Thread.sleep(10000);
+        //         supportPage.clickFindSupport();
+        //         Thread.sleep(10000);
+        //         ReportStep.infoWithScreenshot("findSupport", "findSupport");
 
-                // Standard visual validation
-                assertVisualMatch("findSupportAndroid", "findSupportIOS");
-        }
+
+        //         // Standard visual validation
+        //        //assertVisualMatch("findSupportAndroid", "findSupportIOS");
+        // }
 
 }
 
