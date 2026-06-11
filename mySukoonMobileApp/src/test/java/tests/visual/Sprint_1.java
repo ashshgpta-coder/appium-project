@@ -11,10 +11,11 @@ import org.testng.annotations.Test;
 import com.aventstack.extentreports.model.Report;
 
 import framework.base.BaseVisualTest;
+import framework.model.BaselineType;
 
 public class Sprint_1 extends BaseVisualTest {
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
@@ -25,13 +26,13 @@ public class Sprint_1 extends BaseVisualTest {
                 // Standard visual validation
                 // assertVisualMatch(true,"Design team approved","carousalOneAndroid","carousalOneIos");
 
-                ReportStep.infoWithScreenshot("onboardingCarousal1", "onboardingCarousal1");
+               // ReportStep.infoWithScreenshot("onboardingCarousal1", "onboardingCarousal1");
 
                 //assertVisualMatch("onboardingCarousal1Android", "onboardingCarousal1Ios");
-                // assertVisualMatch(BaselineType.REAL,"onboardingCarousal1Android","onboardingCarousal1Ios");
+                assertVisualMatch(BaselineType.REAL,"onboardingCarousal1android","onboardingCarousal1Ios");
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Two")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal Two")
         public void carousalTwo() throws Exception {
 
                 // Normal flow
@@ -45,7 +46,7 @@ public class Sprint_1 extends BaseVisualTest {
 
         }
 
-        @Test(groups = { "visual" }, description = "Onboarding Screen Carousal Three")
+        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal Three")
         public void carousalThree() throws Exception {
 
                 // Normal flow
@@ -85,7 +86,7 @@ public class Sprint_1 extends BaseVisualTest {
                  */
         }
 
-        @Test(groups = { "visual" }, description = "Welcome Screen")
+        @Test(groups = { "visuals1" }, description = "Welcome Screen")
         public void welcomePageScreen() throws Exception {
 
                 // Normal flow
@@ -100,7 +101,7 @@ public class Sprint_1 extends BaseVisualTest {
                //assertVisualMatch("welcomeScreenAndroid", "welcomeScreenIos");
         }
 
-        @Test(groups = { "visual" }, description = "Sign-In Welcome Screen")
+        @Test(groups = { "visuals1" }, description = "Sign-In Welcome Screen")
         public void signInWelcomeScreen() throws Exception {
 
                 // Normal flow
@@ -116,7 +117,7 @@ public class Sprint_1 extends BaseVisualTest {
        // assertVisualMatch("signinWelcomeAndroid", "signinWelcomeIos");
         }
 
-        @Test(groups = { "visual" }, description = "Explore Products Screen")
+        @Test(groups = { "visuals1" }, description = "Explore Products Screen")
         public void exploreProductsScreen() throws Exception {
 
                 // Normal flow
@@ -132,7 +133,7 @@ public class Sprint_1 extends BaseVisualTest {
                 //assertVisualMatch("exploreProductsAndroid", "exploreProductsIos");
         }
 
-        @Test(groups = { "visual" }, description = "Roadside Assistance Screen")
+        @Test(groups = { "visuals1" }, description = "Roadside Assistance Screen")
         public void roadsideAssistanceScreen() throws Exception {
 
                 // Normal flow
