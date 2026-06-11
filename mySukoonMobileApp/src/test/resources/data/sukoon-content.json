@@ -510,6 +510,12 @@
     "androidHealthCardNumber": "20125673",
     "androidDateOfBirth": "24/02/1982"
   },
+  "GoSaver": {
+      "iosPlanNumber": "GS0011236",
+      "androidPlanNumber": "GS0011294",
+      "iosDOB": "01-01-1980",
+      "androidDOB": "01-01-1980"
+    },
   "biometricBottomSheet": {
     "biometricNotEnabledHeading": "BIOMETRICS NOT ENABLED",
     "biometricNotEnabledBodyText": "Turn on biometric authentication in your phone settings for quick and secure access",

@@ -49,7 +49,7 @@ public class HealthCardNumberPage extends BasePage {
     // LINK YOUR POLICY SCREEN
     // ================================
 
-    private final By androidHealthCardNumberOption = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-card-option\")"); // //Health Card Number. Use your insurance health card number.  
+    private final By androidHealthCardNumberOption = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-card-option\")"); // //Health Card Number. Use your insurance health card number.
     private final By iosHealthCardNumberOption = AppiumBy.accessibilityId("health-card-option");
 
     // ================================

@@ -42,7 +42,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By androidHamburger = AppiumBy.accessibilityId("Show roots"); //UI - new UiSelector().description("Show roots")
     private final By androidDownloadsFolder = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.LinearLayout\").instance(20)"); //xpath - //android.widget.ListView[@resource-id="com.google.android.documentsui:id/roots_list"]/android.widget.LinearLayout[4]
     private final By androidSelectFile = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.RelativeLayout\").instance(0)");
-    
+
 
 
     private final By androidCameraUpload = AppiumBy.accessibilityId("Camera. Take a new photo"); // UI -  new UiSelector().resourceId("EmiratesIdScreen-document-picker-option-camera")
@@ -61,7 +61,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By iosKeepScan = AppiumBy.accessibilityId("Keep");
     private final By iosSaveScan = AppiumBy.accessibilityId("Save, 1 scan");
 
-    
+
     private final By iosFileBrowse = AppiumBy.accessibilityId("Browse");
     private final By iosFileChrome = AppiumBy.accessibilityId("Chrome");
     private final By iosFileInjected = AppiumBy.accessibilityId("Injected\\ Files");
