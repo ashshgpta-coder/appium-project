@@ -1,0 +1,16 @@
+{
+  "self": {
+    "policyNumber": "HLT001",
+    "file": "documents/test.pdf"
+  },
+ 
+  "selfPlusOneDependent": {
+    "policyNumber": "HLT002",
+    "file": "documents/health-self-plus-one-dependent.pdf"
+  },
+ 
+  "selfPlusTwoDependents": {
+    "policyNumber": "HLT003",
+    "file": "documents/health-self-plus-two-dependents.pdf"
+  }
+}

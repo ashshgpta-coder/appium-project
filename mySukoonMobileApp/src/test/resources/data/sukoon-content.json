@@ -422,9 +422,11 @@
     }
   },
   "sso": {
-    "defaultPassword": "Test@123",
-    "registeredEmail": "sukone@yopmail.com",
+    "defaultPassword": "test@123",
+    "registeredEmail": "dummy1@yopmail.com",
     "UAEMobileNumber": "501234567",
+    "trafficCardNumber": "41113594",
+    "chassisNumber": "FFBAHLMKITTTVTUEE",
     "signIn": {
       "heading": "Login",
       "emailPlaceholder": "Email Address",
@@ -479,6 +481,27 @@
       "dashboardDisplayed": "Dashboard should be displayed with all tabs",
       "biometricScreenDisplayed": "Biometric screen should be displayed"
     }
+  },
+  "healthPolicy": {
+    "linkPolicyScreenTitle": "Link Health Policy",
+    "linkYourPolicyTitle": "LINK YOUR POLICY",
+    "emiratesIdOption": "784199310692142",
+    "healthCardOption": "Health Card Number",
+    "emiratesIdScreenTitle": "EMIRATES ID NUMBER",
+    "healthCardScreenTitle": "HEALTH CARD NUMBER",
+    "healthCardFieldLabel": "Health Card Number*",
+    "dateOfBirthLabel": "03/03/1993",
+    "verifyingTitle": "Verifying your details...",
+    "verifyingBody": "This may take a few seconds",
+    "policyLinkedTitle": "POLICY LINKED SUCCESSFULLY",
+    "policyLinkedText": "View your coverage, track renewals, and file claims anytime from the app",
+    "viewPolicyButton": "View Policy Details",
+    "backToHomeButton": "Back to Home",
+    "policyNotLinkedTitle": "POLICY NOT LINKED",
+    "policyNotLinkedText": "Please enter valid Emirates ID or Health Card Number",
+    "tryAgainButton": "TRY Again",
+    "healthCardNumber": "3457987",
+    "dateOfBirth": "14/10/2025"
   },
   "biometricBottomSheet": {
     "biometricNotEnabledHeading": "BIOMETRICS NOT ENABLED",

@@ -44,10 +44,15 @@ public class HomePage extends BasePage {
         private By androidNotCustomerButtontext = AppiumBy
                         .xpath("//android.widget.TextView[@text='I AM NOT YET A CUSTOMER']");
 
-        private By androidQuickLink1 = AppiumBy.accessibilityId("Roadside\nAssistance");
-        private By androidQuickLink2 = AppiumBy.accessibilityId("Medical\nEmergency");
-        private By androidQuickLink3 = AppiumBy.accessibilityId("Find\nsupport");
-        private By androidQuickLink4 = AppiumBy.accessibilityId("Find a\nbranch");
+        // private By androidQuickLink1 = AppiumBy.accessibilityId("Roadside\nAssistance");
+        // private By androidQuickLink2 = AppiumBy.accessibilityId("Medical\nEmergency");
+        // private By androidQuickLink3 = AppiumBy.accessibilityId("Find\nsupport");
+        // private By androidQuickLink4 = AppiumBy.accessibilityId("Find a\nbranch");
+
+        private By androidQuickLink1 = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-roadside-assistance\")");
+        private By androidQuickLink2 = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-medical-emergency\")");
+        private By androidQuickLink3 = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-find-support\")");
+        private By androidQuickLink4 = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-find-branch\")");
 
         private final By backButtonAndroid = AppiumBy.accessibilityId("Go back");
 

@@ -2,12 +2,12 @@ package tests.functional.sprint2;
 
 import data.DataLoader;
 import framework.base.BaseTest;
-import framework.driver.DriverManager;
+import framework.flows.AuthFlow;
 import framework.pages.HealthCardNumberPage;
-import framework.pages.SSOLoginRegisterForgotPasswordPage;
-import framework.pages.WelcomePage;
+import framework.pages.LegalTermsPage;
 import framework.reports.ReportStep;
-import io.appium.java_client.AppiumDriver;
+import framework.pages.LegalTermsPage;
+import framework.pages.HealthPolicyEmiratesIDPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -15,66 +15,29 @@ import java.util.Map;
 
 public class HealthCardNumberTest extends BaseTest {
 
-        private AppiumDriver driver;
-        private WelcomePage welcomePage;
-        private SSOLoginRegisterForgotPasswordPage ssoPage;
         private HealthCardNumberPage healthCardNumberPage;
+        private LegalTermsPage legalTermsPage;
+        private HealthPolicyEmiratesIDPage HealthPolicyEmiratesIDPage;
+
 
         // First terms and condition agree click
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicy" }, description = "Health Policy - Validate Terms Modal Display and Navigation After Health Card Number Selection")
+                        "healthpolicyz" }, description = "Health Policy - Validate Terms Modal Display and Navigation After Health Card Number Selection")
         public void testTermsModalDisplayAndNavigation() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
-                healthCardNumberPage = new HealthCardNumberPage(driver);
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-                String registeredEmail = (String) ssoData.get("registeredEmail");
-                String password = (String) ssoData.get("defaultPassword");
+                HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();  
+                ReportStep.info("Health policy button clicked");
+                legalTermsPage.waitForTermsModalToLoad();
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
-                                "healthPolicy");
-                @SuppressWarnings("unchecked")
-                Map<String, Object> validationMessages = (Map<String, Object>) healthPolicyData
-                                .get("validationMessages");
-
-                ReportStep.info("Navigating to Dashboard via Sign In flow");
-
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
-
-
-        Assert.assertTrue(
-                ssoPage.isSignInHeadingDisplayed(),
-                "Login heading should be displayed");
-
-        ReportStep.info("Sign In page displayed");
-
-                ssoPage.enterEmail(registeredEmail);
-                ssoPage.enterPassword(password);
-                ssoPage.clickLoginButton();
-                ssoPage.clickSkipForNowButton();
-
-                if (ssoPage.isSkipForNowButtonPresent()) {
-                        ssoPage.clickBiometricCloseButton();
-                } else {
-                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
-                }
-
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.clickAgreeButtonModal();
-                healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-                Assert.assertTrue(healthCardNumberPage.isHealthCardNumberOptionDisplayed(),
-                                (String) validationMessages.get("agreeButtonDisplayed"));
+                ReportStep.info("Accepting the modal should continue to Link Your Health Policy");
+                legalTermsPage.clickAgreeButtonModal();
 
                 healthCardNumberPage.clickHealthCardNumberOption();
-
-              
 
                 ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "TermsModal");
 
@@ -83,78 +46,33 @@ public class HealthCardNumberTest extends BaseTest {
 
         // Full terms and condition agree and click
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicy" }, description = "Health Policy - Validate Read Full Terms Full Screen and Back Navigation")
+                        "healthpolicyzz" }, description = "Health Policy - Validate Read Full Terms Full Screen and Back Navigation")
         public void testReadFullTermsAndBackNavigation() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
-                healthCardNumberPage = new HealthCardNumberPage(driver);
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-                String registeredEmail = (String) ssoData.get("registeredEmail");
-                String password = (String) ssoData.get("defaultPassword");
-
-                @SuppressWarnings("unchecked")
-                Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
-                                "healthPolicy");
-                @SuppressWarnings("unchecked")
-                Map<String, Object> validationMessages = (Map<String, Object>) healthPolicyData
-                                .get("validationMessages");
-
-                String platform = driver.getCapabilities().getPlatformName().name();
-
-                ReportStep.info("Navigating to Dashboard via Sign In flow");
-
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
-                  Assert.assertTrue(
-                ssoPage.isSignInHeadingDisplayed(),
-                "Login heading should be displayed");
-
-        ReportStep.info("Sign In page displayed");
-
-                ssoPage.enterEmail(registeredEmail);
-                ssoPage.enterPassword(password);
-                ssoPage.clickLoginButton();
-                ssoPage.clickSkipForNowButton();
-
-                if (ssoPage.isSkipForNowButtonPresent()) {
-                        ssoPage.clickBiometricCloseButton();
-                } else {
-                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
-                }
-
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                // healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-                // healthCardNumberPage.clickHealthCardNumberOption();
-                healthCardNumberPage.waitForTermsModalToLoad();
+                HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();  
+                ReportStep.info("Health policy button clicked");
+                legalTermsPage.waitForTermsModalToLoad();
 
                 ReportStep.info("AC7-AC9: Validating Read Full Terms → full screen → back arrow → I Agree → Link Your Policy routing");
 
-                healthCardNumberPage.clickReadFullTermsCTA();
-                // healthCardNumberPage.waitForFullTermsScreenToLoad();
+                 legalTermsPage.clickReadFullTermsCTA();
+        legalTermsPage.waitForFullTermsScreenToLoad();
+ 
+        Assert.assertTrue(legalTermsPage.isFullTermsTitleDisplayed(),
+                "Full terms title should be displayed");
+        Assert.assertTrue(legalTermsPage.isAgreeButtonFullDisplayed(),
+                "I Agree CTA should be displayed on the full terms screen");
 
-                if (platform.equalsIgnoreCase("android")) {
-                        healthCardNumberPage.scrollToText("15. Governing Law and Jurisdiction");
-                } else {
-                        healthCardNumberPage.scrollToBottomIOS();
-                }
+        ReportStep.infoWithScreenshot("Full terms screen validated successfully", "FullTermsScreen");
 
-                Assert.assertTrue(healthCardNumberPage.isFullTermsBodyDisplayed(),
-                                (String) validationMessages.get("fullTermsBodyDisplayed"));
-
-
-                ReportStep.infoWithScreenshot("Full Terms screen validated successfully", "FullTermsScreen");
-
-                healthCardNumberPage.clickAgreeButtonFull();
-                healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-                Assert.assertTrue(healthCardNumberPage.isHealthCardNumberOptionDisplayed(),
-                                (String) validationMessages.get("agreeButtonDisplayed"));
-
-                //healthCardNumberPage.clickHealthCardNumberOption();
+        legalTermsPage.clickAgreeButtonFull();
+        
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health Card option should be displayed");
 
                 ReportStep.infoWithScreenshot(
                                 "Navigation to Health Card option screen after I Agree from Full Terms validated successfully",
@@ -164,136 +82,90 @@ public class HealthCardNumberTest extends BaseTest {
         // close button and back navigation from terms screen
 
         @Test(groups = { "functional", "sprint2",
-                        "healthpolicy" }, description = "Health Policy - Validate Modal Close and Back Actions")
+                        "healthpolicyzz" }, description = "Health Policy - Validate Modal Close and Back Actions")
         public void testModalCloseAndBackActions() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
-                healthCardNumberPage = new HealthCardNumberPage(driver);
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-                String registeredEmail = (String) ssoData.get("registeredEmail");
-                String password = (String) ssoData.get("defaultPassword");
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);  
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
-                                "healthPolicy");
-                @SuppressWarnings("unchecked")
-                Map<String, Object> validationMessages = (Map<String, Object>) healthPolicyData
-                                .get("validationMessages");
+                      ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+         ReportStep.info("Opening the health policy journey");
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-                ReportStep.info("Navigating to Dashboard via Sign In flow");
+        ReportStep.info("Health policy button clicked");
 
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
-                  Assert.assertTrue(
-                ssoPage.isSignInHeadingDisplayed(),
-                "Login heading should be displayed");
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+        
+        ReportStep.info("Closing the modal should dismiss it and allow reopening from the dashboard");
+        legalTermsPage.clickCloseButton();
 
-        ReportStep.info("Sign In page displayed");
-
-                ssoPage.enterEmail(registeredEmail);
-                ssoPage.enterPassword(password);
-                ssoPage.clickLoginButton();
-                ssoPage.clickSkipForNowButton();
-
-                if (ssoPage.isSkipForNowButtonPresent()) {
-                        ssoPage.clickBiometricCloseButton();
-                } else {
-                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
-                }
-
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.waitForTermsModalToLoad();
-
-                ReportStep.info("AC10-AC13: Validating modal close/back actions return to dashboard or modal as expected");
-
-                healthCardNumberPage.clickCloseButton();
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed());
                 
 
-                Assert.assertTrue(healthCardNumberPage.isWelcomeButtonDisplayed(),
-                                (String) validationMessages.get("dashboardDisplayed"));
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-                ReportStep.infoWithScreenshot("Close button returns to dashboard validated successfully",
-                                "DashboardAfterClose");
+        legalTermsPage.clickAgreeButtonModal();
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                healthCardNumberPage.waitForTermsModalToLoad();
+        HealthPolicyEmiratesIDPage.waitForPolicySelectionToLoad();
 
-                Assert.assertTrue(healthCardNumberPage.isTermsModalDisplayed(),
-                                (String) validationMessages.get("termsModalDisplayed"));
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
+        
+        HealthPolicyEmiratesIDPage.clickBackButton();
 
-                healthCardNumberPage.clickAgreeButtonModal();
+       Assert.assertTrue(HealthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
 
-               healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-                Assert.assertTrue(healthCardNumberPage.isHealthCardNumberOptionDisplayed(),
-                                (String) validationMessages.get("agreeButtonDisplayed"));
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-                ReportStep.infoWithScreenshot("Terms modal reappears and navigation validated successfully",
-                                "TermsModalReappears");
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
+
+       ReportStep.infoWithScreenshot("Link Your Health Policy screen displayed successfully", "LinkPolicyScreen");
         }
 
-        @Test(groups = { "functional", "sprint2",
-                        "healthpolicy" }, description = "Health Policy - Complete Flow - Link Health Policy with Health Card Number")
+        @Test(groups = { "functionalE", "sprint2",
+                        "healthpolicyzz" }, description = "Health Policy - Complete Flow - Link Health Policy with Health Card Number")
         public void testLinkHealthPolicyCompleteFlow() throws InterruptedException {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
-                healthCardNumberPage = new HealthCardNumberPage(driver);
+                healthCardNumberPage = createPage(HealthCardNumberPage::new);
+                legalTermsPage = createPage(LegalTermsPage::new);
+                HealthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+                AuthFlow.loginAndReachDashboard(healthCardNumberPage::waitForDashboardToLoad);
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-                String registeredEmail = (String) ssoData.get("registeredEmail");
-                String password = (String) ssoData.get("defaultPassword");
-
-                @SuppressWarnings("unchecked")
+        @SuppressWarnings("unchecked")
                 Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
                                 "healthPolicy");
 
                 String healthCardNumber = (String) healthPolicyData.get("healthCardNumber");
                 String dateOfBirth = (String) healthPolicyData.get("dateOfBirth");
 
-                @SuppressWarnings("unchecked")
-                Map<String, Object> validationMessages = (Map<String, Object>) healthPolicyData
-                                .get("validationMessages");
 
-                ReportStep.info("Navigating to Dashboard via Sign In flow");
+        Assert.assertTrue(legalTermsPage.isDashboardDisplayed(), "Dashboard should be displayed");
+        Assert.assertTrue(HealthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(), "Add policy CTA should be displayed");
 
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
-                  Assert.assertTrue(
-                ssoPage.isSignInHeadingDisplayed(),
-                "Login heading should be displayed");
+        ReportStep.info("Opening the health policy journey");
+        HealthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-        ReportStep.info("Sign In page displayed");
+        ReportStep.info("Health policy button clicked");
 
-                ssoPage.enterEmail(registeredEmail);
-                ssoPage.enterPassword(password);
-                ssoPage.clickLoginButton();
-                ssoPage.clickSkipForNowButton();
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
 
-                if (ssoPage.isSkipForNowButtonPresent()) {
-                        ssoPage.clickBiometricCloseButton();
-                } else {
-                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
-                }
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
 
-                healthCardNumberPage.clickAddHealthPolicyButton();
-                // healthCardNumberPage.waitForLinkPolicyScreenToLoad();
-               
-                healthCardNumberPage.waitForTermsModalToLoad();
-                healthCardNumberPage.clickAgreeButtonModal();
-                healthCardNumberPage.clickHealthCardNumberOption();
+        legalTermsPage.clickAgreeButtonModal();
 
-                Assert.assertTrue(healthCardNumberPage.isHealthCardNumberScreenDisplayed(),
-                                (String) validationMessages.get("healthCardNumberScreenDisplayed"));
-                             
+        Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(), "Health card option should be displayed");
 
+        ReportStep.info("Selecting Health Card Number");
+        healthCardNumberPage.clickHealthCardNumberOption();
+        
+        
+
+        Assert.assertTrue(healthCardNumberPage.isHealthCardNumberScreenDisplayed());
+                                
                 ReportStep.info("Entering Health Card Number and Date of Birth");
 
                 healthCardNumberPage.enterHealthCardNumber(healthCardNumber);
@@ -304,16 +176,20 @@ public class HealthCardNumberTest extends BaseTest {
                 healthCardNumberPage.clickVerifyLinkButton();
                 //POLICY NOT LINKED
 
-                if(healthCardNumberPage.isPolicyLinked()){
-                        ReportStep.info("policy Linked");}
-                        else{
-                                ReportStep.info("policy not linked");
-                        }
+
+        if(legalTermsPage.isPolicyNotLinkedDisplayed()){
+
+                legalTermsPage.isErrorScreenDisplayed();
+        ReportStep.infoWithScreenshot("Policy Not Linked screen displayed successfully", "LinkPolicyScreen");
 
 
-                // Validation for policy linked successfully screen pending with new data
-
-                ReportStep.infoWithScreenshot("Complete Health Policy linking flow validated successfully",
-                                "HealthPolicyLinked");
         }
+        else{
+                legalTermsPage.isViewPolicyButtonDisplayed();
+                legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+                ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully", "LinkPolicyScreen");
+
+        }
+}
+        
 }

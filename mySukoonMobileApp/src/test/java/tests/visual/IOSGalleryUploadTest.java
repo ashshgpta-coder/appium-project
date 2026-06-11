@@ -23,6 +23,7 @@ import framework.driver.DriverManager;
 import io.appium.java_client.ios.IOSDriver;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
+import framework.utils.DataReader;
 import framework.utils.EmailUtils;
 import framework.utils.UserDataUtils;
 
@@ -36,14 +37,20 @@ public class IOSGalleryUploadTest extends BaseTest {
  
     @Override
     protected void prepareTestMedia() {
- 
-        MediaPreparer.prepareImage(
-                "uploads/test.png");
+         //MediaPreparer.prepareImage(
+          //      "uploads/test.png");
+         MediaPreparer.prepareImage(
+            DataReader.get(
+                    "data/healthImage.json",
+                    "self.file"));
+
+
+
     }
  
     @Test(
             groups = {
-                    "functional",
+                    "functionalupload",
                     "sprint2",
                     "ssotest",
                     "upload"

@@ -2,31 +2,24 @@ package tests.functional.sprint2;
 
 import data.DataLoader;
 import framework.base.BaseTest;
-import framework.driver.DriverManager;
+import framework.flows.AuthFlow;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
-import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
 import framework.utils.EmailUtils;
 import framework.utils.UserDataUtils;
-import io.appium.java_client.AppiumBy;
-import io.appium.java_client.AppiumDriver;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import java.util.Map;
 
-public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
+public class SSO extends BaseTest {
 
-        private AppiumDriver driver;
-        private WelcomePage welcomePage;
         private SSOLoginRegisterForgotPasswordPage ssoPage;
 
         @Test(groups = { "funcnow", "sprint2",
                         "ssotest1" }, description = "SSO - Registration Flow with Email Verification, Password Setup, and Biometric Skip")
         public void testRegisterNowFlow() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+                ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
 
                 @SuppressWarnings("unchecked")
                 Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
@@ -35,9 +28,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
 
                 ReportStep.info("Navigating to Sign In screen via 'I'm a Sukoon Customer'");
 
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
+                AuthFlow.openSignInScreen();
 
                 Assert.assertTrue(ssoPage.isSignInHeadingDisplayed(), "Sign In screen should be displayed");
 
@@ -95,13 +86,11 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                 ReportStep.info("Registration flow completed successfully");
         }
 
-        @Test(groups = { "funcnow", "sprint2",
-                        "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
+        @Test(groups = { "functional", "sprint2",
+                        "ssotest2" }, description = "Login with Email and Password (web View)")
         public void testSignInWithEmailPasswordFlow() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+                ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
 
                 @SuppressWarnings("unchecked")
                 Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
@@ -110,32 +99,36 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
 
                 ReportStep.info("Navigating to Sign In screen");
 
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
-
                 ReportStep.info("Entering email and password");
 
-                ssoPage.enterEmail(registeredEmail);
+                AuthFlow.loginAndReachDashboard(
+                        registeredEmail,
+                        password,
+                        () -> {
+                                if (ssoPage.isSkipForNowButtonPresent()) {
+                                        ssoPage.clickBiometricCloseButton();
 
-                ssoPage.enterPassword(password);
+                                } else {
 
-                ssoPage.clickLoginButton();
+                                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
+                                }
 
-                ssoPage.clickSkipForNowButton();
-                if (ssoPage.isSkipForNowButtonPresent()) {
-                        ssoPage.clickBiometricCloseButton();
-
-                } else {
-
-                        ReportStep.info("Biometric popup screen not displayed. Continuing...");
-                }
-
-                Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
-                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
-                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
-                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
-                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
+                                Assert.assertTrue(
+                                        ssoPage.isHomeTabDisplayed(),
+                                        "Home tab should be displayed");
+                                Assert.assertTrue(
+                                        ssoPage.isBuyNowTabDisplayed(),
+                                        "Buy Now tab should be displayed");
+                                Assert.assertTrue(
+                                        ssoPage.isServicesTabDisplayed(),
+                                        "Services tab should be displayed");
+                                Assert.assertTrue(
+                                        ssoPage.isClaimsTabDisplayed(),
+                                        "Claims tab should be displayed");
+                                Assert.assertTrue(
+                                        ssoPage.isSOSTabDisplayed(),
+                                        "SOS tab should be displayed");
+                        });
 
                 ReportStep.infoWithScreenshot("Dashboard after successful login", "DashboardLogin");
         }
@@ -144,9 +137,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
                         "ssotest3" }, description = "SSO - Forgot Password Flow with Email Verification and Password Reset")
         public void testForgotPasswordFlow() {
 
-                driver = DriverManager.getDriver();
-                welcomePage = new WelcomePage(driver);
-                ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
+                ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
 
                 @SuppressWarnings("unchecked")
                 Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
@@ -155,9 +146,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
 
                 ReportStep.info("AC1: Navigating to Forgot Password screen");
 
-                welcomePage.clickGetStarted();
-                welcomePage.clickIamSukoonCustomer();
-                welcomePage.clickSignInWithEmail();
+                AuthFlow.openSignInScreen();
 
                 ssoPage.closeKeyboardIfVisible();
 

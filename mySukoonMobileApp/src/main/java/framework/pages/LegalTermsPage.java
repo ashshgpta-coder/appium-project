@@ -3,12 +3,7 @@ package framework.pages;
 import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
-
-import java.util.HashMap;
-import java.util.Map;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 public class LegalTermsPage extends BasePage {
 
@@ -20,21 +15,20 @@ public class LegalTermsPage extends BasePage {
     // ANDROID LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By androidModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
-    private final By androidModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
-    private final By androidAgreeButtonModal = AppiumBy.accessibilityId("TODO_AGREE_MODAL");
-    private final By androidReadFullTermsCTA = AppiumBy
-            .androidUIAutomator("new UiSelector().text(\"READ FULL TERMS & CONDITIONS\")");
-    private final By androidCloseButton = AppiumBy
-            .androidUIAutomator("new UiSelector().className(\"com.horcrux.svg.SvgView\").instance(0)");
+   // private final By androidTermsModal = AppiumBy.accessibilityId("TODO_TERMS_MODAL");
+    private final By androidModalTitle = AppiumBy.accessibilityId("Legal Terms Of Use");
+    private final By androidModalBody = AppiumBy.id("legal-terms-content-preview-container");
+    private final By androidAgreeButtonModal = AppiumBy.accessibilityId("I agree to the terms and conditions");
+    private final By androidReadFullTermsCTA = AppiumBy.accessibilityId("Read full terms and conditions");
+    private final By androidCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
 
     // ================================
     // IOS LOCATORS - LEGAL TERMS MODAL
     // ================================
 
-    private final By iosModalTitle = AppiumBy.accessibilityId("TODO_MODAL_TITLE");
-    private final By iosModalBody = AppiumBy.accessibilityId("TODO_MODAL_BODY");
-    private final By iosAgreeButtonModal = AppiumBy.accessibilityId("TODO_AGREE_MODAL");
+    private final By iosModalTitle = AppiumBy.accessibilityId("TERMS AND CONDITIONS AGREEMENT:");
+    private final By iosModalBody = AppiumBy.accessibilityId("legal-terms-content-preview-container");
+    private final By iosAgreeButtonModal = AppiumBy.accessibilityId("legal-terms-preview-agree-button");
     private final By iosReadFullTermsCTA = AppiumBy.accessibilityId("legal-terms-read-full-button");
     private final By iosCloseButton = AppiumBy.accessibilityId("legal-terms-manager-bottom-sheet-close-button");
 
@@ -42,21 +36,21 @@ public class LegalTermsPage extends BasePage {
     // ANDROID LOCATORS - FULL TERMS SCREEN
     // ================================
 
-    private final By androidFullTermsScreen = AppiumBy.accessibilityId("TODO_FULL_TERMS_SCREEN");
-    private final By androidBackArrow = AppiumBy.accessibilityId("TODO_BACK_ARROW");
-    private final By androidAgreeButtonFull = AppiumBy.accessibilityId("TODO_AGREE_FULL");
-    private final By androidFullTermsTitle = AppiumBy.accessibilityId("TODO_FULL_TERMS_TITLE");
-    private final By androidFullTermsBody = AppiumBy.accessibilityId("TODO_FULL_TERMS_BODY");
+   // private final By androidFullTermsScreen = AppiumBy.id("legal-terms-content-section-content-0");
+    private final By androidFullTermsBody = AppiumBy.accessibilityId("Legal terms and conditions content");
+    private final By androidBackArrow = AppiumBy.accessibilityId("Go back to previous screen");
+    private final By androidAgreeButtonFull = AppiumBy.accessibilityId("I agree to the terms and conditions");
+    private final By androidFullTermsTitle = AppiumBy.accessibilityId("Legal Terms Of Use");
+   // private final By androidFullTermsBody = AppiumBy.accessibilityId("TODO_FULL_TERMS_BODY");
 
     // ================================
     // IOS LOCATORS - FULL TERMS SCREEN
     // ================================
 
-    private final By iosFullTermsScreen = AppiumBy.accessibilityId("TODO_FULL_TERMS_SCREEN");
     private final By iosBackArrow = AppiumBy.accessibilityId("legal-terms-of-use-header-left-button");
     private final By iosAgreeButtonFull = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
-    private final By iosFullTermsTitle = AppiumBy.accessibilityId("legal-terms-of-use-header");
-    private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
+    private final By iosFullTermsTitle = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
+    private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-content-section-content-0");
 
     // ================================
     // ANDROID LOCATORS - LOADER & WEBVIEW
@@ -64,6 +58,7 @@ public class LegalTermsPage extends BasePage {
 
     private final By androidLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
     private final By androidHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
+    private final By androidTermsDocumentLink = AppiumBy.xpath("//*[contains(@text,'T&C') or contains(@text,'Terms')]");
 
     // ================================
     // IOS LOCATORS - LOADER & WEBVIEW
@@ -71,72 +66,89 @@ public class LegalTermsPage extends BasePage {
 
     private final By iosLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
     private final By iosHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
+    private final By iosTermsDocumentLink = AppiumBy.iOSNsPredicateString("name CONTAINS 'T&C' OR name CONTAINS 'Terms'");
 
     // ================================
     // ANDROID LOCATORS - LINK MOTOR POLICY SCREEN
     // ================================
+                                            
+   // private final By androidLicensePreview = AppiumBy.accessibilityId("UAE Vehicle License preview");
+    private final By androidLinkPolicyTitle = AppiumBy.accessibilityId("Link Motor Policy");                                                               
+    private final By androidTrafficCardField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"link-motor-policy-traffic-file-number-screen-input\")");
+    private final By androidChassisNumberField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"link-motor-policy-chassis-number-screen-input\")");                                                                  
+    private final By androidNextButton = AppiumBy.accessibilityId("NEXT");
+    private final By androidBackButton = AppiumBy.accessibilityId("Back");
+    private final By androidChassisScreen = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"link-motor-policy-chassis-number-screen-step-card\")");    
+    private final By androidVerifyandLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
 
-    private final By androidLinkPolicyScreen = AppiumBy.accessibilityId("TODO_LINK_POLICY_SCREEN");
-    private final By androidLinkPolicyTitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_TITLE");
-    private final By androidTrafficCardField = AppiumBy.accessibilityId("TODO_TRAFFIC_CARD_FIELD");
-    private final By androidChassisNumberField = AppiumBy.accessibilityId("TODO_CHASSIS_NUMBER_FIELD");
-    private final By androidNextButton = AppiumBy.accessibilityId("TODO_NEXT_BUTTON");
 
     // ================================
     // IOS LOCATORS - LINK MOTOR POLICY SCREEN
     // ================================
 
-    private final By iosLinkPolicyScreen = AppiumBy.accessibilityId("TODO_LINK_POLICY_SCREEN");
-    private final By iosLinkPolicyTitle = AppiumBy.accessibilityId("TODO_LINK_POLICY_TITLE");
-    private final By iosTrafficCardField = AppiumBy.accessibilityId("TODO_TRAFFIC_CARD_FIELD");
-    private final By iosChassisNumberField = AppiumBy.accessibilityId("TODO_CHASSIS_NUMBER_FIELD");
+    private final By iosLinkPolicyTitle = AppiumBy.accessibilityId("Link Motor Policy");                                                               
+    private final By iosTrafficCardField = AppiumBy.id("link-motor-policy-traffic-file-number-screen-input");
+    private final By iosChassisNumberField = AppiumBy.id("link-motor-policy-chassis-number-screen-input");                                                                  
     private final By iosNextButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-cta");
+    private final By iosBackButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-back-button");
+    private final By iosChassisScreen = AppiumBy.id("link-motor-policy-chassis-number-screen-input");    
+    private final By iosVerifyandLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
+
+    // ================================
+    // ANDROID LOCATORS - MOTOR POLICY LINKED SCREEN
+    // ================================
+
+    private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");  //new UiSelector().resourceId("policy-linked-success-screen-title") 
+    private final By androidPolicyLinkedText = AppiumBy.accessibilityId("View your coverage, track renewals, and file claims anytime from the app"); //new UiSelector().resourceId("policy-linked-success-screen-description")                                                      
+    private final By androidViewpolicyButton = AppiumBy.accessibilityId("View Policy Details"); //new UiSelector().resourceId("policy-linked-success-screen-view-policy-details")
+    private final By androidBacktoHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home"); //new UiSelector().resourceId("policy-linked-success-screen-back-to-home")
+
+    //---------- MOTOR POLICY NOT LINKED SCREEN--------//
+
+    
+    private final By androidPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");    //new UiSelector().resourceId("policy-not-linked-error-screen-feedback-title")                                                            
+    private final By androidTryAgain = AppiumBy.accessibilityId("TRY Again"); //TRY Again // new UiSelector().resourceId("policy-not-linked-error-screen-try-again")
+    private final By androidBacktoHomePolicyNotLinkedButton = AppiumBy.accessibilityId("Back to home");   //new UiSelector().resourceId("policy-not-linked-error-screen-back-to-home")
+    private final By androidErrorScreen = AppiumBy.id("policy-not-linked-error-screen-feedback-description");   //new UiSelector().resourceId("policy-not-linked-error-screen-feedback-description"). // We’re sorry! You have no active policies. Please contact your insurance advisor.                                                                
+   
+
+    // ================================
+    // IOS LOCATORS - MOTOR POLICY LINKED SCREEN
+    // ================================
+
+    private final By iosPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");  
+    private final By iosPolicyLinkedText = AppiumBy.accessibilityId("View your coverage, track renewals, and file claims anytime from the app");                                                      
+    private final By iosViewpolicyButton = AppiumBy.accessibilityId("policy-linked-success-screen-view-policy-details");
+    private final By iosBacktoHomePolicyLinkedButton = AppiumBy.accessibilityId("policy-linked-success-screen-back-to-home");
+
+    //---------- MOTOR POLICY NOT LINKED SCREEN--------//
+     
+    private final By iosPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");                                                               
+    private final By iosTryAgain = AppiumBy.accessibilityId("TRY Again");
+    private final By iosBacktoHomePolicyNotLinkedButton = AppiumBy.accessibilityId("Back to home");
+    private final By iosErrorScreen = AppiumBy.id("policy-not-linked-error-screen-feedback-description");                                                                  
+   
+
 
     // ================================
     // ANDROID LOCATORS - DASHBOARD
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
-    private final By androidAddMotorPolicyButton = AppiumBy.accessibilityId("TODO_ADD_MOTOR_POLICY");
+    private final By androidAddMotorPolicyButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"options-motor-policy\")");
+                                                                    
 
     // ================================
     // IOS LOCATORS - DASHBOARD
     // ================================
 
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
     private final By iosAddMotorPolicyButton = AppiumBy.accessibilityId("options-motor-policy");
-    private final By androidAgree = AppiumBy.androidUIAutomator("new UiSelector().text(\"I AGREE\")");
-    private final By iosAgree = AppiumBy.accessibilityId("legal-terms-preview-agree-button");
-    private final By androidPolicyTitle = AppiumBy.id("link-motor-policy-traffic-file-number-screen-header-title");
-    private final By iosPolicyTitle = AppiumBy
-            .accessibilityId("link-motor-policy-traffic-file-number-screen-card-wrapper");
-    private final By iosWelcomeTitle = AppiumBy.accessibilityId("Welcome back");
-    private final By androidWelcomeTitle = AppiumBy.accessibilityId("Welcome back");
-    private final By iosMotorPolicyBackArrow = AppiumBy
-            .accessibilityId("link-motor-policy-traffic-file-number-screen-back-icon");
-    private final By androidMotorPolicyBackArrow = AppiumBy
-            .accessibilityId("link-motor-policy-traffic-file-number-screen-back-icon");
-    private final By iosFulltc = AppiumBy.accessibilityId("legal-terms-of-use-header-title");
-    private final By androidFulltc = AppiumBy.accessibilityId("legal-terms-of-use-header-title");
-    private final By iosTCField = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-input");
-    private final By androidTCField = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-input");
-    private final By iosChasisField = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-input");
-    private final By androidChasisField = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-input");
-    private final By iosChasisLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
-    private final By androidChasisLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
-    private final By androidPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
-    private final By iosPolicyLinked = AppiumBy.accessibilityId("Policy Linked Successfully");
-
-    // private final By androidIAgreeButton;
-    // private final By iosIAgreeButton;
 
     // ================================
     // LEGAL TERMS MODAL - VALIDATIONS
     // ================================
 
-    public boolean isTermsModalDisplayed() {
-        return isDisplayed(androidAgree, iosAgree);
-    }
 
     public boolean isModalTitleDisplayed() {
         return isDisplayed(androidModalTitle, iosModalTitle);
@@ -150,9 +162,6 @@ public class LegalTermsPage extends BasePage {
         return isDisplayed(androidModalBody, iosModalBody);
     }
 
-    public String getModalBodyText() {
-        return getText(androidModalBody, iosModalBody);
-    }
 
     public boolean isAgreeButtonModalDisplayed() {
         return isDisplayed(androidAgreeButtonModal, iosAgreeButtonModal);
@@ -171,7 +180,7 @@ public class LegalTermsPage extends BasePage {
     // ================================
 
     public void clickAgreeButtonModal() {
-        click(androidAgreeButtonModal, iosAgree);
+        click(androidAgreeButtonModal, iosAgreeButtonModal);
     }
 
     public void clickReadFullTermsCTA() {
@@ -182,13 +191,16 @@ public class LegalTermsPage extends BasePage {
         click(androidCloseButton, iosCloseButton);
     }
 
+    public boolean isTermsModalDisplayed() {
+        return isModalTitleDisplayed()
+                && isModalBodyDisplayed()
+                && isAgreeButtonModalDisplayed()
+                && isCloseButtonDisplayed();
+    }
+
     // ================================
     // FULL TERMS SCREEN - VALIDATIONS
     // ================================
-
-    public boolean isFullTermsScreenDisplayed() {
-        return isDisplayed(androidFullTermsScreen, iosFullTermsScreen);
-    }
 
     public boolean isFullTermsTitleDisplayed() {
         return isDisplayed(androidFullTermsTitle, iosFullTermsTitle);
@@ -200,10 +212,6 @@ public class LegalTermsPage extends BasePage {
 
     public boolean isFullTermsBodyDisplayed() {
         return isDisplayed(androidFullTermsBody, iosFullTermsBody);
-    }
-
-    public String getFullTermsBodyText() {
-        return getText(androidFullTermsBody, iosFullTermsBody);
     }
 
     public boolean isBackArrowDisplayed() {
@@ -224,6 +232,11 @@ public class LegalTermsPage extends BasePage {
 
     public void clickAgreeButtonFull() {
         click(androidAgreeButtonFull, iosAgreeButtonFull);
+    }
+
+    public void clickTermsDocumentLink() {
+        scrollToText("Terms");
+        click(androidTermsDocumentLink, iosTermsDocumentLink);
     }
 
     // ================================
@@ -250,9 +263,6 @@ public class LegalTermsPage extends BasePage {
     // LINK MOTOR POLICY SCREEN - VALIDATIONS
     // ================================
 
-    public boolean isLinkPolicyScreenDisplayed() {
-        return isDisplayed(androidLinkPolicyScreen, iosLinkPolicyScreen);
-    }
 
     public boolean isLinkPolicyTitleDisplayed() {
         return isDisplayed(androidLinkPolicyTitle, iosLinkPolicyTitle);
@@ -266,9 +276,10 @@ public class LegalTermsPage extends BasePage {
         return isDisplayed(androidTrafficCardField, iosTrafficCardField);
     }
 
-    public boolean isChassisNumberFieldDisplayed() {
-        return isDisplayed(androidChassisNumberField, iosChassisNumberField);
+    public boolean isChassisScreenDisplayed() {
+        return isDisplayed(androidChassisScreen, iosChassisScreen);
     }
+
 
     public boolean isNextButtonDisplayed() {
         return isDisplayed(androidNextButton, iosNextButton);
@@ -282,12 +293,27 @@ public class LegalTermsPage extends BasePage {
         type(androidTrafficCardField, iosTrafficCardField, trafficCard);
     }
 
-    public void enterChassisNumber(String chassisNumber) {
-        type(androidChassisNumberField, iosChassisNumberField, chassisNumber);
+     public void enterChasisNumber(String trafficCard) {
+        type(androidChassisNumberField, iosChassisNumberField, trafficCard);
+    }
+
+        public void clickChassisfield() {
+        click(androidChassisNumberField, iosChassisNumberField);
+    }
+            public void clickLinkPolicy() {
+        click(androidLinkPolicyTitle, iosLinkPolicyTitle);
     }
 
     public void clickNextButton() {
         click(androidNextButton, iosNextButton);
+    }
+
+        public void clickBackButton() {
+        click(androidBackButton, iosBackButton);
+    }
+
+     public void clickVerifyandLinkButton() {
+        click(androidVerifyandLinkButton, iosVerifyandLinkButton);
     }
 
     // ================================
@@ -296,23 +322,6 @@ public class LegalTermsPage extends BasePage {
 
     public boolean isDashboardDisplayed() {
         return isDisplayed(androidDashboardHomeTab, iosDashboardHomeTab);
-    }
-
-    public void scrollToText(String text) {
-
-        try {
-
-            driver.findElement(
-                    AppiumBy.androidUIAutomator(
-                            "new UiScrollable(new UiSelector().scrollable(true))"
-                                    + ".scrollIntoView(new UiSelector().textContains(\""
-                                    + text + "\"))"));
-            Thread.sleep(5000);
-
-        } catch (Exception e) {
-
-            System.out.println("Unable to scroll to text: " + text);
-        }
     }
 
     public boolean isAddMotorPolicyButtonDisplayed() {
@@ -328,140 +337,74 @@ public class LegalTermsPage extends BasePage {
     }
 
     // ================================
+    // LINKED POLICY - VALIDATIONS
+    // ================================
+
+    public boolean isPolicyNotLinkedDisplayed() {
+        return isDisplayed(androidPolicyNotLinkedScreen, iosPolicyNotLinkedScreen);
+    }
+
+    public boolean isErrorScreenDisplayed() {
+        return isDisplayed(androidErrorScreen, iosErrorScreen);
+    }
+
+    public boolean isBackToHomePolicyNotLinkedButtonDisplayed() {
+        return isDisplayed(androidBacktoHomePolicyNotLinkedButton, iosBacktoHomePolicyNotLinkedButton);
+    }
+
+    public boolean isPolicyLinkedScreenDisplayed() {
+        return isDisplayed(androidPolicyLinkedScreen, iosPolicyLinkedScreen);
+    }
+
+    public boolean isPolicyLinkedTextDisplayed() {
+        return isDisplayed(androidPolicyLinkedText, iosPolicyLinkedText);
+    }
+
+    public boolean isViewPolicyButtonDisplayed() {
+        return isDisplayed(androidViewpolicyButton, iosViewpolicyButton);
+    }
+
+    public boolean isBackToHomePolicyLinkedButtonDisplayed() {
+        return isDisplayed(androidBacktoHomePolicyLinkedButton, iosBacktoHomePolicyLinkedButton);
+    }
+
+    // ================================
+    // LINKED POLICY  - ACTIONS
+    // ================================
+
+    public void clickTryAgainButton() {
+        click(androidTryAgain, iosTryAgain);
+    }
+
+    public void clickBackToHomePolicyNotLinkedButton() {
+        click(androidBacktoHomePolicyNotLinkedButton, iosBacktoHomePolicyNotLinkedButton);
+    }
+
+    public void clickViewPolicyButton() {
+        click(androidViewpolicyButton, iosViewpolicyButton);
+    }
+
+    public void clickBackToHomePolicyLinkedButton() {
+        click(androidBacktoHomePolicyLinkedButton, iosBacktoHomePolicyLinkedButton);
+    }
+
+    // ================================
     // WAIT HELPERS
     // ================================
 
     public void waitForTermsModalToLoad() {
-        isDisplayed(androidAgree, iosAgree);
+        staticWait(5);
     }
 
     public void waitForFullTermsScreenToLoad() {
-        isDisplayed(androidFulltc, iosFulltc);
+        staticWait(2);
     }
 
-    public boolean isLinkPolicyScreenLoaded() {
-        return isDisplayed(androidPolicyTitle, iosPolicyTitle);
-
+    public void waitForLinkPolicyScreenToLoad() {
+        staticWait(2);
     }
 
     public void waitForDashboardToLoad() {
         staticWait(3);
     }
-
-    public boolean isWelcomeButtonDisplayed() {
-        // TODO Auto-generated method stub
-        return isDisplayed(androidWelcomeTitle, iosWelcomeTitle);
-    }
-
-    public void clickBackPolicyScreen() {
-        // TODO Auto-generated method stub
-        click(androidMotorPolicyBackArrow, iosMotorPolicyBackArrow);
-
-    }
-
-    public boolean isMotorMulkiyaDisplayed() {
-        // TODO Auto-generated method stub
-        return isDisplayed(androidBackArrow, iosBackArrow);
-    }
-
-    // Scroll helper
-
-    public void scrollToBottomIOS() {
-        try {
-            Map<String, Object> params = new HashMap<>();
-            params.put("direction", "up");
-            params.put("velocity", 1200); // optional, controls speed
-            // You can also target a specific scrollable element:
-            // params.put("element", ((RemoteWebElement)
-            // driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeScrollView"))).getId());
-
-            driver.executeScript("mobile: swipe", params);
-        } catch (Exception e) {
-            System.out.println("Unable to scroll to bottom on iOS");
-        }
-    }
-
-    public void clickFullTcAgree() {
-
-        click(androidAgreeButtonFull, iosAgreeButtonFull);
-        // TODO Auto-generated method stub
-    }
-
-    public void enterMotorTC(String number) {
-
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        if (platform.equalsIgnoreCase("ios")) {
-
-            WebElement tcField = waitUtils.waitForVisibility(iosTCField);
-
-            // tap(iosTCField);
-
-            // staticWait(2);
-
-            tcField.clear();
-            staticWait(1);
-            tcField.sendKeys(number);
-
-            System.out.println("Entered Email : "
-                    + tcField.getAttribute("value"));
-
-        } else {
-
-            WebElement tcField = waitUtils.waitForVisibility(androidTCField);
-
-            tcField.click();
-            tcField.clear();
-            tcField.sendKeys(number);
-        }
-    }
-
-    public void enterChasis(String chasis) {
-
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        if (platform.equalsIgnoreCase("ios")) {
-            // closeKeyboardIfVisible();
-            closeIOSKeyboard();
-
-            WebElement cField = driver.findElement(iosChasisField);
-
-            staticWait(1);
-            cField.sendKeys(chasis);
-
-            System.out.println("Entered chasis : "
-                    + cField.getAttribute("value"));
-
-        } else {
-
-            WebElement cField = waitUtils.waitForVisibility(androidChasisField);
-
-            cField.click();
-            cField.clear();
-            cField.sendKeys(chasis);
-        }
-    }
-
-    // IOS specific temporary action, bug defect riased
-    public void closeIOSKeyboard() {
-        try {
-            driver.findElement(AppiumBy.accessibilityId("Return")).click();
-            // logger.info("Keyboard closed using Return button");
-        } catch (Exception e) {
-            // logger.info("Return button not found");
-        }
-    }
-
-    public void clicknextButtonLinkPolicy() {
-        click(androidNextButton, iosNextButton);
-    }
-
-    public void clicknextButtonLinkPolicyChasis() {
-        click(androidChasisLinkButton, iosChasisLinkButton);
-    }
-
-    public boolean isPolicyLinked() {
-        return isDisplayed(androidPolicyLinked, iosPolicyLinked);
-    }
-
 }

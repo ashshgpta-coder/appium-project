@@ -353,7 +353,7 @@ public class FindBranch extends BaseTest {
     // destination
     // */
     @Test(groups = { "functional",
-            "sprint2","demorun" }, description = "Req:XXXXX | AC10 | Validate Directions actionopens Google Maps with branch destination")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC10 | Validate Directions action opens Google Maps with branch destination")
 
     public void testDirectionsActionOpensGoogleMaps() throws Exception {
 
