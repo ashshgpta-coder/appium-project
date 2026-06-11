@@ -13,7 +13,7 @@ import org.testng.annotations.Test;
 
 import java.io.File;
 
-public class RoadsideAssistanceTest extends BaseTest {
+public class RoadsideAssistance extends BaseTest {
 
         private JsonNode testData;
 

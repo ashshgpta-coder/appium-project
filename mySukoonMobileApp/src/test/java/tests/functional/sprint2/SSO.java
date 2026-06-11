@@ -11,7 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import java.util.Map;
 
-public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
+public class SSO extends BaseTest {
 
         private SSOLoginRegisterForgotPasswordPage ssoPage;
 
@@ -87,7 +87,7 @@ public class SSOLoginRegisterForgotPasswordTest extends BaseTest {
         }
 
         @Test(groups = { "functional", "sprint2",
-                        "ssotest2" }, description = "SSO - Sign In with Email and Password Flow")
+                        "ssotest2" }, description = "Login with Email and Password (web View)")
         public void testSignInWithEmailPasswordFlow() {
 
                 ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
