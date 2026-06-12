@@ -26,7 +26,7 @@ public class HealthCardNumberTest extends BaseTest {
     private SSOLoginRegisterForgotPasswordPage ssoLoginRegisterForgotPasswordPage;
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation, selecting helath card option")
     public void testTermsModalDisplayAndNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -54,7 +54,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsAndBackNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -95,7 +95,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Modal Close and Back Actions")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate T&C Close and Back Actions")
     public void testModalCloseAndBackActions() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);

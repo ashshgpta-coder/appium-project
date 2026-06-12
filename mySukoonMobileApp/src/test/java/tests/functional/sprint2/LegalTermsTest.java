@@ -21,7 +21,7 @@ public class LegalTermsTest extends BaseTest {
     private HealthCardNumberPage healthCardNumberPage;
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Validate Link Motor Policy (Manual) - Validate Terms Modal Display and Navigation")
+            description = "Validate Link Motor Policy (Manual) - Validate T&C Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         legalTermsPage = createPage(LegalTermsPage::new);
         @SuppressWarnings("unchecked")
@@ -73,7 +73,7 @@ public class LegalTermsTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Validate Link Motor Policy (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
+            description = "Validate Link Motor Policy (Manual) - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         legalTermsPage = createPage(LegalTermsPage::new);
         // Open the modal and move into the full terms screen.
@@ -119,7 +119,7 @@ public class LegalTermsTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Validate Link Motor Policy (Manual)  - Validate Modal Close and Back Actions")
+            description = "Validate Link Motor Policy (Manual)  - Validate T&C Close and Back Actions")
     public void linkMotorBackButton() {
         legalTermsPage = createPage(LegalTermsPage::new);
         // Open the modal and accept it to reach the policy screen.
