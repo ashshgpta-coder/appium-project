@@ -287,6 +287,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         click(androidRegisterNowLink, iosRegisterNowLink);
     }
 
+        public boolean isLoginButtonDisplayed() {
+        return isDisplayed(androidLoginButton, iosLoginButton);
+    }
+
 
     public boolean isVerificationCodeFieldDisplayed() {
         return isDisplayed(androidVerificationCodeField, iosVerificationCodeField);

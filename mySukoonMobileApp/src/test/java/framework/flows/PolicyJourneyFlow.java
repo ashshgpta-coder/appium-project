@@ -2,6 +2,7 @@ package framework.flows;
 
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.LegalTermsPage;
+import framework.reports.ReportStep;
 import framework.pages.GoSaverPolicyPage;
 import org.testng.Assert;
 
@@ -22,6 +23,7 @@ public final class PolicyJourneyFlow {
 
         healthPolicyPage.clickAddHealthPolicyButton();
         legalTermsPage.waitForTermsModalToLoad();
+        ReportStep.info("Terms modal displayed");
     }
 
     public static void acceptHealthPolicyTerms(
@@ -29,6 +31,7 @@ public final class PolicyJourneyFlow {
             LegalTermsPage legalTermsPage) {
 
         legalTermsPage.clickAgreeButtonModal();
+        ReportStep.info("clicked on accept in terms modal");
         healthPolicyPage.waitForPolicySelectionToLoad();
     }
 

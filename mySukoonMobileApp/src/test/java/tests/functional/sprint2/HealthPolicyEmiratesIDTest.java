@@ -7,10 +7,12 @@ import framework.flows.PolicyJourneyFlow;
 import framework.media.MediaPreparer;
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.LegalTermsPage;
+import framework.utils.DebugUtil;
 import framework.reports.ReportStep;
 import framework.utils.DataReader;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
 
 import java.util.Map;
 
@@ -19,15 +21,15 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyPage;
     private LegalTermsPage legalTermsPage;
 
-    @Override
-    protected void prepareTestMedia() {
-        // Prepare media used by the upload flows.
-        MediaPreparer.prepareFile(
-        DataReader.get("data/healthPdf.json", "selfEID-1.file"));
-    }
+//     @Override
+//     protected void prepareTestMedia() {
+//         // Prepare media used by the upload flows.
+//         MediaPreparer.prepareFile(
+//         DataReader.get("data/healthPdf.json", "selfDummy.file"));
+//     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Link Health Policy Emirates ID (Manual) - Validate Terms Modal Display and Navigation")
+            description = "Validate Link Health Policy via Emirates ID (Manual) - Validate Terms Modal Display and Navigation")
     public void testHealthPolicyLinkFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -80,7 +82,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Link Health Policy Emirates ID (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
+            description = "Validate Link Health Policy via Emirates ID (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -122,7 +124,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Link Health Policy Emirates ID (Manual)  - Validate Modal Close and Back Actions")
+            description = "Validate Link Health Policy via Emirates ID (Manual)  - Validate Modal Close and Back Actions")
     public void linkHealthBackButton() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -156,12 +158,12 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         Assert.assertTrue(healthPolicyPage.isEmiratesIdOptionDisplayed(),
                 "Emirates ID option should be displayed");
 
-        ReportStep.infoWithScreenshot("Link Your Health Policy screen displayed successfully",
+        ReportStep.infoWithScreenshot("Link Your Health Policy via Emirates ID screen displayed successfully",
                 "LinkPolicyScreen");
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyE", "healthpolicyE"},
-            description = "Link Health Policy Emirates ID (Manual) - Complete Flow")
+            description = "Validate Link Health Policy via Emirates ID (Manual) - Complete Flow")
     public void linkHealthFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -224,12 +226,12 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         legalTermsPage.isViewPolicyButtonDisplayed();
         legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
 
-        ReportStep.infoWithScreenshot("Link Health Policy Emirates ID (Manual) linked flow validated successfully",
+        ReportStep.infoWithScreenshot("Link Health Policy via Emirates ID (Manual) linked flow validated successfully",
                 "HealthPolicyLinked");
     }
 
     @Test(groups = {"functionalE", "sprint2", "healthUpload"},
-            description = "Link Health Policy Emirates ID (File Upload)")
+            description = "Validate Link Health Policy via Emirates ID (File Upload)")
     public void linkHealthFlowByUploadingFile() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -262,6 +264,8 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         // Upload a PDF from injected files.
         healthPolicyPage.clickEmiratesUpload();
+        DebugUtil.pause();
+        
         healthPolicyPage.selectFileFromInjectedFiles();
 
         Assert.assertTrue(healthPolicyPage.isEmiratedIDDisplayed(),
@@ -274,7 +278,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         Assert.assertTrue(healthPolicyPage.isVerifyAndLinkDisplayed(),
                 "Verify and Link button should be displayed");
 
-        ReportStep.infoWithScreenshot("Link Health Policy Emirates ID (File Upload) flow validated successfully",
+        ReportStep.infoWithScreenshot("Link Health Policy via Emirates ID (File Upload) flow validated successfully",
                 "HealthPolicyLinked");
     }
 }

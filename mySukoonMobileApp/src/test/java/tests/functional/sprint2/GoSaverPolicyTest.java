@@ -20,8 +20,8 @@ public class GoSaverPolicyTest extends BaseTest {
     private GoSaverPolicyPage goSaverPolicyPage;
     private LegalTermsPage legalTermsPage;
 
-    @Test(groups = {"functional", "sprint2", "policy", "gosaver"},
-            description = "Go Saver policy modal display and navigation")
+    @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
+            description = "Validate successful linking of GO-SAVER policy - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -59,8 +59,8 @@ public class GoSaverPolicyTest extends BaseTest {
         ReportStep.infoWithScreenshot("Go Saver Policy screen displayed successfully", "GoSaverPolicyScreen");
     }
 
-    @Test(groups = {"functional", "sprint2", "policy", "gosaver"},
-            description = "Go Saver policy read full terms navigation and acceptance flow")
+    @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
+            description = "Validate successful linking of GO-SAVER policy - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -104,8 +104,8 @@ public class GoSaverPolicyTest extends BaseTest {
                 "GoSaverPolicyFromFullTerms");
     }
 
-    @Test(groups = {"functional", "sprint2", "policy", "gosaver"},
-            description = "Go Saver policy back button navigation")
+    @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
+            description = "Validate successful linking of GO-SAVER policy via Health - Validate Modal Close and Back Actions")
     public void goSaverBackButton() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -131,8 +131,8 @@ public class GoSaverPolicyTest extends BaseTest {
                 "GoSaverDashboard");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "policyE", "gosaverE"},
-            description = "Go Saver policy complete flow")
+    @Test(groups = {"functionalE", "sprint2", "policyEg", "gosaverE"},
+            description = "Validate successful linking of GO-SAVER policy - Complete flow")
     public void goSaverFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);

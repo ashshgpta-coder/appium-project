@@ -73,8 +73,9 @@ public class HealthCardNumberPage extends BasePage {
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
-    private final By androidAddHealthPolicyButton = AppiumBy.accessibilityId("TODO_ADD_HEALTH_POLICY_BUTTON");
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
+    private final By androidAddHealthPolicyButton = AppiumBy.androidUIAutomator(
+            "new UiSelector().resourceId(\"options-health-insurance\")");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
     private final By iosAddHealthPolicyButton = AppiumBy.accessibilityId("options-health-insurance");
 
     // ================================

@@ -17,18 +17,11 @@ import java.util.Map;
 
 public class LegalTermsTest extends BaseTest {
 
-         @Override
-    protected void prepareTestMedia() {
-        // Prepare media used by the upload flows.
-        MediaPreparer.prepareFile(
-        DataReader.get("data/healthPdf.json", "selfMulkiya.file"));
-    }
-
     private LegalTermsPage legalTermsPage;
     private HealthCardNumberPage healthCardNumberPage;
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Req: AC1 - AC6 | Legal Terms modal display and Link Your Motor Policy navigation")
+            description = "Validate Link Motor Policy (Manual) - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         legalTermsPage = createPage(LegalTermsPage::new);
         @SuppressWarnings("unchecked")
@@ -70,12 +63,12 @@ public class LegalTermsTest extends BaseTest {
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
 
-        ReportStep.infoWithScreenshot("Link Your Motor Policy screen displayed successfully",
+        ReportStep.infoWithScreenshot("Link Your Motor Policy (Manual) screen displayed successfully",
                 "LinkPolicyScreen");
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Req: AC7 - AC9 | Read Full Terms navigation and acceptance flow")
+            description = "Validate Link Motor Policy (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         legalTermsPage = createPage(LegalTermsPage::new);
         // Open the modal and move into the full terms screen.
@@ -116,7 +109,7 @@ public class LegalTermsTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
-            description = "Req: AC7 - AC9 | Link Motor - Go back button")
+            description = "Validate Link Motor Policy (Manual)  - Validate Modal Close and Back Actions")
     public void linkMotorBackButton() {
         legalTermsPage = createPage(LegalTermsPage::new);
         // Open the modal and accept it to reach the policy screen.
@@ -135,8 +128,9 @@ public class LegalTermsTest extends BaseTest {
 
         Assert.assertTrue(legalTermsPage.isAddMotorPolicyButtonDisplayed(),
                 "Add Motor Policy CTA should be displayed on dashboard");
+        
+        legalTermsPage.clickAddMotorPolicyButton();
 
-        PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
@@ -146,7 +140,7 @@ public class LegalTermsTest extends BaseTest {
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyE", "motorpolicyE"},
-            description = "Req: AC7 - AC9 | Link Motor - Full flow end to end")
+            description = "Validate Link Motor Policy (Manual) - Complete Flow")
     public void linkMotorFlow() {
         legalTermsPage = createPage(LegalTermsPage::new);
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
@@ -203,8 +197,8 @@ public class LegalTermsTest extends BaseTest {
     }
 
 
-    @Test(groups = {"functionalE", "sprint2", "policyE", "motorpolicyUpload"},
-            description = "Link Motor Policy (File Upload) - Full flow end to end")
+    @Test(groups = {"functionalE", "sprint2", "policyEu", "motorpolicyUpload"},
+            description = "Validate Link Motor Policy (File Upload) - Full flow end to end")
     public void linkMotorFlowUploadingFile() {
         legalTermsPage = createPage(LegalTermsPage::new);
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
@@ -241,7 +235,7 @@ public class LegalTermsTest extends BaseTest {
         } else {
             legalTermsPage.isViewPolicyButtonDisplayed();
             legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
-            ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
+            ReportStep.infoWithScreenshot("Link Motor (File upload) - Policy Linked screen displayed successfully ",
                     "LinkPolicyScreen");
         }
     }

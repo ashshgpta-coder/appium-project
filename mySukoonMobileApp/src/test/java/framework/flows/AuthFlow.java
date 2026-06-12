@@ -16,12 +16,7 @@ public final class AuthFlow {
     }
 
     public static void openSignInScreen() {
-        AppiumDriver driver = BaseTest.getDriver();
-        WelcomePage welcomePage = new WelcomePage(driver);
-
-        welcomePage.clickGetStarted();
-        welcomePage.clickIamSukoonCustomer();
-        welcomePage.clickSignInWithEmail();
+        navigateToSignInScreen(BaseTest.getDriver());
     }
 
     public static void loginAndReachDashboard(Runnable waitForDashboardToLoad) {
@@ -49,15 +44,11 @@ public final class AuthFlow {
 
         AppiumDriver driver = BaseTest.getDriver();
 
-        WelcomePage welcomePage = new WelcomePage(driver);
-        SSOLoginRegisterForgotPasswordPage ssoPage =
-                new SSOLoginRegisterForgotPasswordPage(driver);
+        ReportStep.info("Navigating to Dashboard through Sign In flow");
 
-        ReportStep.info("Navigating to dashboard through Sign In flow");
+        navigateToSignInScreen(driver);
 
-        welcomePage.clickGetStarted();
-        welcomePage.clickIamSukoonCustomer();
-        welcomePage.clickSignInWithEmail();
+        SSOLoginRegisterForgotPasswordPage ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
 
         Assert.assertTrue(
                 ssoPage.isSignInHeadingDisplayed(),
@@ -65,16 +56,27 @@ public final class AuthFlow {
 
         ReportStep.info("Sign In page displayed");
 
+        ssoPage.isLoginButtonDisplayed();
         ssoPage.clickLoginButton();
         ssoPage.enterEmail(email);
+        ReportStep.info("Email Id entered");
         ssoPage.enterPassword(password);
         ssoPage.closeKeyboardIfVisible();
         ssoPage.clickLoginButton();
+        ReportStep.info("Log in button clicked");
         ssoPage.clickSkipForNowButton();
 
         if (waitForDashboardToLoad != null) {
             waitForDashboardToLoad.run();
         }
+    }
+
+    private static void navigateToSignInScreen(AppiumDriver driver) {
+        WelcomePage welcomePage = new WelcomePage(driver);
+
+        welcomePage.clickGetStarted();
+        welcomePage.clickIamSukoonCustomer();
+        welcomePage.clickSignInWithEmail();
     }
 
     @SuppressWarnings("unchecked")

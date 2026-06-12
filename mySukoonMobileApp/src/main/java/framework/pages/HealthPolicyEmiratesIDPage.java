@@ -17,7 +17,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
     private final By androidAddHealthPolicyButton = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"options-health-insurance\")");
     private final By iosAddPolicyButton = AppiumBy.accessibilityId("options-health-insurance");

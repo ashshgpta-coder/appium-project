@@ -19,19 +19,13 @@ import java.util.Map;
 
 public class HealthCardNumberTest extends BaseTest {
 
-         @Override
-    protected void prepareTestMedia() {
-        // Prepare media used by the upload flows.
-        MediaPreparer.prepareFile(
-        DataReader.get("data/healthPdf.json", "selfHC-1.file"));
-    }
 
     private HealthCardNumberPage healthCardNumberPage;
     private LegalTermsPage legalTermsPage;
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private SSOLoginRegisterForgotPasswordPage ssoLoginRegisterForgotPasswordPage;
 
-    @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
+    @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
             description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
@@ -57,7 +51,7 @@ public class HealthCardNumberTest extends BaseTest {
         ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "TermsModal");
     }
 
-    @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
+    @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
             description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsAndBackNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
@@ -96,7 +90,7 @@ public class HealthCardNumberTest extends BaseTest {
                 "HealthCardNumberScreenAfterFullTerms");
     }
 
-    @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
+    @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
             description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Modal Close and Back Actions")
     public void testModalCloseAndBackActions() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
@@ -118,22 +112,30 @@ public class HealthCardNumberTest extends BaseTest {
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
 
-        ReportStep.info("Closing the modal should dismiss it and allow reopening from the dashboard");
+        ReportStep.info("Closing the terms modal");
         legalTermsPage.clickCloseButton();
 
         Assert.assertTrue(legalTermsPage.isDashboardDisplayed());
+
+        ReportStep.info("Dashboard displayed after closing the terms modal");
 
         PolicyJourneyFlow.openHealthPolicyJourneyAndAcceptTerms(healthPolicyEmiratesIDPage, legalTermsPage);
 
         Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(),
                 "Health card option should be displayed");
+           
+          ReportStep.info("Health card option displayed");      
 
         healthPolicyEmiratesIDPage.clickBackButton();
+
+        ReportStep.info("Back button cliked from Health policy options"); 
 
         Assert.assertTrue(healthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(),
                 "Add policy CTA should be displayed");
 
-        PolicyJourneyFlow.openHealthPolicyJourneyAndAcceptTerms(healthPolicyEmiratesIDPage, legalTermsPage);
+        healthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
+
+        ReportStep.info("Link health policy clicked and Terms and condition modala should not be disoplayed"); 
 
         Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(),
                 "Health card option should be displayed");
@@ -142,7 +144,7 @@ public class HealthCardNumberTest extends BaseTest {
                 "LinkPolicyScreen");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "policyE", "healthpolicyq"},
+    @Test(groups = {"functionalE", "sprint2", "policyE", "healthcardE"},
             description = "Validate successful linking of health policy via Health Card Number (Manual) - Complete flow")
     public void testLinkHealthPolicyCompleteFlow() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
