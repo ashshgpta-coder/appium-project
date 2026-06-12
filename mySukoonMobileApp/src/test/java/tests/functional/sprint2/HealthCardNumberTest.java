@@ -26,7 +26,7 @@ public class HealthCardNumberTest extends BaseTest {
     private SSOLoginRegisterForgotPasswordPage ssoLoginRegisterForgotPasswordPage;
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -37,10 +37,12 @@ public class HealthCardNumberTest extends BaseTest {
                 healthCardNumberPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
                 "Add policy CTA should be displayed");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
         // Open the health policy journey and stop at the modal.
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
+        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
         // Accept the modal to reach the policy selection screen.
         ReportStep.info("Accepting the modal should continue to Link Your Health Policy");
@@ -48,11 +50,11 @@ public class HealthCardNumberTest extends BaseTest {
 
         // Choose the Health Card Number path.
         healthCardNumberPage.clickHealthCardNumberOption();
-        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "TermsModal");
+        ReportStep.infoWithScreenshot("Health Card Number option selected successfully", "HealthCardSelectionScreen");
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsAndBackNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -63,10 +65,12 @@ public class HealthCardNumberTest extends BaseTest {
                 healthCardNumberPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
                 "Add policy CTA should be displayed");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
         // Open the health policy journey from the dashboard.
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
+        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
         // AC7-AC9: Read full terms, navigate back, then accept from the full screen.
         ReportStep.info("AC7-AC9: Validating Read Full Terms -> full screen -> back arrow -> I Agree -> Link Your Policy routing");
@@ -91,7 +95,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate successful linking of health policy via Health Card Number (Manual) - Validate Modal Close and Back Actions")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Modal Close and Back Actions")
     public void testModalCloseAndBackActions() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -102,12 +106,14 @@ public class HealthCardNumberTest extends BaseTest {
                 healthCardNumberPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
                 "Add policy CTA should be displayed");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
         // Open the health policy journey and validate the modal actions.
         ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
         ReportStep.info("Opening the health policy journey");
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
+        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -118,6 +124,7 @@ public class HealthCardNumberTest extends BaseTest {
         Assert.assertTrue(legalTermsPage.isDashboardDisplayed());
 
         ReportStep.info("Dashboard displayed after closing the terms modal");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed after closing modal", "HealthCardDashboardAfterClose");
 
         PolicyJourneyFlow.openHealthPolicyJourneyAndAcceptTerms(healthPolicyEmiratesIDPage, legalTermsPage);
 
@@ -132,10 +139,11 @@ public class HealthCardNumberTest extends BaseTest {
 
         Assert.assertTrue(healthPolicyEmiratesIDPage.isAddHealthPolicyButtonDisplayed(),
                 "Add policy CTA should be displayed");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed after back navigation", "HealthCardDashboardAfterBack");
 
         healthPolicyEmiratesIDPage.clickAddHealthPolicyButton();
 
-        ReportStep.info("Link health policy clicked and Terms and condition modala should not be disoplayed"); 
+        ReportStep.info("Link health policy clicked and Terms and condition modala should not be disoplayed");
 
         Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(),
                 "Health card option should be displayed");
@@ -145,7 +153,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyE", "healthcardE"},
-            description = "Validate successful linking of health policy via Health Card Number (Manual) - Complete flow")
+            description = "Validate Link Health Policy via Health Card Number (Manual) - Complete flow")
     public void testLinkHealthPolicyCompleteFlow() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -175,11 +183,13 @@ public class HealthCardNumberTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 healthPolicyEmiratesIDPage::isAddHealthPolicyButtonDisplayed,
                 "Add policy CTA should be displayed");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
         // Open the health policy journey.
         ReportStep.info("Opening the health policy journey");
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
+        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -189,6 +199,7 @@ public class HealthCardNumberTest extends BaseTest {
 
         Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(),
                 "Health card option should be displayed");
+        ReportStep.infoWithScreenshot("Health Card Number selection screen displayed successfully", "HealthCardNumberScreen");
 
         // Select Health Card Number and complete the flow.
         ReportStep.info("Selecting Health Card Number");
@@ -198,9 +209,11 @@ public class HealthCardNumberTest extends BaseTest {
         ssoLoginRegisterForgotPasswordPage.closeKeyboardIfVisible();
 
         healthCardNumberPage.enterHealthCardNumber(healthCardNumber);
+        ReportStep.infoWithScreenshot("Health Card Number entered", "HealthCardNumberEntered");
         healthCardNumberPage.clickNextButton();
 
         healthCardNumberPage.enterDateOfBirth(dateOfBirth);
+        ReportStep.infoWithScreenshot("Date of Birth entered", "HealthCardDOBEntered");
         healthCardNumberPage.clickVerifyLinkButton();
 
         if (legalTermsPage.isPolicyNotLinkedDisplayed()) {

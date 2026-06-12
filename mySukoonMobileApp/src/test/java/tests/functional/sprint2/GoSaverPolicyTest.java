@@ -21,7 +21,7 @@ public class GoSaverPolicyTest extends BaseTest {
     private LegalTermsPage legalTermsPage;
 
     @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
-            description = "Validate successful linking of GO-SAVER policy - Validate Terms Modal Display and Navigation")
+            description = "Validate Link Go Saver Policy (Manual) - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -31,6 +31,7 @@ public class GoSaverPolicyTest extends BaseTest {
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
                 "Add Go Saver Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboard");
 
         ReportStep.info("AC1: Tapping Add Go Saver Policy should open the Terms of Use modal immediately");
         PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
@@ -47,8 +48,10 @@ public class GoSaverPolicyTest extends BaseTest {
 
         Assert.assertTrue(goSaverPolicyPage.isDashboardDisplayed(),
                 "Dashboard should be displayed after closing the modal");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen after closing modal", "GoSaverDashboardAfterClose");
 
         PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
+        ReportStep.infoWithScreenshot("Go Saver Terms of Use modal reopened successfully", "GoSaverLegalTermsModalReopened");
 
         ReportStep.info("AC10: Accepting the modal should continue to Go Saver Policy");
         PolicyJourneyFlow.acceptGoSaverPolicyTerms(goSaverPolicyPage, legalTermsPage);
@@ -60,7 +63,7 @@ public class GoSaverPolicyTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
-            description = "Validate successful linking of GO-SAVER policy - Validate Read Full Terms Full Screen and Back Navigation")
+            description = "Validate Link Go Saver Policy (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -70,9 +73,11 @@ public class GoSaverPolicyTest extends BaseTest {
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
                 "Add Go Saver Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboard");
 
         ReportStep.info("Opening the Go Saver Policy modal before navigating to the full terms screen");
         PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
+        ReportStep.infoWithScreenshot("Go Saver Terms of Use modal displayed successfully", "GoSaverLegalTermsModal");
 
         legalTermsPage.clickReadFullTermsCTA();
         legalTermsPage.waitForFullTermsScreenToLoad();
@@ -92,6 +97,8 @@ public class GoSaverPolicyTest extends BaseTest {
                 "I Agree CTA should be displayed on the modal");
         Assert.assertTrue(legalTermsPage.isReadFullTermsCTADisplayed(),
                 "Read Full Terms & Conditions CTA should be displayed on the modal");
+        ReportStep.infoWithScreenshot("Go Saver Terms of Use modal restored after back navigation",
+                "GoSaverLegalTermsModalAfterBack");
 
         ReportStep.info("I Agree on the full terms screen should navigate to Go Saver Policy");
         legalTermsPage.clickReadFullTermsCTA();
@@ -105,7 +112,7 @@ public class GoSaverPolicyTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
-            description = "Validate successful linking of GO-SAVER policy via Health - Validate Modal Close and Back Actions")
+            description = "Validate Link Go Saver Policy (Manual) - Validate Modal Close and Back Actions")
     public void goSaverBackButton() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -115,24 +122,28 @@ public class GoSaverPolicyTest extends BaseTest {
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
                 "Add Go Saver Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboard");
 
         ReportStep.info("Opening the Go Saver Policy modal before navigating to the policy screen");
         PolicyJourneyFlow.openGoSaverPolicyJourneyAndAcceptTerms(goSaverPolicyPage, legalTermsPage);
+        ReportStep.infoWithScreenshot("Go Saver Terms of Use modal accepted successfully", "GoSaverLegalTermsModalAccepted");
 
         Assert.assertTrue(goSaverPolicyPage.isPlanNumberFieldDisplayed(),
                 "Go Saver Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Go Saver Policy screen displayed successfully", "GoSaverPolicyScreen");
 
         goSaverPolicyPage.clickBackButton();
 
         Assert.assertTrue(goSaverPolicyPage.isAddGoSaverPolicyButtonDisplayed(),
                 "Add Go Saver Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen after back navigation", "GoSaverDashboardAfterBack");
 
         ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully",
                 "GoSaverDashboard");
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyEg", "gosaverE"},
-            description = "Validate successful linking of GO-SAVER policy - Complete flow")
+            description = "Validate Link Go Saver Policy (Manual) - Complete flow")
     public void goSaverFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -163,6 +174,7 @@ public class GoSaverPolicyTest extends BaseTest {
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
                 "Add Go Saver Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboard");
 
         ReportStep.info("Opening the Go Saver policy journey");
         PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
@@ -178,15 +190,18 @@ public class GoSaverPolicyTest extends BaseTest {
                 "Plan number field should be displayed");
         Assert.assertTrue(goSaverPolicyPage.isDateOfBirthFieldDisplayed(),
                 "Date of Birth field should be displayed");
+        ReportStep.infoWithScreenshot("Go Saver Policy screen displayed successfully", "GoSaverPolicyScreen");
 
         ReportStep.info("Entering Plan number");
 
         goSaverPolicyPage.enterPlanNumber(planNumber);
+        ReportStep.infoWithScreenshot("Go Saver plan number entered", "GoSaverPlanNumberEntered");
 
         ReportStep.info("Entering DOB");
 
 
         goSaverPolicyPage.enterDateOfBirth(dateOfBirth);
+        ReportStep.infoWithScreenshot("Go Saver date of birth entered", "GoSaverDateOfBirthEntered");
         goSaverPolicyPage.clickVerifyAndLinkButton();
 
         if (goSaverPolicyPage.isPolicyNotLinkedScreenDisplayed()) {

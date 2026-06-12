@@ -34,10 +34,12 @@ public class LegalTermsTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
 
         ReportStep.info("AC1: Tapping Add Motor Policy should open the Terms of Use modal immediately");
 
         PolicyJourneyFlow.openMotorPolicyJourney(legalTermsPage);
+        ReportStep.infoWithScreenshot("Motor policy terms modal displayed successfully", "MotorPolicyTermsModal");
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -53,8 +55,10 @@ public class LegalTermsTest extends BaseTest {
 
         Assert.assertTrue(legalTermsPage.isDashboardDisplayed(),
                 (String) validationMessages.get("dashboardDisplayed"));
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed after closing modal", "MotorPolicyDashboardAfterClose");
 
         PolicyJourneyFlow.openMotorPolicyJourney(legalTermsPage);
+        ReportStep.infoWithScreenshot("Motor policy terms modal reopened successfully", "MotorPolicyTermsModalReopened");
 
         // AC10: accepting the modal should continue to the link policy screen.
         ReportStep.info("AC10: Accepting the modal should continue to Link Your Motor Policy");
@@ -62,6 +66,7 @@ public class LegalTermsTest extends BaseTest {
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreen");
 
         ReportStep.infoWithScreenshot("Link Your Motor Policy (Manual) screen displayed successfully",
                 "LinkPolicyScreen");
@@ -78,7 +83,9 @@ public class LegalTermsTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
         PolicyJourneyFlow.openMotorPolicyJourney(legalTermsPage);
+        ReportStep.infoWithScreenshot("Motor policy terms modal displayed successfully", "MotorPolicyTermsModal");
         PolicyJourneyFlow.openFullTermsScreen(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isBackArrowDisplayed(),
@@ -96,6 +103,8 @@ public class LegalTermsTest extends BaseTest {
                 "I Agree CTA should be displayed on the modal");
         Assert.assertTrue(legalTermsPage.isReadFullTermsCTADisplayed(),
                 "Read Full Terms & Conditions CTA should be displayed on the modal");
+        ReportStep.infoWithScreenshot("Motor policy terms modal restored after back navigation",
+                "MotorPolicyTermsModalAfterBack");
 
         // AC9: accepting full terms should navigate to the policy screen.
         ReportStep.info("AC9: I Agree on the full terms screen should navigate to Link Your Motor Policy");
@@ -103,6 +112,7 @@ public class LegalTermsTest extends BaseTest {
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy screen should be displayed after accepting full terms");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed from full terms", "MotorPolicyLinkFromFullTerms");
 
         ReportStep.infoWithScreenshot("Link Your Motor Policy screen reached from full terms",
                 "LinkPolicyFromFullTerms");
@@ -119,21 +129,26 @@ public class LegalTermsTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
         PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
+        ReportStep.infoWithScreenshot("Motor policy terms modal accepted successfully", "MotorPolicyTermsModalAccepted");
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreen");
 
         legalTermsPage.clickBackButton();
 
         Assert.assertTrue(legalTermsPage.isAddMotorPolicyButtonDisplayed(),
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed after back navigation", "MotorPolicyDashboardAfterBack");
         
         legalTermsPage.clickAddMotorPolicyButton();
 
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed after reopening journey", "MotorPolicyLinkScreenAfterReopen");
 
         ReportStep.infoWithScreenshot("Link Your Motor Policy screen displayed successfully",
                 "LinkPolicyScreen");
@@ -167,14 +182,18 @@ public class LegalTermsTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
         PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreen");
 
         // Enter the first step and continue.
         legalTermsPage.enterTrafficCardNumber(trafficCardNumber);
+        ReportStep.infoWithScreenshot("Traffic card number entered", "MotorPolicyTrafficCardEntered");
         legalTermsPage.clickNextButton();
+        ReportStep.infoWithScreenshot("Motor policy chassis input screen displayed successfully", "MotorPolicyChassisScreen");
 
         legalTermsPage.clickLinkPolicy();
         healthCardNumberPage.closeIOSKeyboard();
@@ -182,6 +201,7 @@ public class LegalTermsTest extends BaseTest {
         legalTermsPage.clickChassisfield();
 
         legalTermsPage.enterChasisNumber(chassisNumber);
+        ReportStep.infoWithScreenshot("Chassis number entered", "MotorPolicyChassisEntered");
         legalTermsPage.clickVerifyandLinkButton();
 
         if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
@@ -219,13 +239,16 @@ public class LegalTermsTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
         PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreen");
 
 
         legalTermsPage.clickLinkPolicy();
+        ReportStep.infoWithScreenshot("Motor policy upload selection screen displayed successfully", "MotorPolicyUploadScreen");
         legalTermsPage.clickVerifyandLinkButton();
 
         if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
