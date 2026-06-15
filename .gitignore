@@ -1,0 +1,73 @@
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+ 
+.mvn/timing.properties
+ 
+# https://github.com/takari/maven-wrapper#usage-without-binary-jar
+.mvn/wrapper/maven-wrapper.jar
+ 
+# IDE Files
+.idea/
+.vscode/
+*.iml
+.slingshot
+.slingshot.config.js
+ 
+# OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.AppleDouble
+.LSOverride
+._*
+ 
+# Temporary Files
+temp/
+tmp/
+*.tmp
+*.temp
+ 
+# Allure
+allure-results/
+allure-report/
+ 
+# TestNG Output
+test-output/
+ 
+# BrowserStack
+browserstack-javaagent.log
+browserstack-javaagent.debug.log
+ 
+# Node Modules
+visual/node_modules/
+mySukoonMobileApp/visual/node_modules/
+ 
+# Maven Target
+mySukoonMobileApp/target/
+ 
+# Reports
+mySukoonMobileApp/reports/**/*.html
+mySukoonMobileApp/reports/**/*.png
+mySukoonMobileApp/reports/**/*.jpg
+mySukoonMobileApp/reports/**/*.json
+ 
+# Logs Inside Framework
+mySukoonMobileApp/reports/logs/**/*.log
+mySukoonMobileApp/logs/**/*.log
+ 
+# Visual Generated Files
+mySukoonMobileApp/src/test/resources/visual/actual/**/*.png
+mySukoonMobileApp/src/test/resources/visual/cropped/**/*.png
+mySukoonMobileApp/src/test/resources/visual/diff/**/*.png
+mySukoonMobileApp/src/test/resources/visual/normalized/**/*.png
+ 
+# Mobile App Binaries
+mySukoonMobileApp/src/test/resources/apps/**/*.apk
+mySukoonMobileApp/src/test/resources/apps/**/*.app
+mySukoonMobileApp/src/test/resources/apps/**/*.ipa

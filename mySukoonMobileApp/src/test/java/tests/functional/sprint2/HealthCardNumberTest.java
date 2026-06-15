@@ -26,7 +26,7 @@ public class HealthCardNumberTest extends BaseTest {
     private SSOLoginRegisterForgotPasswordPage ssoLoginRegisterForgotPasswordPage;
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Terms Modal Display and Navigation, selecting helath card option")
+            description = "Link Health Policy via Health Card Number (Manual) - Validate T&C Modal Display, Agree and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -54,7 +54,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate Read Full T&C and Back Navigation")
+            description = "Link Health Policy via Health Card Number (Manual) - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsAndBackNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -95,7 +95,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthcard"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Validate T&C Close and Back Actions")
+            description = "Link Health Policy via Health Card Number (Manual) - Validate T&C Close and Back Actions")
     public void testModalCloseAndBackActions() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -153,7 +153,7 @@ public class HealthCardNumberTest extends BaseTest {
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyE", "healthcardE"},
-            description = "Validate Link Health Policy via Health Card Number (Manual) - Complete flow")
+            description = "Link Health Policy via Health Card Number (Manual) - Validate sucessful linking of Health Card Policy")
     public void testLinkHealthPolicyCompleteFlow() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);

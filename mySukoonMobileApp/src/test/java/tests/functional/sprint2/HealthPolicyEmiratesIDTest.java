@@ -29,7 +29,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 //     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Validate T&C Display and Navigation - via Emirates ID (Manual) ")
+            description = "Link Health Policy via Emirates ID (Manual) - Validate T&C Modal Display, Agree and Navigation ")
     public void testHealthPolicyLinkFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -89,7 +89,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Link Health Policy via Emirates ID  - Validate Read Full T&C, close T&C, Restart journey, Agree T&C, Enter Emirates ID screen  ")//. 3 screenshots
+            description = "Link Health Policy via Emirates ID (Manual)  - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -131,7 +131,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
-            description = "Validate Link Health Policy via Emirates ID (Manual)  - Validate T&C Close and Back Actions")
+            description = "Link Health Policy via Emirates ID (Manual)  - Validate T&C Close and Back Actions")
     public void linkHealthBackButton() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -170,7 +170,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functionalE", "sprint2", "policyE", "healthpolicyE"},
-            description = "Validate successfull linking of health policy via Emirated ID") 
+            description = "Link Health Policy via Emirates ID (Manual) - Validate sucessful linking of Health Card Policy") 
                 public void linkHealthFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
@@ -249,7 +249,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     }
 
     @Test(groups = {"functionalE", "sprint2", "healthUpload"},
-            description = "Validate Link Health Policy via Emirates ID (File Upload)")
+            description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkHealthFlowByUploadingFile() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
         legalTermsPage = createPage(LegalTermsPage::new);
