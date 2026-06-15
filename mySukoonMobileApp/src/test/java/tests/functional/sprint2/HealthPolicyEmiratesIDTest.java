@@ -6,7 +6,7 @@ import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
 import framework.media.MediaPreparer;
 import framework.pages.HealthPolicyEmiratesIDPage;
-import framework.pages.LegalTermsPage;
+import framework.pages.MotorPolicyPage;
 import framework.utils.DebugUtil;
 import framework.reports.ReportStep;
 import framework.utils.DataReader;
@@ -19,7 +19,7 @@ import java.util.Map;
 public class HealthPolicyEmiratesIDTest extends BaseTest {
 
     private HealthPolicyEmiratesIDPage healthPolicyPage;
-    private LegalTermsPage legalTermsPage;
+    private MotorPolicyPage legalTermsPage;
 
 //     @Override
 //     protected void prepareTestMedia() {
@@ -32,7 +32,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
             description = "Link Health Policy via Emirates ID (Manual) - Validate T&C Modal Display, Agree and Navigation ")
     public void testHealthPolicyLinkFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         @SuppressWarnings("unchecked")
         Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
@@ -92,7 +92,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
             description = "Link Health Policy via Emirates ID (Manual)  - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         // Open the modal before navigating into the full terms screen.
         ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
@@ -134,7 +134,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
             description = "Link Health Policy via Emirates ID (Manual)  - Validate T&C Close and Back Actions")
     public void linkHealthBackButton() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         // Open the journey and accept the modal to reach policy selection.
         ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
@@ -173,7 +173,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
             description = "Link Health Policy via Emirates ID (Manual) - Validate sucessful linking of Health Card Policy") 
                 public void linkHealthFlow() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         @SuppressWarnings("unchecked")
         Map<String, Object> healthPolicyData = (Map<String, Object>) DataLoader.get("sukoon-content.json",
@@ -252,7 +252,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
             description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkHealthFlowByUploadingFile() {
         healthPolicyPage = createPage(HealthPolicyEmiratesIDPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
                 healthPolicyPage::waitForDashboardToLoad,

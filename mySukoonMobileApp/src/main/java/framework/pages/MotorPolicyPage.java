@@ -8,9 +8,9 @@ import org.openqa.selenium.By;
 import java.util.HashMap;
 import java.util.Map;
 
-public class LegalTermsPage extends BasePage {
+public class MotorPolicyPage extends BasePage {
 
-    public LegalTermsPage(AppiumDriver driver) {
+    public MotorPolicyPage(AppiumDriver driver) {
         super(driver);
     }
 

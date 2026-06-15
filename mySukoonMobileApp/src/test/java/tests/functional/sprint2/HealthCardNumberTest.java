@@ -7,7 +7,7 @@ import framework.flows.PolicyJourneyFlow;
 import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
 import framework.pages.HealthPolicyEmiratesIDPage;
-import framework.pages.LegalTermsPage;
+import framework.pages.MotorPolicyPage;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.reports.ReportStep;
 import framework.utils.DataReader;
@@ -21,7 +21,7 @@ public class HealthCardNumberTest extends BaseTest {
 
 
     private HealthCardNumberPage healthCardNumberPage;
-    private LegalTermsPage legalTermsPage;
+    private MotorPolicyPage legalTermsPage;
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private SSOLoginRegisterForgotPasswordPage ssoLoginRegisterForgotPasswordPage;
 
@@ -29,7 +29,7 @@ public class HealthCardNumberTest extends BaseTest {
             description = "Link Health Policy via Health Card Number (Manual) - Validate T&C Modal Display, Agree and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
@@ -57,7 +57,7 @@ public class HealthCardNumberTest extends BaseTest {
             description = "Link Health Policy via Health Card Number (Manual) - Validate Read Full T&C and Back Navigation")
     public void testReadFullTermsAndBackNavigation() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
@@ -98,7 +98,7 @@ public class HealthCardNumberTest extends BaseTest {
             description = "Link Health Policy via Health Card Number (Manual) - Validate T&C Close and Back Actions")
     public void testModalCloseAndBackActions() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
@@ -156,7 +156,7 @@ public class HealthCardNumberTest extends BaseTest {
             description = "Link Health Policy via Health Card Number (Manual) - Validate sucessful linking of Health Card Policy")
     public void testLinkHealthPolicyCompleteFlow() {
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
         ssoLoginRegisterForgotPasswordPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
 

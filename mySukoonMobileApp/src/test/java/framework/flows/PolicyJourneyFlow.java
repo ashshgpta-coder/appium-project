@@ -1,7 +1,7 @@
 package framework.flows;
 
 import framework.pages.HealthPolicyEmiratesIDPage;
-import framework.pages.LegalTermsPage;
+import framework.pages.MotorPolicyPage;
 import framework.reports.ReportStep;
 import framework.pages.GoSaverPolicyPage;
 import org.testng.Assert;
@@ -19,7 +19,7 @@ public final class PolicyJourneyFlow {
 
     public static void openHealthPolicyJourney(
             HealthPolicyEmiratesIDPage healthPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         healthPolicyPage.clickAddHealthPolicyButton();
         legalTermsPage.waitForTermsModalToLoad();
@@ -28,7 +28,7 @@ public final class PolicyJourneyFlow {
 
     public static void acceptHealthPolicyTerms(
             HealthPolicyEmiratesIDPage healthPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         legalTermsPage.clickAgreeButtonModal();
         ReportStep.info("clicked on accept in terms modal");
@@ -37,7 +37,7 @@ public final class PolicyJourneyFlow {
 
     public static void openHealthPolicyJourneyAndAcceptTerms(
             HealthPolicyEmiratesIDPage healthPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         openHealthPolicyJourney(healthPolicyPage, legalTermsPage);
         acceptHealthPolicyTerms(healthPolicyPage, legalTermsPage);
@@ -50,7 +50,7 @@ public final class PolicyJourneyFlow {
 
     public static void openHealthPolicyJourneyAndOpenEmiratesIdScreen(
             HealthPolicyEmiratesIDPage healthPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         openHealthPolicyJourneyAndAcceptTerms(healthPolicyPage, legalTermsPage);
         openEmiratesIdScreen(healthPolicyPage);
@@ -60,31 +60,31 @@ public final class PolicyJourneyFlow {
     // MOTOR POLICY JOURNEY
     // ================================
 
-    public static void openMotorPolicyJourney(LegalTermsPage legalTermsPage) {
+    public static void openMotorPolicyJourney(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickAddMotorPolicyButton();
         legalTermsPage.waitForTermsModalToLoad();
     }
 
-    public static void acceptMotorPolicyTerms(LegalTermsPage legalTermsPage) {
+    public static void acceptMotorPolicyTerms(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickAgreeButtonModal();
     }
 
-    public static void openMotorPolicyJourneyAndAcceptTerms(LegalTermsPage legalTermsPage) {
+    public static void openMotorPolicyJourneyAndAcceptTerms(MotorPolicyPage legalTermsPage) {
         openMotorPolicyJourney(legalTermsPage);
         acceptMotorPolicyTerms(legalTermsPage);
     }
 
-    public static void openFullTermsScreen(LegalTermsPage legalTermsPage) {
+    public static void openFullTermsScreen(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickReadFullTermsCTA();
         legalTermsPage.waitForFullTermsScreenToLoad();
     }
 
-    public static void returnToTermsModalFromFullTerms(LegalTermsPage legalTermsPage) {
+    public static void returnToTermsModalFromFullTerms(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickBackArrow();
         legalTermsPage.waitForTermsModalToLoad();
     }
 
-    public static void acceptFullTermsAndContinue(LegalTermsPage legalTermsPage) {
+    public static void acceptFullTermsAndContinue(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickReadFullTermsCTA();
         legalTermsPage.waitForFullTermsScreenToLoad();
         legalTermsPage.clickAgreeButtonFull();
@@ -96,7 +96,7 @@ public final class PolicyJourneyFlow {
 
     public static void openGoSaverPolicyJourney(
             GoSaverPolicyPage goSaverPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         goSaverPolicyPage.clickAddGoSaverPolicyButton();
         legalTermsPage.waitForTermsModalToLoad();
@@ -104,7 +104,7 @@ public final class PolicyJourneyFlow {
 
     public static void acceptGoSaverPolicyTerms(
             GoSaverPolicyPage goSaverPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         legalTermsPage.clickAgreeButtonModal();
         goSaverPolicyPage.waitForGoSaverPolicyScreenToLoad();
@@ -112,7 +112,7 @@ public final class PolicyJourneyFlow {
 
     public static void openGoSaverPolicyJourneyAndAcceptTerms(
             GoSaverPolicyPage goSaverPolicyPage,
-            LegalTermsPage legalTermsPage) {
+            MotorPolicyPage legalTermsPage) {
 
         openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
         acceptGoSaverPolicyTerms(goSaverPolicyPage, legalTermsPage);

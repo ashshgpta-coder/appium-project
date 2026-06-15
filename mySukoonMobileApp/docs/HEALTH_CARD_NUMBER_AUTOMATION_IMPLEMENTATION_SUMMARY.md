@@ -252,7 +252,7 @@ mvn test -Dexecution=browserstack \
 ## Framework Architecture Adherence
 
 ### ✅ Followed Existing Patterns
-1. **Page Object Model**: Followed LegalTermsPage.java structure
+1. **Page Object Model**: Followed MotorPolicyPage.java structure
 2. **Test Class Structure**: Followed MotorPolicyTest.java patterns
 3. **BasePage Methods**: Reused existing methods (click, isDisplayed, getText, type, etc.)
 4. **Platform Generic**: Android and iOS locators separated, methods use platform detection

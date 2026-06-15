@@ -4,7 +4,7 @@ import framework.base.BaseTest;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
 import framework.pages.GoSaverPolicyPage;
-import framework.pages.LegalTermsPage;
+import framework.pages.MotorPolicyPage;
 import framework.reports.ReportStep;
 import framework.utils.DataReader;
 
@@ -18,13 +18,13 @@ import data.DataLoader;
 public class GoSaverPolicyTest extends BaseTest {
 
     private GoSaverPolicyPage goSaverPolicyPage;
-    private LegalTermsPage legalTermsPage;
+    private MotorPolicyPage legalTermsPage;
 
     @Test(groups = {"functional", "sprint2", "policyg", "gosaver"},
             description = "Validate Link Go Saver Policy (Manual) - Validate Terms Modal Display and Navigation")
     public void testTermsModalDisplayAndNavigation() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
                 goSaverPolicyPage::waitForDashboardToLoad,
@@ -66,7 +66,7 @@ public class GoSaverPolicyTest extends BaseTest {
             description = "Validate Link Go Saver Policy (Manual) - Validate Read Full Terms Full Screen and Back Navigation")
     public void testReadFullTermsNavigationFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
                 goSaverPolicyPage::waitForDashboardToLoad,
@@ -115,7 +115,7 @@ public class GoSaverPolicyTest extends BaseTest {
             description = "Validate Link Go Saver Policy (Manual) - Validate Modal Close and Back Actions")
     public void goSaverBackButton() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
         PolicyJourneyFlow.loginAndAssertDashboard(
                 goSaverPolicyPage::waitForDashboardToLoad,
@@ -146,7 +146,7 @@ public class GoSaverPolicyTest extends BaseTest {
             description = "Validate Link Go Saver Policy (Manual) - Complete flow")
     public void goSaverFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
-        legalTermsPage = createPage(LegalTermsPage::new);
+        legalTermsPage = createPage(MotorPolicyPage::new);
 
          @SuppressWarnings("unchecked")
         Map<String, Object> goSaver = (Map<String, Object>) DataLoader.get("sukoon-content.json",
