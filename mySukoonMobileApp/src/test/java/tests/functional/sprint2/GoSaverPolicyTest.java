@@ -207,29 +207,33 @@ public class GoSaverPolicyTest extends BaseTest {
         goSaverPolicyPage.enterDateOfBirth(dateOfBirth);
          ReportStep.infoWithScreenshot("Go Saver date of birth entered", "EGoSaverDateOfBirthEntered");
 
-       // ssoLoginRegisterForgotPasswordPage.closeKeyboardIfVisible();
+        ReportStep.info("Go Saver debug - dismissing keyboard after DOB entry");
+        ssoLoginRegisterForgotPasswordPage.closeKeyboardIfVisible();
 
-        healthCardNumberPage.closeIOSKeyboard();
-        
-        goSaverPolicyPage.isVerifyAndLinkDisplayed();
+        ReportStep.info("Go Saver debug - checking CTA state before scroll");
+        goSaverPolicyPage.debugVerifyAndLinkButtonState();
+        ReportStep.info("Go Saver debug - scrolling to Verify & Link CTA");
+        goSaverPolicyPage.scrollToVerifyAndLinkButton();
+        ReportStep.info("Go Saver debug - tapping Verify & Link CTA");
         goSaverPolicyPage.clickVerifyAndLinkButton();
 
-        
-            Assert.assertTrue(goSaverPolicyPage.isPolicyLinkedScreenDisplayed(),
-                    "Policy linked screen should be displayed");
-            Assert.assertTrue(goSaverPolicyPage.isViewPolicyButtonDisplayed(),
-                    "View Policy Details button should be displayed");
-            Assert.assertTrue(goSaverPolicyPage.isBackToHomePolicyLinkedButtonDisplayed(),
-                    "Back to Home button should be displayed");
-            ReportStep.infoWithScreenshot("Go Saver Policy Linked screen displayed successfully",
-                    "EGoSaverPolicyLinked");
-        
-        legalTermsPage.clickBackToHomePolicyLinkedButton();
-        
-        goSaverPolicyPage.isDashboardLinkedDisplayed();
+        ReportStep.info("Go Saver debug - linked screen visible after tap: "
+                + goSaverPolicyPage.isPolicyLinkedScreenDisplayed());
 
+        Assert.assertTrue(goSaverPolicyPage.isPolicyLinkedScreenDisplayed(),
+                "Policy linked screen should be displayed");
+        Assert.assertTrue(goSaverPolicyPage.isViewPolicyButtonDisplayed(),
+                "View Policy Details button should be displayed");
+        Assert.assertTrue(goSaverPolicyPage.isBackToHomePolicyLinkedButtonDisplayed(),
+                "Back to Home button should be displayed");
         ReportStep.infoWithScreenshot("Go Saver Policy Linked screen displayed successfully",
-                    "EGoSaverPolicyLinkedDashboard");
+                "EGoSaverPolicyLinked");
+
+        goSaverPolicyPage.clickBackToHomePolicyLinkedButton();
+        Assert.assertTrue(goSaverPolicyPage.isDashboardLinkedDisplayed(),
+                "Linked dashboard should be displayed");
+        ReportStep.infoWithScreenshot("Go Saver Policy Linked dashboard displayed successfully",
+                "EGoSaverPolicyLinkedDashboard");
         
     }
 }

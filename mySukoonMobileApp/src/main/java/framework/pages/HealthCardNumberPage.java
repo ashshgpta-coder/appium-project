@@ -341,7 +341,11 @@ public class HealthCardNumberPage extends BasePage {
 
     public void closeIOSKeyboard() {
         try {
-            driver.findElement(AppiumBy.accessibilityId("Return")).click();
+            try {
+                driver.executeScript("mobile: dismissKeyboard", new HashMap<String, Object>());
+            } catch (Exception dismissFailure) {
+                driver.findElement(AppiumBy.accessibilityId("Return")).click();
+            }
         } catch (Exception e) {
             System.out.println("Return button not found");
         }

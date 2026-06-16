@@ -22,12 +22,12 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
 
-//     @Override
-//     protected void prepareTestMedia() {
-//         // Prepare media used by the upload flows.
-//         MediaPreparer.prepareFile(
-//         DataReader.get("data/healthPdf.json", "selfDummy.file"));
-//     }
+    @Override
+    protected void prepareTestMedia() {
+        // Prepare media used by the upload flows.
+        MediaPreparer.prepareImage(
+        DataReader.get("data/healthImage.json", "self.file"));
+    }
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
             description = "Link Health Policy via Emirates ID (Manual) - Validate T&C Modal Display, Agree and Navigation ")
@@ -289,7 +289,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
                 "EmiratesPolicyLinked");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "healthUpload"},
+    @Test(groups = {"functionalE", "sprint2", "healthUploadd"},
             description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkHealthFlowByUploadingFile() {
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
@@ -321,12 +321,15 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         ReportStep.info("Selecting Emirates ID");
         PolicyJourneyFlow.openEmiratesIdScreen(healthPolicyEmiratesIDPage);
 
+        DebugUtil.pause();
+
         Assert.assertTrue(healthPolicyEmiratesIDPage.isEmiratedIDDisplayed(),
                 "Emirates field should be displayed");
 
+
         // Upload a PDF from injected files.
         healthPolicyEmiratesIDPage.clickEmiratesUpload();
-        DebugUtil.pause();
+        
         
         healthPolicyEmiratesIDPage.selectFileFromInjectedFiles();
 

@@ -3,9 +3,9 @@ package framework.pages;
 import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.ios.IOSDriver;
 
 import java.util.Collections;
+import java.util.HashMap;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
@@ -347,17 +347,41 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     }
 
     public void closeKeyboardIfVisible() {
-
         try {
-
-            driver.navigate().back();
-
+            String platform = driver.getCapabilities().getPlatformName().name();
+            if (platform.equalsIgnoreCase("ios")) {
+                try {
+                    driver.executeScript("mobile: dismissKeyboard", new HashMap<String, Object>());
+                } catch (Exception dismissFailure) {
+                    try {
+                        tapAt(200, 260);
+                    } catch (Exception tapFailure) {
+                        try {
+                            driver.findElement(AppiumBy.accessibilityId("Return")).click();
+                        } catch (Exception returnKeyFailure) {
+                            driver.navigate().back();
+                        }
+                    }
+                }
+            } else {
+                driver.navigate().back();
+            }
             System.out.println("Keyboard dismissed");
-
         } catch (Exception e) {
-
             System.out.println("Unable to dismiss keyboard");
         }
+    }
+
+    private void tapAt(int x, int y) {
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence tap = new Sequence(finger, 1);
+
+        tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), x, y));
+        tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+        tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(tap));
     }
 
     public void enterRegisterEmail(String email) {

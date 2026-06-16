@@ -3,8 +3,17 @@ package framework.pages;
 import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import java.time.Duration;
+import java.util.Collections;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
+import java.util.HashMap;
+import java.util.Map;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 
 public class GoSaverPolicyPage extends BasePage {
 
@@ -67,7 +76,7 @@ public class GoSaverPolicyPage extends BasePage {
             "new UiSelector().resourceId(\"link-go-saver-form-dob\")"); //id - link-go-saver-form-dob.  // email- new UiSelector().resourceId("link-go-saver-form-email")
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("link-go-saver-form-dob"); // email - link-go-saver-form-email
     private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("VERIFY & LINK POLICY"); //ui - new UiSelector().resourceId("go-saver-template-cta-button")
-    private final By iosVerifyAndLinkButton = AppiumBy.iOSClassChain("go-saver-template-cta-button"); //chain- go-saver-template-cta-button               
+    private final By iosVerifyAndLinkButton = AppiumBy.accessibilityId("go-saver-template-cta-button"); //chain- **/XCUIElementTypeOther[`name == "go-saver-template-cta-button"`]
     private final By androidBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"go-saver-template-header-left-button\")");// id - go-saver-template-header-left-button
     private final By iosBackButton = AppiumBy.accessibilityId("go-saver-template-header-left-button"); // ios class - **/XCUIElementTypeButton[`name == "go-saver-template-header-left-button"`]
 
@@ -78,9 +87,9 @@ public class GoSaverPolicyPage extends BasePage {
     private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("PLAN LINKED SUCCESSFULLY");
     private final By iosPolicyLinkedScreen = AppiumBy.accessibilityId("PLAN LINKED SUCCESSFULLY");
     private final By androidViewPolicyButton = AppiumBy.accessibilityId("View Plan Details");
-    private final By iosViewPolicyButton = AppiumBy.accessibilityId("View Plan Details");
+    private final By iosViewPolicyButton = AppiumBy.accessibilityId("policy-linked-success-screen-view-policy-details");
     private final By androidBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
-    private final By iosBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
+    private final By iosBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("policy-linked-success-screen-back-to-home");
     private final By androidPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");
     private final By iosPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");
     private final By androidTryAgainButton = AppiumBy.accessibilityId("TRY Again");
@@ -239,6 +248,17 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void clickVerifyAndLinkButton() {
+        String platform = driver.getCapabilities().getPlatformName().name();
+
+        if (platform.equalsIgnoreCase("ios")) {
+            debugVerifyAndLinkButtonState();
+            scrollToVerifyAndLinkButton();
+            staticWait(1);
+            tap(driver.findElement(iosVerifyAndLinkButton));
+            System.out.println("Go Saver CTA tap executed on iOS");
+            return;
+        }
+
         click(androidVerifyAndLinkButton, iosVerifyAndLinkButton);
     }
 
@@ -272,6 +292,10 @@ public class GoSaverPolicyPage extends BasePage {
         return isDisplayed(androidBackToHomePolicyLinkedButton, iosBackToHomePolicyLinkedButton);
     }
 
+    public void clickBackToHomePolicyLinkedButton() {
+        click(androidBackToHomePolicyLinkedButton, iosBackToHomePolicyLinkedButton);
+    }
+
     public boolean isPolicyNotLinkedScreenDisplayed() {
         return isDisplayed(androidPolicyNotLinkedScreen, iosPolicyNotLinkedScreen);
     }
@@ -282,5 +306,61 @@ public class GoSaverPolicyPage extends BasePage {
 
     public boolean isBackToHomePolicyNotLinkedButtonDisplayed() {
         return isDisplayed(androidBackToHomePolicyNotLinkedButton, iosBackToHomePolicyNotLinkedButton);
+    }
+
+
+
+    public void scrollToVerifyAndLinkButton() {
+        String platform = driver.getCapabilities().getPlatformName().name();
+
+        if (!platform.equalsIgnoreCase("ios")) {
+            return;
+        }
+
+        try {
+            Map<String, Object> params = new HashMap<>();
+            params.put("direction", "down");
+            params.put("predicateString", "label CONTAINS 'VERIFY & LINK POLICY'");
+            driver.executeScript("mobile: scroll", params);
+        } catch (Exception firstScrollFailure) {
+            System.out.println("Unable to scroll to Verify & Link button on iOS");
+        }
+    }
+
+    public void debugVerifyAndLinkButtonState() {
+        String platform = driver.getCapabilities().getPlatformName().name();
+
+        try {
+            WebElement element = platform.equalsIgnoreCase("ios")
+                    ? driver.findElement(iosVerifyAndLinkButton)
+                    : driver.findElement(androidVerifyAndLinkButton);
+
+            System.out.println("Go Saver CTA debug - platform=" + platform);
+            System.out.println("Go Saver CTA debug - displayed=" + element.isDisplayed());
+            System.out.println("Go Saver CTA debug - enabled=" + element.isEnabled());
+            System.out.println("Go Saver CTA debug - location=" + element.getLocation());
+            System.out.println("Go Saver CTA debug - size=" + element.getSize());
+            System.out.println("Go Saver CTA debug - text=" + element.getText());
+        } catch (Exception e) {
+            System.out.println("Go Saver CTA debug - unable to resolve element: " + e.getMessage());
+        }
+    }
+
+    private void tap(WebElement element) {
+        Point point = element.getLocation();
+        Dimension size = element.getSize();
+
+        int centerX = point.getX() + (size.getWidth() / 2);
+        int centerY = point.getY() + (size.getHeight() / 2);
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence tap = new Sequence(finger, 1);
+
+        tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), centerX, centerY));
+        tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+        tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(tap));
     }
 }
