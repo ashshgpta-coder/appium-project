@@ -139,6 +139,13 @@ public class MotorPolicyPage extends BasePage {
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidAddMotorPolicyButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"options-motor-policy\")");
+
+     private final By androidHealthDashboard = AppiumBy.androidUIAutomator("new UiSelector().text(\"Health insurance\")");
+    private final By androidHealthCardNumberFetch = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"animated-carousel-card-details-0-row1-item1-value\")"); //id - animated-carousel-card-details-0-row1-item1-value
+    private final By androidEmiratesIDFetch = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"animated-carousel-card-details-0-row2-item1-value\")"); //id- animated-carousel-card-details-0-row2-item1-value
+
+    private final By androidMotorDashboard = AppiumBy.androidUIAutomator("new UiSelector().text(\"Motor insurance\")");
+    private final By androidMotorPolicyNumberFetch = AppiumBy.androidUIAutomator("new UiSelector().text(\"0102010502408187000001\")"); //id - animated-carousel-card-details-0-row1-item1-value
                                                                     
 
     // ================================
@@ -147,6 +154,13 @@ public class MotorPolicyPage extends BasePage {
 
     private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
     private final By iosAddMotorPolicyButton = AppiumBy.accessibilityId("options-motor-policy");
+    private final By iosHealthDashboard = AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Health insurance\"`][2]"); //xpath - (//XCUIElementTypeStaticText[@name="Health insurance"])[2]
+    private final By iosHealthCardNumberFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row1-item1-value"); //class-chain -   **/XCUIElementTypeStaticText[`name == "animated-carousel-card-details-0-row1-item1-value"`]
+    private final By iosEmiratesIDFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row2-item1-value"); //iclass-chain -   **/XCUIElementTypeStaticText[`name == "animated-carousel-card-details-0-row2-item1-value"`]
+
+    private final By iosMotorDashboard = AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Motor insurance\"`][2]");// xpath - (//XCUIElementTypeStaticText[@name="Motor insurance"])[2]
+    private final By iosMotorPolicyNumberFetch = AppiumBy.accessibilityId("animated-carousel-card-expandable-0"); // class-chain - **/XCUIElementTypeOther[`name == "animated-carousel-card-expandable-0"`]
+
 
     // ================================
     // LEGAL TERMS MODAL - VALIDATIONS
@@ -375,6 +389,26 @@ public class MotorPolicyPage extends BasePage {
     // DASHBOARD - VALIDATIONS
     // ================================
 
+     public boolean isHealthDashboardDisplayed() {
+        return isDisplayed(androidHealthDashboard, iosHealthDashboard);
+    }
+
+    public boolean isHealthCardNumberFetchDisplayed() {
+        return isDisplayed(androidHealthCardNumberFetch, iosHealthCardNumberFetch);
+    }
+
+    public boolean isEmiratesIDFetchDisplayed() {
+        return isDisplayed(androidEmiratesIDFetch, iosEmiratesIDFetch);
+    }
+
+    public boolean isMotorDashboardDisplayed() {
+        return isDisplayed(androidMotorDashboard, iosMotorDashboard);
+    }
+
+    public boolean isMotorPolicyNumberFetchDisplayed() {
+        return isDisplayed(androidMotorPolicyNumberFetch, iosMotorPolicyNumberFetch);
+    }
+
     public boolean isDashboardDisplayed() {
         return isDisplayed(androidDashboardHomeTab, iosDashboardHomeTab);
     }
@@ -387,9 +421,34 @@ public class MotorPolicyPage extends BasePage {
     // DASHBOARD - ACTIONS
     // ================================
 
+     // ================================
+    // DASHBOARD - ACTIONS
+    // ================================
+
+    public void clickHealthDashboard() {
+        click(androidHealthDashboard, iosHealthDashboard);
+    }
+
+    public void clickHealthCardNumberFetch() {
+        click(androidHealthCardNumberFetch, iosHealthCardNumberFetch);
+    }
+
+    public void clickEmiratesIDFetch() {
+        click(androidEmiratesIDFetch, iosEmiratesIDFetch);
+    }
+
+    public void clickMotorDashboard() {
+        click(androidMotorDashboard, iosMotorDashboard);
+    }
+
+    public void clickMotorPolicyNumberFetch() {
+        click(androidMotorPolicyNumberFetch, iosMotorPolicyNumberFetch);
+    }
+
     public void clickAddMotorPolicyButton() {
         click(androidAddMotorPolicyButton, iosAddMotorPolicyButton);
     }
+
 
     // ================================
     // LINKED POLICY - VALIDATIONS

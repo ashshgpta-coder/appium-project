@@ -238,27 +238,23 @@ public class MotorPolicyTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
-        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "EMotorPolicyDashboard");
         PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
-        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreen");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "EMotorPolicyLinkScreen");
 
 
         legalTermsPage.clickLinkPolicy();
-        ReportStep.infoWithScreenshot("Motor policy upload selection screen displayed successfully", "MotorPolicyUploadScreen");
+        ReportStep.infoWithScreenshot("Motor policy upload selection screen displayed successfully", "EMotorPolicyUploadScreen");
         legalTermsPage.clickVerifyandLinkButton();
 
-        if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
-            legalTermsPage.isErrorScreenDisplayed();
-            ReportStep.infoWithScreenshot("Policy Not Linked screen displayed successfully",
-                    "LinkPolicyScreen");
-        } else {
+      
             legalTermsPage.isViewPolicyButtonDisplayed();
             legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
             ReportStep.infoWithScreenshot("Link Motor (File upload) - Policy Linked screen displayed successfully ",
-                    "LinkPolicyScreen");
-        }
+                    "LinkPolicyScreeen");
+        
     }
 }

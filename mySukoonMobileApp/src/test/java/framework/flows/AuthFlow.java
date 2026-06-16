@@ -64,7 +64,9 @@ public final class AuthFlow {
         ssoPage.closeKeyboardIfVisible();
         ssoPage.clickLoginButton();
         ReportStep.info("Log in button clicked");
-        ssoPage.clickSkipForNowButton();
+
+           
+        ssoPage.clickRemindMeLaterButton();
 
         if (waitForDashboardToLoad != null) {
             waitForDashboardToLoad.run();

@@ -148,6 +148,8 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By androidEnableBiometricsButton = AppiumBy
             .androidUIAutomator("new UiSelector().text(\"ENABLE BIOMETRICS\")");
     private final By androidSkipForNowButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"Skip for now\")");
+    private final By androidRemindMeLaterButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"biometrics-setup-sheet-main-cta\")"); // new UiSelector().text("REMIND ME LATER") // ios- biometrics-setup-sheet-main-cta // chain - **/XCUIElementTypeOther[`name == "biometrics-setup-sheet-main-cta"`]
+
 
     private final By androidBiometricNotEnabledHeading = AppiumBy
             .xpath("//android.widget.TextView[@text='BIOMETRICS NOT ENABLED']");
@@ -168,9 +170,11 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By iosEnableBiometricsHeading = AppiumBy.accessibilityId("Enable biometric login screen");
     private final By iosEnableBiometricsButton = AppiumBy.accessibilityId("biometric-setup-screen-main-cta");
     private final By iosSkipForNowButton = AppiumBy.accessibilityId("biometric-setup-screen-skip-link");
+    private final By iosRemindMeLaterButton = AppiumBy.accessibilityId("biometrics-setup-sheet-main-cta");
+    
 
     private final By iosBiometricNotEnabledHeading = AppiumBy.accessibilityId("Enable biometric login screen");
-    private final By iosBiometricCloseButton = AppiumBy.accessibilityId("bottom-sheet-modal-close-button");
+    private final By iosBiometricCloseButton = AppiumBy.accessibilityId("bottom-sheet-modal-close-button"); //bottom-sheet-modal-close-button
 
     // Dashboard Bottom Navigation
     private final By iosHomeTab = AppiumBy.accessibilityId("Home");
@@ -590,6 +594,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     public void clickSkipForNowButton() {
         click(androidSkipForNowButton, iosSkipForNowButton);
+    }
+
+     public void clickRemindMeLaterButton() {
+        click(androidRemindMeLaterButton, iosRemindMeLaterButton);
     }
 
     public void clickBiometricCloseButton() {

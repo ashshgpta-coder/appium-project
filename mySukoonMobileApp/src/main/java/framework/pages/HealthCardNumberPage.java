@@ -49,20 +49,21 @@ public class HealthCardNumberPage extends BasePage {
     // LINK YOUR POLICY SCREEN
     // ================================
 
-    private final By androidHealthCardNumberOption = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-card-option\")"); // //Health Card Number. Use your insurance health card number.
+    private final By androidHealthCardNumberOption = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-card-option\")"); // //Health Card Number. Use your insurance health card number. // new UiSelector().text("Health Card Number")
+    private final By androidHealthCardNumberOption2 = AppiumBy.androidUIAutomator("new UiSelector().text(\"Health Card Number\")"); // //Health Card Number. Use your insurance health card number. // new UiSelector().text("Health Card Number")
     private final By iosHealthCardNumberOption = AppiumBy.accessibilityId("health-card-option");
 
     // ================================
     // HEALTH CARD NUMBER SCREEN
     // ================================
 
-    private final By androidHealthCardNumberScreen = AppiumBy.accessibilityId("TODO_HEALTH_CARD_NUMBER_SCREEN");
-    private final By androidHealthCardNumberField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"HealthCardLinkingScreen-step-1-input\")"); // HealthCardLinkingScreen-step-1-input. //new UiSelector().resourceId(\"HealthCardLinkingScreen-step-1-input\")
-    private final By androidDateOfBirthField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"HealthCardLinkingScreen-step-2-input\")"); //id -  HealthCardLinkingScreen-step-2-input
+    
+    private final By androidHealthCardNumberField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"HealthCardLinkingScreen-step-1-input\")"); // HealthCardLinkingScreen-step-1-input 
+    private final By androidDateOfBirthField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"HealthCardLinkingScreen-step-2-input\")"); // new UiSelector().resourceId("HealthCardLinkingScreen-step-2-input"). // id - HealthCardLinkingScreen-step-2-input
     private final By androidNextButton = AppiumBy.accessibilityId("NEXT"); //new UiSelector().resourceId("HealthCardLinkingScreen-step-1-cta")
     private final By androidVerifyLinkButton = AppiumBy.accessibilityId("Verify & Link Policy"); //new UiSelector().resourceId("HealthCardLinkingScreen-step-2-cta")
 
-    private final By iosHealthCardNumberScreen = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-card-wrapper");
+   
     private final By iosHealthCardNumberField = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-input");
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-2-input");
     private final By iosNextButton = AppiumBy.accessibilityId("HealthCardLinkingScreen-step-1-cta");
@@ -172,14 +173,13 @@ public class HealthCardNumberPage extends BasePage {
     public void clickHealthCardNumberOption() {
         click(androidHealthCardNumberOption, iosHealthCardNumberOption);
     }
+    public void clickHealthCardNumberOption2() {
+        click(androidHealthCardNumberOption2, iosHealthCardNumberOption);
+    }
 
     // ================================
     // HEALTH CARD NUMBER SCREEN - VALIDATIONS
     // ================================
-
-    public boolean isHealthCardNumberScreenDisplayed() {
-        return isDisplayed(androidHealthCardNumberScreen, iosHealthCardNumberScreen);
-    }
 
     public boolean isHealthCardNumberFieldDisplayed() {
         return isDisplayed(androidHealthCardNumberField, iosHealthCardNumberField);

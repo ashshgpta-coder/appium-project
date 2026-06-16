@@ -17,10 +17,14 @@ public class GoSaverPolicyPage extends BasePage {
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
+    private final By androidDashboardLinkedGoSaver = AppiumBy.androidUIAutomator("new UiSelector().description(\"OTHER POLICY, 1\")");
+
     private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
+    private final By iosDashboardLinkedGoSaver = AppiumBy.accessibilityId("OTHER POLICY, 1");
     private final By androidAddGoSaverPolicyButton = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"options-go-saver\")"); // acc- Link Go Saver Plan
     private final By iosAddGoSaverPolicyButton = AppiumBy.accessibilityId("options-go-saver");
+                
 
     // ================================
     // LEGAL TERMS MODAL
@@ -63,7 +67,7 @@ public class GoSaverPolicyPage extends BasePage {
             "new UiSelector().resourceId(\"link-go-saver-form-dob\")"); //id - link-go-saver-form-dob.  // email- new UiSelector().resourceId("link-go-saver-form-email")
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("link-go-saver-form-dob"); // email - link-go-saver-form-email
     private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("VERIFY & LINK POLICY"); //ui - new UiSelector().resourceId("go-saver-template-cta-button")
-    private final By iosVerifyAndLinkButton = AppiumBy.iOSClassChain("go-saver-template-cta-button"); //chain- go-saver-template-cta-button
+    private final By iosVerifyAndLinkButton = AppiumBy.iOSClassChain("go-saver-template-cta-button"); //chain- go-saver-template-cta-button               
     private final By androidBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"go-saver-template-header-left-button\")");// id - go-saver-template-header-left-button
     private final By iosBackButton = AppiumBy.accessibilityId("go-saver-template-header-left-button"); // ios class - **/XCUIElementTypeButton[`name == "go-saver-template-header-left-button"`]
 
@@ -71,10 +75,10 @@ public class GoSaverPolicyPage extends BasePage {
     // VERIFYING / SUCCESS / ERROR
     // ================================
 
-    private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");
-    private final By iosPolicyLinkedScreen = AppiumBy.accessibilityId("POLICY LINKED SUCCESSFULLY");
-    private final By androidViewPolicyButton = AppiumBy.accessibilityId("View Policy Details");
-    private final By iosViewPolicyButton = AppiumBy.accessibilityId("View Policy Details");
+    private final By androidPolicyLinkedScreen = AppiumBy.accessibilityId("PLAN LINKED SUCCESSFULLY");
+    private final By iosPolicyLinkedScreen = AppiumBy.accessibilityId("PLAN LINKED SUCCESSFULLY");
+    private final By androidViewPolicyButton = AppiumBy.accessibilityId("View Plan Details");
+    private final By iosViewPolicyButton = AppiumBy.accessibilityId("View Plan Details");
     private final By androidBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
     private final By iosBackToHomePolicyLinkedButton = AppiumBy.accessibilityId("Back to Home");
     private final By androidPolicyNotLinkedScreen = AppiumBy.accessibilityId("POLICY NOT LINKED");
@@ -91,6 +95,12 @@ public class GoSaverPolicyPage extends BasePage {
     public boolean isDashboardDisplayed() {
         return isDisplayed(androidDashboardHomeTab, iosDashboardHomeTab);
     }
+
+    public boolean isDashboardLinkedDisplayed() {
+        return isDisplayed(androidDashboardLinkedGoSaver, iosDashboardLinkedGoSaver);
+    }
+
+    
 
     public boolean isAddGoSaverPolicyButtonDisplayed() {
         return isDisplayed(androidAddGoSaverPolicyButton, iosAddGoSaverPolicyButton);
@@ -176,6 +186,10 @@ public class GoSaverPolicyPage extends BasePage {
 
     public void clickAgreeButtonFull() {
         click(androidAgreeButtonFull, iosAgreeButtonFull);
+    }
+
+     public void clickPlanNumberField() {
+        click(androidPlanNumberField, iosPlanNumberField);
     }
 
     // ================================

@@ -4,6 +4,7 @@ import data.DataLoader;
 import framework.base.BaseTest;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
+import framework.utils.PageSourceValueUtils;
 import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
 import framework.pages.HealthPolicyEmiratesIDPage;
@@ -50,6 +51,9 @@ public class HealthCardNumberTest extends BaseTest {
 
         // Choose the Health Card Number path.
         healthCardNumberPage.clickHealthCardNumberOption();
+         if(healthCardNumberPage.isHealthcardNumberOptionDisplayed()){
+                healthCardNumberPage.clickHealthCardNumberOption2();
+        }
         ReportStep.infoWithScreenshot("Health Card Number option selected successfully", "HealthCardSelectionScreen");
     }
 
@@ -183,50 +187,86 @@ public class HealthCardNumberTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 healthPolicyEmiratesIDPage::isAddHealthPolicyButtonDisplayed,
                 "Add policy CTA should be displayed");
-        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
+        ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HeealthCardDashboard");
 
-        // Open the health policy journey.
+        //Open the health policy journey.
         ReportStep.info("Opening the health policy journey");
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
-        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
+        ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HeealthCardTermsModal");
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
-        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "LegalTermsModal");
+        ReportStep.infoWithScreenshot("Terms of Use modal validated successfully", "ELegalTermsModal");
 
         PolicyJourneyFlow.acceptHealthPolicyTerms(healthPolicyEmiratesIDPage, legalTermsPage);
 
         Assert.assertTrue(healthCardNumberPage.isHealthcardNumberOptionDisplayed(),
                 "Health card option should be displayed");
-        ReportStep.infoWithScreenshot("Health Card Number selection screen displayed successfully", "HealthCardNumberScreen");
+        ReportStep.infoWithScreenshot("Health Card Number selection screen displayed successfully", "EHealthCardNumberScreen");
 
         // Select Health Card Number and complete the flow.
         ReportStep.info("Selecting Health Card Number");
         healthCardNumberPage.clickHealthCardNumberOption();
 
+        if(healthCardNumberPage.isHealthcardNumberOptionDisplayed()){
+                healthCardNumberPage.clickHealthCardNumberOption2();
+        }
+
         ReportStep.info("Entering Health Card Number and Date of Birth");
         ssoLoginRegisterForgotPasswordPage.closeKeyboardIfVisible();
 
         healthCardNumberPage.enterHealthCardNumber(healthCardNumber);
-        ReportStep.infoWithScreenshot("Health Card Number entered", "HealthCardNumberEntered");
+        ReportStep.infoWithScreenshot("Health Card Number entered", "EHealthCardNumberEntered");
         healthCardNumberPage.clickNextButton();
 
         healthCardNumberPage.enterDateOfBirth(dateOfBirth);
-        ReportStep.infoWithScreenshot("Date of Birth entered", "HealthCardDOBEntered");
+        ReportStep.infoWithScreenshot("Date of Birth entered", "EHealthCardDOBEntered");
         healthCardNumberPage.clickVerifyLinkButton();
+        
 
-        if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
-            legalTermsPage.isErrorScreenDisplayed();
-            ReportStep.infoWithScreenshot(
-                    "Link Health Policy Health Card (Manual) - Policy Not Linked screen displayed successfully",
-                    "LinkPolicyScreen");
-        } else {
-            legalTermsPage.isViewPolicyButtonDisplayed();
-            legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
-            ReportStep.infoWithScreenshot(
-                    "Link Health Policy Health Card (Manual) - Policy Linked screen displayed successfully",
-                    "LinkPolicyScreen");
-        }
+        legalTermsPage.isViewPolicyButtonDisplayed();
+        legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
+
+        legalTermsPage.clickBackToHomePolicyLinkedButton();
+        legalTermsPage.isHealthDashboardDisplayed();
+
+         ReportStep.info("Dashboard page open after linking of policy");
+
+        ReportStep.infoWithScreenshot(
+                    "Dashboard page open after succefully linked of health policy",
+                    "EDashboardLinkPolicyScreen");
+
+
+        legalTermsPage.clickHealthDashboard();
+        Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
+                "I Agree CTA should be displayed on the modal");
+
+        ReportStep.infoWithScreenshot(
+                    "Agree T&C",
+                    "ELinkPolicyScreenTC");
+
+         PolicyJourneyFlow.acceptHealthPolicyTerms(healthPolicyEmiratesIDPage, legalTermsPage);
+
+        legalTermsPage.isHealthCardNumberFetchDisplayed();
+
+
+        ReportStep.infoWithScreenshot(
+                    "Health policy details displayed",
+                    "EViewPolicyScreen");
+
+        String actualHealthCardNumber =
+                healthPolicyEmiratesIDPage.getDashboardHealthCardNumberLast8FromPageSource();
+        ReportStep.info("Fetched Health Card number from page source: " + actualHealthCardNumber);
+        ReportStep.info("Expected Health Card number from JSON: "
+                + PageSourceValueUtils.lastDigits(healthCardNumber, 8));
+
+        Assert.assertEquals(
+                actualHealthCardNumber,
+                PageSourceValueUtils.lastDigits(healthCardNumber, 8),
+                "Dashboard Health Card number should match the JSON value");
+                
+        ReportStep.info("Dashboard Health Card number matched the JSON value");
+
     }
 }

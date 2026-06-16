@@ -493,10 +493,10 @@
   "healthPolicy": {
     "linkPolicyScreenTitle": "Link Health Policy",
     "linkYourPolicyTitle": "LINK YOUR POLICY",
-    "iosEmiratesIdOption": "784200367325899",
-    "iosDateOfBirthLabel": "29/05/2003",
-    "androidEmiratesIdOption": "7784200365284015",
-    "androidDateOfBirthLabel": "27/05/2003",
+    "iosEmiratesIdOption": "784199320761416",
+    "iosDateOfBirthLabel": "19/01/1993",
+    "androidEmiratesIdOption": "784198638306294",
+    "androidDateOfBirthLabel": "24/05/1986",
     "healthCardOption": "Health Card Number",
     "policyLinkedTitle": "POLICY LINKED SUCCESSFULLY",
     "policyLinkedText": "View your coverage, track renewals, and file claims anytime from the app",
@@ -511,8 +511,8 @@
     "androidDateOfBirth": "24/02/1982"
   },
   "GoSaver": {
-      "iosPlanNumber": "GS0011236",
-      "androidPlanNumber": "GS0011294",
+      "iosPlanNumber": "GS20264673",
+      "androidPlanNumber": "GS20264673",
       "iosDOB": "01-01-1980",
       "androidDOB": "01-01-1980"
     },

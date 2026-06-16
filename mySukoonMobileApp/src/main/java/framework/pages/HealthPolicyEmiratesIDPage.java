@@ -1,12 +1,18 @@
 package framework.pages;
 
 import framework.base.BasePage;
+import framework.utils.PageSourceValueUtils;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 public class HealthPolicyEmiratesIDPage extends BasePage {
+
+     private static final String DASHBOARD_HEALTH_CARD_NODE_ID =
+            "animated-carousel-card-details-0-row1-item1-value";
+    private static final String DASHBOARD_EMIRATES_ID_NODE_ID =
+            "animated-carousel-card-details-0-row2-item1-value";
 
     public HealthPolicyEmiratesIDPage(AppiumDriver driver) {
         super(driver);
@@ -426,4 +432,46 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     public void waitForCaptureImage() {
         staticWait(15);
     }
+
+     public String getDashboardEmiratesIdFromPageSource() {
+        return PageSourceValueUtils.extractNodeValue(driver.getPageSource(), DASHBOARD_EMIRATES_ID_NODE_ID);
+    }
+
+    public String getDashboardHealthCardNumberLast8FromPageSource() {
+        return PageSourceValueUtils.lastDigits(
+                PageSourceValueUtils.extractNodeValue(driver.getPageSource(), DASHBOARD_HEALTH_CARD_NODE_ID),
+                8);
+    }
+
+    public boolean isDashboardEmiratesIdMatching(String expectedEmiratesId) {
+        return PageSourceValueUtils.normalizeDigits(getDashboardEmiratesIdFromPageSource())
+                .equals(PageSourceValueUtils.normalizeDigits(expectedEmiratesId));
+    }
+
+    public boolean isDashboardHealthCardNumberMatching(String expectedHealthCardNumber) {
+        return getDashboardHealthCardNumberLast8FromPageSource()
+                .equals(PageSourceValueUtils.lastDigits(expectedHealthCardNumber, 8));
+    }
+
+    public void debugDashboardNodes() {
+    String pageSource = driver.getPageSource();
+
+    for (String line : pageSource.split("\n")) {
+        if (line.contains(DASHBOARD_HEALTH_CARD_NODE_ID) || line.contains(DASHBOARD_EMIRATES_ID_NODE_ID)) {
+            System.out.println(line);
+        }
+    }
+}
+
+    public void printDashboardValues() {
+    String pageSource = driver.getPageSource();
+
+    String healthCardValue = PageSourceValueUtils.extractNodeValue(
+            pageSource, DASHBOARD_HEALTH_CARD_NODE_ID);
+    String emiratesIdValue = PageSourceValueUtils.extractNodeValue(
+            pageSource, DASHBOARD_EMIRATES_ID_NODE_ID);
+
+    System.out.println("Health card value: " + healthCardValue);
+    System.out.println("Emirates ID value: " + emiratesIdValue);
+}
 }
