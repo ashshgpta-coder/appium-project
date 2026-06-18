@@ -29,7 +29,6 @@ import java.util.function.Function;
 public class BaseTest {
 
     private static final Logger logger = LoggerUtils.getLogger(BaseTest.class);
-    protected String currentTestMethodName;
 
     // ============================================
     // TEST SETUP
@@ -64,7 +63,6 @@ public class BaseTest {
         String className = this.getClass().getSimpleName();
 
         String methodName = method.getName();
-        currentTestMethodName = methodName;
         String env = ConfigManager.getEnv();
         String device = ConfigManager.getDevice();
         String platform = ConfigManager.getPlatform();
