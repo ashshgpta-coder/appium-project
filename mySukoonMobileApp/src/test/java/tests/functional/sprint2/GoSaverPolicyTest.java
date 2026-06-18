@@ -147,7 +147,7 @@ public class GoSaverPolicyTest extends BaseTest {
                 "GoSaveerrDashboarrd");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "policyEg", "gosaverE"},
+    @Test(groups = {"functionalE", "sprint2", "policyEg", "gosaver"},
             description = "Link Go-Saver Policy - Validate sucessful linking of Go-Saver Policy")
     public void goSaverFlow() {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
@@ -207,18 +207,9 @@ public class GoSaverPolicyTest extends BaseTest {
         goSaverPolicyPage.enterDateOfBirth(dateOfBirth);
          ReportStep.infoWithScreenshot("Go Saver date of birth entered", "EGoSaverDateOfBirthEntered");
 
-        ReportStep.info("Go Saver debug - dismissing keyboard after DOB entry");
         ssoLoginRegisterForgotPasswordPage.closeKeyboardIfVisible();
 
-        ReportStep.info("Go Saver debug - checking CTA state before scroll");
-        goSaverPolicyPage.debugVerifyAndLinkButtonState();
-        ReportStep.info("Go Saver debug - scrolling to Verify & Link CTA");
-        goSaverPolicyPage.scrollToVerifyAndLinkButton();
-        ReportStep.info("Go Saver debug - tapping Verify & Link CTA");
         goSaverPolicyPage.clickVerifyAndLinkButton();
-
-        ReportStep.info("Go Saver debug - linked screen visible after tap: "
-                + goSaverPolicyPage.isPolicyLinkedScreenDisplayed());
 
         Assert.assertTrue(goSaverPolicyPage.isPolicyLinkedScreenDisplayed(),
                 "Policy linked screen should be displayed");

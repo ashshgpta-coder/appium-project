@@ -5,7 +5,6 @@ import framework.base.BaseTest;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
 import framework.utils.PageSourceValueUtils;
-import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.MotorPolicyPage;
@@ -231,7 +230,7 @@ public class HealthCardNumberTest extends BaseTest {
         legalTermsPage.clickBackToHomePolicyLinkedButton();
         legalTermsPage.isHealthDashboardDisplayed();
 
-         ReportStep.info("Dashboard page open after linking of policy");
+        ReportStep.info("Dashboard page open after linking of policy");
 
         ReportStep.infoWithScreenshot(
                     "Dashboard page open after succefully linked of health policy",

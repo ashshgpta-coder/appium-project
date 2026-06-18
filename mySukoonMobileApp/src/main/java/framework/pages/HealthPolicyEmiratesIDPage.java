@@ -43,12 +43,15 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     // ================================
 
     private final By androidEmiratesUpload = AppiumBy.accessibilityId("Scan Emirates ID using OCR");
+    private final By androidMotorUpload = AppiumBy.accessibilityId("Scan document using OCR"); //new UiSelector().description("Scan document using OCR")
+
     private final By androidGalleryUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-gallery");
     private final By androidFileUpload = AppiumBy.accessibilityId("Files. PDFs, images & more"); //UI - new UiSelector().resourceId("EmiratesIdScreen-document-picker-option-files")
     private final By androidHamburger = AppiumBy.accessibilityId("Show roots"); //UI - new UiSelector().description("Show roots")
-    private final By androidDownloadsFolder = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.LinearLayout\").instance(20)"); //xpath - //android.widget.ListView[@resource-id="com.google.android.documentsui:id/roots_list"]/android.widget.LinearLayout[4]
+    private final By androidDownloadsFolder = AppiumBy.androidUIAutomator("new UiSelector().text(\"Downloads\")"); // new UiSelector().text("Downloads")
     private final By androidSelectFile = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.RelativeLayout\").instance(0)");
-
+    private final By androidSelectImage = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"com.google.android.documentsui:id/item_root\").instance(0)"); // new UiSelector().resourceId("com.google.android.documentsui:id/nameplate").instance(0)   //new UiSelector().resourceId("com.google.android.documentsui:id/icon_thumb").instance(0)
+                                                                                    
 
 
     private final By androidCameraUpload = AppiumBy.accessibilityId("Camera. Take a new photo"); // UI -  new UiSelector().resourceId("EmiratesIdScreen-document-picker-option-camera")
@@ -141,6 +144,10 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         click(androidEmiratesUpload, iosEmiratesUpload);
     }
 
+      public void clickMotorUpload() {
+        click(androidMotorUpload, androidMotorUpload);
+    }
+
     public void clickGalleryUpload() {
         click(androidGalleryUpload, iosGalleryUpload);
     }
@@ -209,8 +216,16 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         return isDisplayed(androidSelectFile, androidSelectFile);
     }
 
+     public boolean isAndroidSelectImageDisplayed() {
+        return isDisplayed(androidSelectImage, androidSelectImage);
+    }
+
     public void clickAndroidSelectFile() {
         click(androidSelectFile, androidSelectFile);
+    }
+
+     public void clickAndroidSelectImage() {
+        click(androidSelectImage, androidSelectImage);
     }
 
     public boolean isIosFileBrowseDisplayed() {
@@ -304,6 +319,17 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
 
         isAndroidSelectFileDisplayed();
         clickAndroidSelectFile();
+
+    }
+
+
+     public void selectImageFromInjectedImages() {
+        String platform = driver.getCapabilities().getPlatformName().name();
+
+        clickFileUpload();
+        isAndroidHamburgerDisplayed();
+        isAndroidSelectImageDisplayed();
+        clickAndroidSelectImage();
 
     }
 

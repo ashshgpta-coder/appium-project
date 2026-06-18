@@ -9,8 +9,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
-import java.util.HashMap;
-import java.util.Map;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
@@ -251,11 +249,7 @@ public class GoSaverPolicyPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            debugVerifyAndLinkButtonState();
-            scrollToVerifyAndLinkButton();
-            staticWait(1);
             tap(driver.findElement(iosVerifyAndLinkButton));
-            System.out.println("Go Saver CTA tap executed on iOS");
             return;
         }
 
@@ -306,44 +300,6 @@ public class GoSaverPolicyPage extends BasePage {
 
     public boolean isBackToHomePolicyNotLinkedButtonDisplayed() {
         return isDisplayed(androidBackToHomePolicyNotLinkedButton, iosBackToHomePolicyNotLinkedButton);
-    }
-
-
-
-    public void scrollToVerifyAndLinkButton() {
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        if (!platform.equalsIgnoreCase("ios")) {
-            return;
-        }
-
-        try {
-            Map<String, Object> params = new HashMap<>();
-            params.put("direction", "down");
-            params.put("predicateString", "label CONTAINS 'VERIFY & LINK POLICY'");
-            driver.executeScript("mobile: scroll", params);
-        } catch (Exception firstScrollFailure) {
-            System.out.println("Unable to scroll to Verify & Link button on iOS");
-        }
-    }
-
-    public void debugVerifyAndLinkButtonState() {
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        try {
-            WebElement element = platform.equalsIgnoreCase("ios")
-                    ? driver.findElement(iosVerifyAndLinkButton)
-                    : driver.findElement(androidVerifyAndLinkButton);
-
-            System.out.println("Go Saver CTA debug - platform=" + platform);
-            System.out.println("Go Saver CTA debug - displayed=" + element.isDisplayed());
-            System.out.println("Go Saver CTA debug - enabled=" + element.isEnabled());
-            System.out.println("Go Saver CTA debug - location=" + element.getLocation());
-            System.out.println("Go Saver CTA debug - size=" + element.getSize());
-            System.out.println("Go Saver CTA debug - text=" + element.getText());
-        } catch (Exception e) {
-            System.out.println("Go Saver CTA debug - unable to resolve element: " + e.getMessage());
-        }
     }
 
     private void tap(WebElement element) {

@@ -1,12 +1,26 @@
 {
-  "self": {
-    "policyNumber": "HLT001",
-    "file": "images/test.png"
+  "selfNotworking": {
+    "policyNumber": "7295313",
+    "EmiratesID": "784201339283646",
+    "file": "images/EID-46.png"
+  },
+
+   "self": {
+    "policyNumber": "6282040",
+    "EmiratesID": "784198458068768",
+    "file": "images/EID-46.png"
   },
  
   "selfPlusOneDependent": {
     "policyNumber": "HLT002",
     "file": "images/health-self-plus-one-dependent.jpeg"
+  },
+
+   "selfMulkiya": {
+    "TrafficCardNumber": "41113594",
+    "chasisNumber": "FFBAHLMKITTTVTUEE",
+    "policyNumber": "0102010102690146000000",
+    "file": "images/Mulkiya.png"
   },
  
   "selfPlusTwoDependents": {

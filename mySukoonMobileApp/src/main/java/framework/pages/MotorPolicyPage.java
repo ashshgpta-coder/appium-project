@@ -4,11 +4,15 @@ import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import framework.utils.PageSourceValueUtils;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class MotorPolicyPage extends BasePage {
+
+    private static final String DASHBOARD_MOTOR_POLICY_NUMBER_NODE_ID =
+            "animated-carousel-card-expandable-0";
 
     public MotorPolicyPage(AppiumDriver driver) {
         super(driver);
@@ -140,12 +144,13 @@ public class MotorPolicyPage extends BasePage {
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidAddMotorPolicyButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"options-motor-policy\")");
 
-     private final By androidHealthDashboard = AppiumBy.androidUIAutomator("new UiSelector().text(\"Health insurance\")");
+    private final By androidHealthDashboard = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-policies-accordion-tile-0-chevron\")"); //uiau-  new UiSelector().resourceId("health-policies-accordion-tile-0-chevron") //.   new UiSelector().resourceId("health-policies-accordion-tile-0-policy-end") //.  new UiSelector().resourceId("health-policies-accordion-tile-0-details") //. new UiSelector().resourceId("health-policies-accordion-tile-0-content") //.  new UiSelector().resourceId("health-policies-accordion-tile-0")
+    private final By androidMotorDashboard = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"motor-policies-accordion-tile-0-chevron\")");                
     private final By androidHealthCardNumberFetch = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"animated-carousel-card-details-0-row1-item1-value\")"); //id - animated-carousel-card-details-0-row1-item1-value
     private final By androidEmiratesIDFetch = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"animated-carousel-card-details-0-row2-item1-value\")"); //id- animated-carousel-card-details-0-row2-item1-value
 
-    private final By androidMotorDashboard = AppiumBy.androidUIAutomator("new UiSelector().text(\"Motor insurance\")");
-    private final By androidMotorPolicyNumberFetch = AppiumBy.androidUIAutomator("new UiSelector().text(\"0102010502408187000001\")"); //id - animated-carousel-card-details-0-row1-item1-value
+    private final By androidMotorPolicyNumberFetch = AppiumBy.androidUIAutomator(
+            "new UiSelector().resourceId(\"animated-carousel-card-details-0-row1-item1-value\")");
                                                                     
 
     // ================================
@@ -159,7 +164,7 @@ public class MotorPolicyPage extends BasePage {
     private final By iosEmiratesIDFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row2-item1-value"); //iclass-chain -   **/XCUIElementTypeStaticText[`name == "animated-carousel-card-details-0-row2-item1-value"`]
 
     private final By iosMotorDashboard = AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Motor insurance\"`][2]");// xpath - (//XCUIElementTypeStaticText[@name="Motor insurance"])[2]
-    private final By iosMotorPolicyNumberFetch = AppiumBy.accessibilityId("animated-carousel-card-expandable-0"); // class-chain - **/XCUIElementTypeOther[`name == "animated-carousel-card-expandable-0"`]
+    private final By iosMotorPolicyNumberFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row1-item1-value");
 
 
     // ================================
@@ -407,6 +412,60 @@ public class MotorPolicyPage extends BasePage {
 
     public boolean isMotorPolicyNumberFetchDisplayed() {
         return isDisplayed(androidMotorPolicyNumberFetch, iosMotorPolicyNumberFetch);
+    }
+
+    public String getDashboardMotorPolicyNumberFromPageSource() {
+        String motorPolicyNumber = extractDashboardMotorPolicyNumberFromPageSource();
+
+        if (isBlank(motorPolicyNumber)) {
+            clickMotorPolicyNumberFetch();
+            staticWait(1);
+            motorPolicyNumber = extractDashboardMotorPolicyNumberFromPageSource();
+        }
+
+        return motorPolicyNumber;
+    }
+
+    public void printDashboardMotorPolicyNumber() {
+        System.out.println("Motor policy value: " + getDashboardMotorPolicyNumberFromPageSource());
+    }
+
+    public boolean isDashboardMotorPolicyNumberMatching(String expectedMotorPolicyNumber) {
+        return PageSourceValueUtils.normalizeDigits(getDashboardMotorPolicyNumberFromPageSource())
+                .equals(PageSourceValueUtils.normalizeDigits(expectedMotorPolicyNumber));
+    }
+
+    private String extractDashboardMotorPolicyNumberFromPageSource() {
+        String pageSource = driver.getPageSource();
+
+        String motorPolicyNumber = extractDigitsAfterLabel(pageSource, "Policy Number:");
+        if (isBlank(motorPolicyNumber)) {
+            motorPolicyNumber = extractDigitsAfterLabel(pageSource, "Policy Number");
+        }
+        if (isBlank(motorPolicyNumber)) {
+            motorPolicyNumber = PageSourceValueUtils.extractNodeValue(
+                    pageSource, DASHBOARD_MOTOR_POLICY_NUMBER_NODE_ID);
+        }
+
+        return motorPolicyNumber;
+    }
+
+    private String extractDigitsAfterLabel(String pageSource, String label) {
+        if (isBlank(pageSource) || isBlank(label)) {
+            return "";
+        }
+
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile(
+                label + "\\s*:?\\s*([0-9][0-9-]*)").matcher(pageSource);
+        if (matcher.find()) {
+            return matcher.group(1).trim();
+        }
+
+        return "";
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
     public boolean isDashboardDisplayed() {

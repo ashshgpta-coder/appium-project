@@ -430,11 +430,22 @@
     "androidauto1":"androidauto1@yopmail.com",
     "androidauto2":"androidauto2@yopmail.com",
     "androidauto3":"androidauto3@yopmail.com",
+    "androidauto4":"androidauto4@yopmail.com",
+    "androidauto5":"androidauto5@yopmail.com",
+    "androidauto6":"androidauto6@yopmail.com",
     "UAEMobileNumber": "501234567",
     "iosTrafficCardNumber": "39758660",
     "iosChassisNumber": "PLWBCFSGZWVDEXEFX",
+    "iosPolicyNumber": "102010102690198000000",
     "androidTrafficCardNumber": "67684695",
     "androidChassisNumber": "LFKXMCABFKEOHSBYY",
+    "androidPolicyNumber": "102010102690200000000",
+    "androidTrafficCardNumberFile": "89975500",
+    "androidChassisNumberFile": "RIWEKADDZDYIBNROR",
+    "androidPolicyNumberFile": "0102010102690202000000",
+    "androidTrafficCardNumberImage": "41113594",
+    "androidChassisNumberImage": "FFBAHLMKITTTVTUEE",
+    "androidPolicyNumberImage": "0102010102690146000000",
     "signIn": {
       "heading": "Login",
       "emailPlaceholder": "Email Address",
@@ -508,7 +519,11 @@
     "iosHealthCardNumber": "20125672",
     "iosDateOfBirth": "25/05/1974",
     "androidHealthCardNumber": "20125673",
-    "androidDateOfBirth": "24/02/1982"
+    "androidDateOfBirth": "24/02/1982",
+    "androidEmiratesIdFile": "784198425419367",
+    "androidHealthCardNumberFile": "6882956",
+    "androidEmiratesIdImage": "784198458068768",
+    "androidHealthCardNumberImage": "6282040"
   },
   "GoSaver": {
       "iosPlanNumber": "GS20264673",
@@ -639,6 +654,7 @@
   "motorPolicy": {
     "tcNumber":"67684695",
     "chasisNumber":"LFKXMCABFKEOHSBYY",
+    "policyNumber":"0102010502408187000001",
 
     "termsModal": {
       "title": "Legal Terms of Use",

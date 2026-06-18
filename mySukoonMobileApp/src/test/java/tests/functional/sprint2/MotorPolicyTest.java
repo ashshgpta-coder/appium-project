@@ -6,9 +6,11 @@ import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
 import framework.media.MediaPreparer;
 import framework.pages.HealthCardNumberPage;
+import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.MotorPolicyPage;
 import framework.reports.ReportStep;
 import framework.utils.DataReader;
+import framework.utils.PageSourceValueUtils;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -19,6 +21,17 @@ public class MotorPolicyTest extends BaseTest {
 
     private MotorPolicyPage legalTermsPage;
     private HealthCardNumberPage healthCardNumberPage;
+    private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
+
+
+        @Override
+    protected void prepareTestMedia() {
+           MediaPreparer.prepareImage(
+           DataReader.get("data/healthImage.json", "selfMulkiya.file"));
+        //    MediaPreparer.prepareFile(
+        //    DataReader.get("data/healthPdf.json", "selfMulkiya.file"));
+}
+ 
 
     @Test(groups = {"functional", "sprint2", "policy", "motorpolicy"},
             description = "Link Motor Policy via Mulkiya (Manual) - Validate T&C Modal Display, Agree and Navigation ")
@@ -203,32 +216,50 @@ public class MotorPolicyTest extends BaseTest {
         ReportStep.infoWithScreenshot("Chassis number entered", "MotorPolicyChassisEntered");
         legalTermsPage.clickVerifyandLinkButton();
 
-        if (legalTermsPage.isPolicyNotLinkedDisplayed()) {
-            legalTermsPage.isErrorScreenDisplayed();
-            ReportStep.infoWithScreenshot("Policy Not Linked screen displayed successfully",
-                    "LinkPolicyScreen");
-        } else {
-            legalTermsPage.isViewPolicyButtonDisplayed();
-            legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
-            ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
+        Assert.assertTrue(legalTermsPage.isPolicyLinkedScreenDisplayed(),
+                "Policy linked screen should be displayed");
+        Assert.assertTrue(legalTermsPage.isViewPolicyButtonDisplayed(),
+                "View Policy button should be displayed");
+        Assert.assertTrue(legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed(),
+                "Back to Home button should be displayed");
+
+        legalTermsPage.clickBackToHomePolicyLinkedButton();
+        Assert.assertTrue(legalTermsPage.isMotorDashboardDisplayed(),
+                "Dashboard page open after linking of policy");
+        ReportStep.info("Dashboard page open after linking of policy");
+
+        legalTermsPage.clickMotorDashboard();
+        Assert.assertTrue(legalTermsPage.isMotorPolicyNumberFetchDisplayed(),
+                "Motor policy number should be displayed on the dashboard");
+
+        assertDashboardMotorPolicyNumberMatchesJson(
+                getMotorPolicyNumberFromJson(ssoData, getMotorPolicyNumberKeyForJourney("manual")));
+
+        ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
                     "LinkPolicyScreen");
         }
-    }
 
+ @Test(groups = {"functionalE", "sprint2", "motorUpload", "uploadFMotor"},
+            description = "Link Motor Policy via Mulkiya (OCR File) - Validate sucessful linking of Health Card Policy")
+    public void linkMotorFlowByUploadingFile() {
 
-    @Test(groups = {"functionalE", "sprint2", "policyEu", "motorpolicyUpload"},
-            description = "Validate Link Motor Policy (File Upload) - Full flow end to end")
-    public void linkMotorFlowUploadingFile() {
         legalTermsPage = createPage(MotorPolicyPage::new);
         healthCardNumberPage = createPage(HealthCardNumberPage::new);
+        healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
         @SuppressWarnings("unchecked")
         Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
 
+        String trafficCardNumber = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? (String) ssoData.get("iosTrafficCardNumber")
+                : (String) ssoData.get("androidTrafficCardNumber");
+        String chassisNumber = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? (String) ssoData.get("iosChassisNumber")
+                : (String) ssoData.get("androidChassisNumber");
 
         String registeredEmail = "ios".equalsIgnoreCase(System.getProperty("platform"))
                 ? AuthFlow.resolveRegisteredEmail(ssoData, "iosauto3")
-                : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto4");
+                : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto1");
 
         // Open the journey and accept the modal.
         ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
@@ -238,23 +269,183 @@ public class MotorPolicyTest extends BaseTest {
                 legalTermsPage::isDashboardDisplayed,
                 legalTermsPage::isAddMotorPolicyButtonDisplayed,
                 "Add Motor Policy CTA should be displayed on dashboard");
-        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "EMotorPolicyDashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboardFile");
         PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
                 "Link Your Motor Policy title should be displayed");
-        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "EMotorPolicyLinkScreen");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreenFile");
 
+        // Enter the first step and continue.
+
+        healthPolicyEmiratesIDPage.clickMotorUpload();
+
+        ReportStep.infoWithScreenshot("Upload option", "UploadMotorOptionsFile");
+        
+        healthPolicyEmiratesIDPage.selectFileFromInjectedFiles();
+
+        ReportStep.infoWithScreenshot("Upload succesfully", "UploadMotorSuccesfullyFile");
+
+       Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
+                "Link Your Motor Policy title should be displayed");
+        
+        
+        legalTermsPage.clickNextButton();
+
+        healthCardNumberPage.closeIOSKeyboard();
 
         legalTermsPage.clickLinkPolicy();
-        ReportStep.infoWithScreenshot("Motor policy upload selection screen displayed successfully", "EMotorPolicyUploadScreen");
+
+        
+        ReportStep.infoWithScreenshot("Chassis number entered", "MotorPolicyChassisEnteredFile");
         legalTermsPage.clickVerifyandLinkButton();
 
-      
-            legalTermsPage.isViewPolicyButtonDisplayed();
-            legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed();
-            ReportStep.infoWithScreenshot("Link Motor (File upload) - Policy Linked screen displayed successfully ",
-                    "LinkPolicyScreeen");
+        Assert.assertTrue(legalTermsPage.isPolicyLinkedScreenDisplayed(),
+                "Policy linked screen should be displayed");
+        Assert.assertTrue(legalTermsPage.isViewPolicyButtonDisplayed(),
+                "View Policy button should be displayed");
+        Assert.assertTrue(legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed(),
+                "Back to Home button should be displayed");
+
+        ReportStep.infoWithScreenshot("Policy Link Successfullyy", "MotorPolicyLinkedFile");
+
+        legalTermsPage.clickBackToHomePolicyLinkedButton();
+        Assert.assertTrue(legalTermsPage.isMotorDashboardDisplayed(),
+                "Dashboard page open after linking of policy");
+        ReportStep.info("Dashboard page open after linking of policy");
+
+        ReportStep.infoWithScreenshot("Dashboard Policy Link Successfullyy", "MotorPolicyDashboardLinkedFile");
+
+        legalTermsPage.clickMotorDashboard();
+        Assert.assertTrue(legalTermsPage.isMotorPolicyNumberFetchDisplayed(),
+                "Motor policy number should be displayed on the dashboard");
+
+        assertDashboardMotorPolicyNumberMatchesJson(
+                getMotorPolicyNumberFromJson(ssoData, getMotorPolicyNumberKeyForJourney("file")));
+
+        ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
+                    "LinkPolicyScreenFile");
+        }
+
+
+    @Test(groups = {"functionalE", "sprint2", "uploadIMotor"},
+            description = "Link Motor Policy via Mulkiya (OCR Image) - Validate sucessful linking of Health Card Policy")
+    public void linkMotorFlowByUploadingImage() {
+
+       legalTermsPage = createPage(MotorPolicyPage::new);
+        healthCardNumberPage = createPage(HealthCardNumberPage::new);
+        healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+
+        String trafficCardNumber = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? (String) ssoData.get("iosTrafficCardNumber")
+                : (String) ssoData.get("androidTrafficCardNumber");
+        String chassisNumber = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? (String) ssoData.get("iosChassisNumber")
+                : (String) ssoData.get("androidChassisNumber");
+
+        String registeredEmail = "ios".equalsIgnoreCase(System.getProperty("platform"))
+                ? AuthFlow.resolveRegisteredEmail(ssoData, "iosauto3")
+                : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto6");
+
+        // Open the journey and accept the modal.
+        ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
+        PolicyJourneyFlow.loginAndAssertDashboard(
+                registeredEmail,
+                legalTermsPage::waitForDashboardToLoad,
+                legalTermsPage::isDashboardDisplayed,
+                legalTermsPage::isAddMotorPolicyButtonDisplayed,
+                "Add Motor Policy CTA should be displayed on dashboard");
+        ReportStep.infoWithScreenshot("Motor policy dashboard displayed successfully", "MotorPolicyDashboardImage");
+        PolicyJourneyFlow.openMotorPolicyJourneyAndAcceptTerms(legalTermsPage);
+
+        Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
+                "Link Your Motor Policy title should be displayed");
+        ReportStep.infoWithScreenshot("Motor policy link screen displayed successfully", "MotorPolicyLinkScreenImage");
+
+        // Enter the first step and continue.
+
+        healthPolicyEmiratesIDPage.clickMotorUpload();
+
+        ReportStep.infoWithScreenshot("Upload option", "UploadMotorOptionsImage");
         
+        healthPolicyEmiratesIDPage.selectImageFromInjectedImages();
+
+        ReportStep.infoWithScreenshot("Upload succesfully", "UploadMotorSuccesfullyImage");
+
+       Assert.assertTrue(legalTermsPage.isLinkPolicyTitleDisplayed(),
+                "Link Your Motor Policy title should be displayed");
+        
+        
+        legalTermsPage.clickNextButton();
+
+        legalTermsPage.clickLinkPolicy();
+
+        
+        ReportStep.infoWithScreenshot("Chassis number entered", "MotorPolicyChassisEnteredImage");
+        legalTermsPage.clickVerifyandLinkButton();
+
+        Assert.assertTrue(legalTermsPage.isPolicyLinkedScreenDisplayed(),
+                "Policy linked screen should be displayed");
+        Assert.assertTrue(legalTermsPage.isViewPolicyButtonDisplayed(),
+                "View Policy button should be displayed");
+        Assert.assertTrue(legalTermsPage.isBackToHomePolicyLinkedButtonDisplayed(),
+                "Back to Home button should be displayed");
+
+        ReportStep.infoWithScreenshot("Policy Link Successfullyy", "MotorPolicyLinkedImage");
+
+        legalTermsPage.clickBackToHomePolicyLinkedButton();
+        Assert.assertTrue(legalTermsPage.isMotorDashboardDisplayed(),
+                "Dashboard page open after linking of policy");
+        ReportStep.info("Dashboard page open after linking of policy");
+
+        ReportStep.infoWithScreenshot("Dashboard Policy Link Successfullyy", "MotorPolicyDashboardLinkedImage");
+
+        legalTermsPage.clickMotorDashboard();
+        Assert.assertTrue(legalTermsPage.isMotorPolicyNumberFetchDisplayed(),
+                "Motor policy number should be displayed on the dashboard");
+
+        assertDashboardMotorPolicyNumberMatchesJson(
+                getMotorPolicyNumberFromJson(ssoData, getMotorPolicyNumberKeyForJourney("image")));
+
+        ReportStep.infoWithScreenshot("Policy Linked screen displayed successfully",
+                    "LinkPolicyScreenImage");
+        }
+
+    private void assertDashboardMotorPolicyNumberMatchesJson(String expectedMotorPolicyNumber) {
+        String actualMotorPolicyNumber = legalTermsPage.getDashboardMotorPolicyNumberFromPageSource();
+
+        ReportStep.info("Fetched Motor Policy number from page source: " + actualMotorPolicyNumber);
+        ReportStep.info("Expected Motor Policy number from JSON: " + expectedMotorPolicyNumber);
+        legalTermsPage.printDashboardMotorPolicyNumber();
+
+        Assert.assertEquals(
+                PageSourceValueUtils.normalizeDigits(actualMotorPolicyNumber),
+                PageSourceValueUtils.normalizeDigits(expectedMotorPolicyNumber),
+                "Dashboard Motor Policy number should match the JSON value");
+
+        ReportStep.info("Dashboard Motor Policy number matched the JSON value");
+    }
+
+    private String getMotorPolicyNumberFromJson(Map<String, Object> ssoData, String policyNumberKey) {
+        return (String) ssoData.get(policyNumberKey);
+    }
+
+    private String getMotorPolicyNumberKeyForJourney(String journeyType) {
+        String platform = System.getProperty("platform");
+        boolean isIos = "ios".equalsIgnoreCase(platform);
+
+        switch (journeyType) {
+            case "manual":
+                return isIos ? "iosPolicyNumber" : "androidPolicyNumber";
+            case "file":
+                return isIos ? "iosPolicyNumber" : "androidPolicyNumberFile";
+            case "image":
+                return isIos ? "iosPolicyNumber" : "androidPolicyNumberImage";
+            default:
+                throw new IllegalArgumentException("Unsupported motor policy journey: " + journeyType);
+        }
     }
 }
