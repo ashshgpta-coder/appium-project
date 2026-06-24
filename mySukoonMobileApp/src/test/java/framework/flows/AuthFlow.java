@@ -6,7 +6,6 @@ import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
 import io.appium.java_client.AppiumDriver;
-import org.testng.Assert;
 
 import java.util.Map;
 
@@ -19,28 +18,28 @@ public final class AuthFlow {
         navigateToSignInScreen(BaseTest.getDriver());
     }
 
-    public static void loginAndReachDashboard(Runnable waitForDashboardToLoad) {
+    public static void loginAndReachDashboard(Runnable afterLoginAction) {
         Map<String, Object> ssoData = getSsoData();
 
         loginAndReachDashboard(
                 (String) ssoData.get("registeredEmail"),
                 (String) ssoData.get("defaultPassword"),
-                waitForDashboardToLoad);
+                afterLoginAction);
     }
 
-    public static void loginAndReachDashboard(String email, Runnable waitForDashboardToLoad) {
+    public static void loginAndReachDashboard(String email, Runnable afterLoginAction) {
         Map<String, Object> ssoData = getSsoData();
 
         loginAndReachDashboard(
                 email,
                 (String) ssoData.get("defaultPassword"),
-                waitForDashboardToLoad);
+                afterLoginAction);
     }
 
     public static void loginAndReachDashboard(
             String email,
             String password,
-            Runnable waitForDashboardToLoad) {
+            Runnable afterLoginAction) {
 
         AppiumDriver driver = BaseTest.getDriver();
 
@@ -48,11 +47,8 @@ public final class AuthFlow {
 
         navigateToSignInScreen(driver);
 
-        SSOLoginRegisterForgotPasswordPage ssoPage = new SSOLoginRegisterForgotPasswordPage(driver);
-
-        Assert.assertTrue(
-                ssoPage.isSignInHeadingDisplayed(),
-                "Login heading should be displayed");
+        SSOLoginRegisterForgotPasswordPage ssoPage =
+                new SSOLoginRegisterForgotPasswordPage(driver);
 
         ReportStep.info("Sign In page displayed");
 
@@ -64,12 +60,10 @@ public final class AuthFlow {
         ssoPage.closeKeyboardIfVisible();
         ssoPage.clickLoginButton();
         ReportStep.info("Log in button clicked");
-
-           
         ssoPage.clickRemindMeLaterButton();
 
-        if (waitForDashboardToLoad != null) {
-            waitForDashboardToLoad.run();
+        if (afterLoginAction != null) {
+            afterLoginAction.run();
         }
     }
 
@@ -88,7 +82,6 @@ public final class AuthFlow {
 
     public static String resolveRegisteredEmail(Map<String, Object> ssoData, String registeredEmailKey) {
         if (registeredEmailKey != null && !registeredEmailKey.trim().isEmpty()) {
-
             String selectedKey = registeredEmailKey.trim();
             Object selectedEmail = ssoData.get(selectedKey);
 

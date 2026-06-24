@@ -4,6 +4,10 @@ import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class BiometricPage extends BasePage {
 
@@ -398,8 +402,9 @@ public class BiometricPage extends BasePage {
      */
     public boolean validateBiometricPromptInitiation(int timeoutSeconds) {
         try {
-            // Wait for biometric prompt to appear
-            staticWait(2); // Brief wait for OS-level prompt to appear
+            By locator = getLocator(androidBiometricPromptTitle, iosBiometricPromptTitle);
+            WebDriverWait customWait = new WebDriverWait(driver, Duration.ofSeconds(Math.max(timeoutSeconds, 1)));
+            customWait.until(ExpectedConditions.presenceOfElementLocated(locator));
             
             // Check if biometric prompt is displayed
             // Note: On iOS, biometric prompts are OS-level and may not be accessible

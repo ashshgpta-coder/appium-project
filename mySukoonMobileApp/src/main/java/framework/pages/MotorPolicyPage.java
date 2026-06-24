@@ -60,22 +60,6 @@ public class MotorPolicyPage extends BasePage {
     private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-content-section-content-0");
 
     // ================================
-    // ANDROID LOCATORS - LOADER & WEBVIEW
-    // ================================
-
-    private final By androidLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
-    private final By androidHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
-    private final By androidTermsDocumentLink = AppiumBy.xpath("//*[contains(@text,'T&C') or contains(@text,'Terms')]");
-
-    // ================================
-    // IOS LOCATORS - LOADER & WEBVIEW
-    // ================================
-
-    private final By iosLoaderScreen = AppiumBy.accessibilityId("TODO_LOADER");
-    private final By iosHyperlinkWebView = AppiumBy.accessibilityId("TODO_WEBVIEW");
-    private final By iosTermsDocumentLink = AppiumBy.iOSNsPredicateString("name CONTAINS 'T&C' OR name CONTAINS 'Terms'");
-
-    // ================================
     // ANDROID LOCATORS - LINK MOTOR POLICY SCREEN
     // ================================
                                             
@@ -85,7 +69,6 @@ public class MotorPolicyPage extends BasePage {
     private final By androidChassisNumberField = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"link-motor-policy-chassis-number-screen-input\")");                                                                  
     private final By androidNextButton = AppiumBy.accessibilityId("NEXT");
     private final By androidBackButton = AppiumBy.accessibilityId("Back");
-    private final By androidChassisScreen = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"link-motor-policy-chassis-number-screen-step-card\")");    
     private final By androidVerifyandLinkButton = AppiumBy.accessibilityId("Verify & Link Policy");
 
 
@@ -98,7 +81,6 @@ public class MotorPolicyPage extends BasePage {
     private final By iosChassisNumberField = AppiumBy.id("link-motor-policy-chassis-number-screen-input");                                                                  
     private final By iosNextButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-cta");
     private final By iosBackButton = AppiumBy.accessibilityId("link-motor-policy-traffic-file-number-screen-back-button");
-    private final By iosChassisScreen = AppiumBy.id("link-motor-policy-chassis-number-screen-input");    
     private final By iosVerifyandLinkButton = AppiumBy.accessibilityId("link-motor-policy-chassis-number-screen-cta");
 
     // ================================
@@ -157,9 +139,9 @@ public class MotorPolicyPage extends BasePage {
     // IOS LOCATORS - DASHBOARD
     // ================================
 
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome");
     private final By iosAddMotorPolicyButton = AppiumBy.accessibilityId("options-motor-policy");
-    private final By iosHealthDashboard = AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"Health insurance\"`][2]"); //xpath - (//XCUIElementTypeStaticText[@name="Health insurance"])[2]
+    private final By iosHealthDashboard = AppiumBy.accessibilityId("health-policies-accordion-tile-0"); // health-policies-accordion-tile-0  //xpath - (//XCUIElementTypeStaticText[@name="Health insurance"])[2]
     private final By iosHealthCardNumberFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row1-item1-value"); //class-chain -   **/XCUIElementTypeStaticText[`name == "animated-carousel-card-details-0-row1-item1-value"`]
     private final By iosEmiratesIDFetch = AppiumBy.accessibilityId("animated-carousel-card-details-0-row2-item1-value"); //iclass-chain -   **/XCUIElementTypeStaticText[`name == "animated-carousel-card-details-0-row2-item1-value"`]
 
@@ -174,10 +156,6 @@ public class MotorPolicyPage extends BasePage {
 
     public boolean isModalTitleDisplayed() {
         return isDisplayed(androidModalTitle, iosModalTitle);
-    }
-
-    public String getModalTitle() {
-        return getText(androidModalTitle, iosModalTitle);
     }
 
     public boolean isModalBodyDisplayed() {
@@ -228,10 +206,6 @@ public class MotorPolicyPage extends BasePage {
         return isDisplayed(androidFullTermsTitle, iosFullTermsTitle);
     }
 
-    public String getFullTermsTitle() {
-        return getText(androidFullTermsTitle, iosFullTermsTitle);
-    }
-
     public boolean isFullTermsBodyDisplayed() {
         return isDisplayed(androidFullTermsBody, iosFullTermsBody);
     }
@@ -256,32 +230,6 @@ public class MotorPolicyPage extends BasePage {
         click(androidAgreeButtonFull, iosAgreeButtonFull);
     }
 
-    public void clickTermsDocumentLink() {
-        scrollToText("Terms");
-        click(androidTermsDocumentLink, iosTermsDocumentLink);
-    }
-
-    // ================================
-    // LOADER - VALIDATIONS
-    // ================================
-
-    public boolean isLoaderDisplayed() {
-        return isDisplayed(androidLoaderScreen, iosLoaderScreen);
-    }
-
-    public boolean waitForLoaderToDisappear() {
-        return waitForInvisibility(androidLoaderScreen, iosLoaderScreen);
-    }
-
-    // ================================
-    // WEBVIEW - VALIDATIONS
-    // ================================
-
-    public boolean isWebViewDisplayed() {
-        return isDisplayed(androidHyperlinkWebView, iosHyperlinkWebView);
-    }
-
-    // ================================
     // LINK MOTOR POLICY SCREEN - VALIDATIONS
     // ================================
 
@@ -289,19 +237,6 @@ public class MotorPolicyPage extends BasePage {
     public boolean isLinkPolicyTitleDisplayed() {
         return isDisplayed(androidLinkPolicyTitle, iosLinkPolicyTitle);
     }
-
-    public String getLinkPolicyTitle() {
-        return getText(androidLinkPolicyTitle, iosLinkPolicyTitle);
-    }
-
-    public boolean isTrafficCardFieldDisplayed() {
-        return isDisplayed(androidTrafficCardField, iosTrafficCardField);
-    }
-
-    public boolean isChassisScreenDisplayed() {
-        return isDisplayed(androidChassisScreen, iosChassisScreen);
-    }
-
 
     public boolean isNextButtonDisplayed() {
         return isDisplayed(androidNextButton, iosNextButton);
@@ -336,43 +271,6 @@ public class MotorPolicyPage extends BasePage {
 
      public void clickVerifyandLinkButton() {
         click(androidVerifyandLinkButton, iosVerifyandLinkButton);
-    }
-
-    // Backward-compatible aliases used by merged test flows.
-    public boolean isLinkPolicyScreenLoaded() {
-        return isLinkPolicyTitleDisplayed();
-    }
-
-    public void clickBackPolicyScreen() {
-        clickBackButton();
-    }
-
-    public boolean isWelcomeButtonDisplayed() {
-        return isAddMotorPolicyButtonDisplayed();
-    }
-
-    public void clickFullTcAgree() {
-        clickAgreeButtonFull();
-    }
-
-    public void enterMotorTC(String trafficCard) {
-        enterTrafficCardNumber(trafficCard);
-    }
-
-    public void clicknextButtonLinkPolicy() {
-        clickNextButton();
-    }
-
-    public void enterChasis(String chasisNumber) {
-        enterChasisNumber(chasisNumber);
-    }
-
-    public void clicknextButtonLinkPolicyChasis() {
-        clickVerifyandLinkButton();
-    }
-
-    public boolean isPolicyLinked() {
-        return isPolicyLinkedScreenDisplayed();
     }
 
     public void scrollToText(String text) {
@@ -418,8 +316,8 @@ public class MotorPolicyPage extends BasePage {
         String motorPolicyNumber = extractDashboardMotorPolicyNumberFromPageSource();
 
         if (isBlank(motorPolicyNumber)) {
-            clickMotorPolicyNumberFetch();
-            staticWait(1);
+            //clickMotorPolicyNumberFetch();
+            waitUtils.waitForPageSourceContains("policy");
             motorPolicyNumber = extractDashboardMotorPolicyNumberFromPageSource();
         }
 
@@ -488,20 +386,8 @@ public class MotorPolicyPage extends BasePage {
         click(androidHealthDashboard, iosHealthDashboard);
     }
 
-    public void clickHealthCardNumberFetch() {
-        click(androidHealthCardNumberFetch, iosHealthCardNumberFetch);
-    }
-
-    public void clickEmiratesIDFetch() {
-        click(androidEmiratesIDFetch, iosEmiratesIDFetch);
-    }
-
     public void clickMotorDashboard() {
         click(androidMotorDashboard, iosMotorDashboard);
-    }
-
-    public void clickMotorPolicyNumberFetch() {
-        click(androidMotorPolicyNumberFetch, iosMotorPolicyNumberFetch);
     }
 
     public void clickAddMotorPolicyButton() {
@@ -566,18 +452,14 @@ public class MotorPolicyPage extends BasePage {
     // ================================
 
     public void waitForTermsModalToLoad() {
-        staticWait(5);
+        waitForVisibility(androidAgreeButtonModal, iosAgreeButtonModal);
     }
 
     public void waitForFullTermsScreenToLoad() {
-        staticWait(2);
-    }
-
-    public void waitForLinkPolicyScreenToLoad() {
-        staticWait(2);
+        waitForVisibility(androidFullTermsBody, iosFullTermsBody);
     }
 
     public void waitForDashboardToLoad() {
-        staticWait(3);
+        waitForVisibility(androidAddMotorPolicyButton, iosAddMotorPolicyButton);
     }
 }

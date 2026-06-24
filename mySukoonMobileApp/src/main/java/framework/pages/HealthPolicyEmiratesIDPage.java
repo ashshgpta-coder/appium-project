@@ -1,11 +1,19 @@
 package framework.pages;
 
 import framework.base.BasePage;
+import framework.media.MediaContext;
 import framework.utils.PageSourceValueUtils;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.time.Duration;
 
 public class HealthPolicyEmiratesIDPage extends BasePage {
 
@@ -23,7 +31,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     // ================================
 
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome");
     private final By androidAddHealthPolicyButton = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"options-health-insurance\")");
     private final By iosAddPolicyButton = AppiumBy.accessibilityId("options-health-insurance");
@@ -61,9 +69,15 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By androidSaveScan = AppiumBy.accessibilityId("Next"); // ui-  new UiSelector().resourceId("com.google.android.gms.optional_mlkit_docscan_ui:id/save_document_button")
 
     private final By iosEmiratesUpload = AppiumBy.accessibilityId("Scan Emirates ID using OCR");
-    private final By iosGalleryUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-gallery");
-    private final By iosFileUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-files");
-
+    private final By iosGalleryUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-gallery");// link-motor-policy-traffic-file-number-screen-document-picker-option-gallery
+    private final By iosGalleryImagesClassChain = AppiumBy.iOSClassChain(
+            "**/XCUIElementTypeImage[`name == \"PXGGridLayout-Info\"`]");
+    private final By iosGalleryImagesXpath = AppiumBy.xpath(
+            "//XCUIElementTypeImage[@name='PXGGridLayout-Info']");
+    private final By iosGalleryFirstImageInGroup = AppiumBy.iOSClassChain(
+            "**/XCUIElementTypeOther[`name == \"PXGGridLayout-Group\"`]/XCUIElementTypeImage[1]");
+    private final By iosGalleryFirstImageByLabel = AppiumBy.iOSNsPredicateString(
+            "name == 'PXGGridLayout-Info' OR label CONTAINS 'Photo'");
     private final By iosCameraUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-camera");
     private final By iosAllow = AppiumBy.accessibilityId("Allow");
     private final By iosTakePicture = AppiumBy.accessibilityId("Take picture");
@@ -72,9 +86,13 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
 
 
     private final By iosFileBrowse = AppiumBy.accessibilityId("Browse");
-    private final By iosFileChrome = AppiumBy.accessibilityId("Chrome");
+    private final By iosFileCIBG = AppiumBy.accessibilityId("Sukoon CIBG (Dev), Container");
+    private final By iosOnMyIphone = AppiumBy.accessibilityId("DOC.sidebar.item.On My iPhone");
+    private final By iosFileCustomeFiles = AppiumBy.accessibilityId("Custom_Files, Folder");
     private final By iosFileInjected = AppiumBy.accessibilityId("Injected\\ Files");
-    private final By iosFileSelect = AppiumBy.accessibilityId("test");
+
+    private static final String IOS_EMIRATES_UPLOAD_PREFIX = "EmiratesIdScreen";
+    private static final String IOS_MOTOR_UPLOAD_PREFIX = "link-motor-policy-traffic-file-number-screen";
 
     // ================================
     // HEALTH CARD NUMBER SCREEN
@@ -84,7 +102,8 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
             "new UiSelector().resourceId(\"EmiratesIdScreen-step-1-input\")");
     private final By iosEmiratedIdField = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-input");
     private final By androidHealthCardNextButton = AppiumBy.accessibilityId("NEXT");  //new UiSelector().resourceId("EmiratesIdScreen-step-1-cta")
-    private final By iosHealthCardNextButton = AppiumBy.accessibilityId("NEXT");
+    private final By iosHealthCardNextButton = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-cta");
+    private final By iosHealthCardNextButton1 = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-cta");
     private final By androidDateOfBirthField = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"EmiratesIdScreen-step-2-input\")");
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("EmiratesIdScreen-step-2-input");
@@ -149,11 +168,86 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     }
 
     public void clickGalleryUpload() {
-        click(androidGalleryUpload, iosGalleryUpload);
+        clickGalleryUpload(IOS_EMIRATES_UPLOAD_PREFIX);
+    }
+
+    public void clickGalleryUpload(String screenPrefix) {
+        click(androidGalleryUpload, iosGalleryUpload(screenPrefix));
     }
 
     public boolean isCameraUploadDisplayed() {
         return isDisplayed(androidCameraUpload, iosCameraUpload);
+    }
+
+     public void clickFirstImage() {
+        WebElement firstVisibleImage = findFirstVisibleIosGalleryImage();
+
+        if (firstVisibleImage == null) {
+            throw new IllegalStateException("No visible gallery image found in iOS picker");
+        }
+
+        tapElementCenter(firstVisibleImage);
+    }
+
+    public boolean isFirstImageDisplayed() {
+        return findFirstVisibleIosGalleryImage() != null;
+    }
+
+    private WebElement findFirstVisibleIosGalleryImage() {
+        for (By locator : getIosGalleryImageCandidates()) {
+            List<WebElement> images = safeFindElements(locator);
+
+            for (WebElement image : images) {
+                try {
+                    if (image.isDisplayed()) {
+                        return image;
+                    }
+                } catch (Exception ignored) {
+                    // Continue scanning remaining candidates.
+                }
+            }
+
+            if (!images.isEmpty()) {
+                return images.get(0);
+            }
+        }
+
+        return null;
+    }
+
+    private List<By> getIosGalleryImageCandidates() {
+        List<By> locators = new ArrayList<>();
+        locators.add(iosGalleryImagesClassChain);
+        locators.add(iosGalleryImagesXpath);
+        locators.add(iosGalleryFirstImageInGroup);
+        locators.add(iosGalleryFirstImageByLabel);
+        return locators;
+    }
+
+    private List<WebElement> safeFindElements(By locator) {
+        try {
+            return driver.findElements(locator);
+        } catch (Exception e) {
+            return List.of();
+        }
+    }
+
+    private void tapElementCenter(WebElement element) {
+        try {
+            Point location = element.getLocation();
+            org.openqa.selenium.Dimension size = element.getSize();
+            int centerX = location.getX() + (size.getWidth() / 2);
+            int centerY = location.getY() + (size.getHeight() / 2);
+
+            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+            Sequence tap = new Sequence(finger, 1);
+            tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), centerX, centerY));
+            tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+            tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            driver.perform(List.of(tap));
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to tap gallery image by coordinates", e);
+        }
     }
 
     public void clickCameraUpload() {
@@ -193,7 +287,11 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     }
 
     public void clickFileUpload() {
-        click(androidFileUpload, iosFileUpload);
+        clickFileUpload(IOS_EMIRATES_UPLOAD_PREFIX);
+    }
+
+    public void clickFileUpload(String screenPrefix) {
+        click(androidFileUpload, iosFileUpload(screenPrefix));
     }
 
     public boolean isAndroidHamburgerDisplayed() {
@@ -236,12 +334,29 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         click(iosFileBrowse, iosFileBrowse);
     }
 
-    public boolean isIosFileChromeDisplayed() {
-        return isDisplayed(iosFileChrome, iosFileChrome);
+     public boolean isIosOnMyIphoneDisplayed() {
+        return isDisplayed(iosOnMyIphone, iosOnMyIphone);
     }
 
-    public void clickIosFileChrome() {
-        click(iosFileChrome, iosFileChrome);
+    public void clickIosOnMyIphone() {
+        click(iosOnMyIphone, iosOnMyIphone);
+    }
+
+    public boolean isIosFileCIBGDisplayed() {
+        return isDisplayed(iosFileCIBG, iosFileCIBG);
+    }
+
+    public void clickIosFileCIBG() {
+        click(iosFileCIBG, iosFileCIBG);
+    }
+
+
+    public boolean isiosCustomFilesDisplayed() {
+        return isDisplayed(iosFileCustomeFiles, iosFileCustomeFiles);
+    }
+
+    public void clickIosCustomFiles() {
+        click(iosFileCustomeFiles, iosFileCustomeFiles);
     }
 
     public boolean isIosFileInjectedDisplayed() {
@@ -252,12 +367,43 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         click(iosFileInjected, iosFileInjected);
     }
 
+    private By iosGalleryUpload(String screenPrefix) {
+        return AppiumBy.accessibilityId(screenPrefix + "-document-picker-option-gallery");
+    }
+
+    private By iosFileUpload(String screenPrefix) {
+        return AppiumBy.accessibilityId(screenPrefix + "-document-picker-option-files");
+    }
+
+    private By iosFileSelect(String filePrefix) {
+        return AppiumBy.iOSNsPredicateString(
+                "name BEGINSWITH[c] '" + filePrefix + "' OR label BEGINSWITH[c] '" + filePrefix + "'");
+    }
+
+    private String resolveUploadedFilePrefix() {
+        String displayFileName = MediaContext.getDisplayFileName();
+
+        if (displayFileName == null || displayFileName.isBlank()) {
+            return "EID-67";
+        }
+
+        int extensionIndex = displayFileName.lastIndexOf('.');
+        return extensionIndex > 0 ? displayFileName.substring(0, extensionIndex) : displayFileName;
+    }
+
     public boolean isIosFileSelectDisplayed() {
-        return isDisplayed(iosFileSelect, iosFileSelect);
+        By locator = iosFileSelect(resolveUploadedFilePrefix());
+        return isDisplayed(locator, locator);
     }
 
     public void clickIosFileSelect() {
-        click(iosFileSelect, iosFileSelect);
+        By locator = iosFileSelect(resolveUploadedFilePrefix());
+        click(locator, locator);
+    }
+
+    public void clickIosFileSelect(String filePrefix) {
+        By locator = iosFileSelect(filePrefix);
+        click(locator, locator);
     }
 
     public void selectIosFileFromInjectedFiles() {
@@ -271,12 +417,16 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
             clickIosFileBrowse();
         }
 
-        if (isIosFileChromeDisplayed()) {
-            clickIosFileChrome();
+         if (isIosOnMyIphoneDisplayed()) {
+            clickIosOnMyIphone();
         }
 
-        if (isIosFileInjectedDisplayed()) {
-            clickIosFileInjected();
+        if (isiosCustomFilesDisplayed()) {
+            clickIosCustomFiles();
+        }
+
+         if (isIosFileCIBGDisplayed()) {
+            clickIosFileCIBG();
         }
 
         if (isIosFileSelectDisplayed()) {
@@ -306,34 +456,6 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         clickSaveScan();
     }
 
-     public void selectFileFromInjectedFiles() {
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        clickFileUpload();
-
-        isAndroidHamburgerDisplayed();
-        clickAndroidHamburger();
-
-        isAndroidDownloadsFolderDisplayed();
-        clickAndroidDownloadsFolder();
-
-        isAndroidSelectFileDisplayed();
-        clickAndroidSelectFile();
-
-    }
-
-
-     public void selectImageFromInjectedImages() {
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        clickFileUpload();
-        isAndroidHamburgerDisplayed();
-        isAndroidSelectImageDisplayed();
-        clickAndroidSelectImage();
-
-    }
-
-
     public boolean isEmiratedIDDisplayed() {
         return isDisplayed(androidEmiratesIdField, iosEmiratedIdField);
     }
@@ -346,8 +468,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement healthCardField = driver.findElement(iosEmiratedIdField);
-            staticWait(5);
+            WebElement healthCardField = waitUtils.waitForClickable(iosEmiratedIdField);
             healthCardField.sendKeys(emiratesID);
         } else {
             WebElement healthCardField = waitUtils.waitForVisibility(androidEmiratesIdField);
@@ -361,6 +482,10 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         click(androidHealthCardNextButton, iosHealthCardNextButton);
     }
 
+    public boolean isHealthCardNextButtonDisplayed() {
+        return isDisplayed(androidHealthCardNextButton, iosHealthCardNextButton);
+    }
+
     public boolean isDateOfBirthFieldDisplayed() {
         return isDisplayed(androidDateOfBirthField, iosDateOfBirthField);
     }
@@ -369,8 +494,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement dobField = driver.findElement(iosDateOfBirthField);
-            staticWait(5);
+            WebElement dobField = waitUtils.waitForClickable(iosDateOfBirthField);
             dobField.sendKeys(dateOfBirth);
         } else {
             WebElement dobField = waitUtils.waitForVisibility(androidDateOfBirthField);
@@ -437,26 +561,26 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     // ================================
 
     public void waitForDashboardToLoad() {
-        staticWait(3);
+        waitForVisibility(androidAddHealthPolicyButton, iosAddPolicyButton);
     }
 
     public void waitForPolicySelectionToLoad() {
-        staticWait(2);
+        waitForVisibility(androidHealthCardNextButton, iosHealthCardNextButton);
     }
 
     public void waitForEmiratesIdScreenToLoad() {
-        staticWait(2);
+        waitForVisibility(androidEmiratesUpload, iosEmiratesUpload);
     }
 
     public void waitForDateOfBirthScreenToLoad() {
-        staticWait(2);
+        waitForVisibility(androidDateOfBirthField, iosDateOfBirthField);
     }
 
     public void waitForVerificationToLoad() {
-        staticWait(3);
+        waitForVisibility(androidVerifyAndLinkButton, iosVerifyAndLinkButton);
     }
     public void waitForCaptureImage() {
-        staticWait(15);
+        waitForVisibility(androidKeepScan, iosKeepScan);
     }
 
      public String getDashboardEmiratesIdFromPageSource() {

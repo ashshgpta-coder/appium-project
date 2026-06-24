@@ -31,15 +31,15 @@ public class GoSaverPolicyTest extends BaseTest {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(MotorPolicyPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 goSaverPolicyPage::waitForDashboardToLoad,
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
-                "Add Go Saver Policy CTA should be displayed on dashboard");
+                "Add Go Saver Policy CTA should be displayed on dashboard",
+                () -> PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboard");
 
         ReportStep.info("Tapping Add Go Saver Policy should open the Terms of Use modal immediately");
-        PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),
                 "I Agree CTA should be displayed on the modal");
@@ -73,15 +73,15 @@ public class GoSaverPolicyTest extends BaseTest {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(MotorPolicyPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 goSaverPolicyPage::waitForDashboardToLoad,
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
-                "Add Go Saver Policy CTA should be displayed on dashboard");
+                "Add Go Saver Policy CTA should be displayed on dashboard",
+                () -> PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverDashboardd");
 
         ReportStep.info("Opening the Go Saver Policy modal before navigating to the full terms screen");
-        PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
         ReportStep.infoWithScreenshot("Go Saver Terms of Use modal displayed successfully", "GoSaverLegalTermsModall");
 
         legalTermsPage.clickReadFullTermsCTA();
@@ -122,15 +122,15 @@ public class GoSaverPolicyTest extends BaseTest {
         goSaverPolicyPage = createPage(GoSaverPolicyPage::new);
         legalTermsPage = createPage(MotorPolicyPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 goSaverPolicyPage::waitForDashboardToLoad,
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
-                "Add Go Saver Policy CTA should be displayed on dashboard");
+                "Add Go Saver Policy CTA should be displayed on dashboard",
+                () -> PolicyJourneyFlow.openGoSaverPolicyJourneyAndAcceptTerms(goSaverPolicyPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "GoSaverrDashboard");
 
         ReportStep.info("Opening the Go Saver Policy modal before navigating to the policy screen");
-        PolicyJourneyFlow.openGoSaverPolicyJourneyAndAcceptTerms(goSaverPolicyPage, legalTermsPage);
         ReportStep.infoWithScreenshot("Go Saver Terms of Use modal accepted successfully", "GoSaveerrLegalTermsModalAccepted");
 
         Assert.assertTrue(goSaverPolicyPage.isPlanNumberFieldDisplayed(),
@@ -175,16 +175,16 @@ public class GoSaverPolicyTest extends BaseTest {
 
 
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 registeredEmail,
                 goSaverPolicyPage::waitForDashboardToLoad,
                 goSaverPolicyPage::isDashboardDisplayed,
                 goSaverPolicyPage::isAddGoSaverPolicyButtonDisplayed,
-                "Add Go Saver Policy CTA should be displayed on dashboard");
+                "Add Go Saver Policy CTA should be displayed on dashboard",
+                () -> PolicyJourneyFlow.openGoSaverPolicyJourneyAndAcceptTerms(goSaverPolicyPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Go Saver dashboard screen displayed successfully", "EGoSaverDashboard");
 
         ReportStep.info("Opening the Go Saver policy journey");
-        PolicyJourneyFlow.openGoSaverPolicyJourney(goSaverPolicyPage, legalTermsPage);
         ReportStep.info("Go Saver policy button clicked");
 
         Assert.assertTrue(legalTermsPage.isAgreeButtonModalDisplayed(),

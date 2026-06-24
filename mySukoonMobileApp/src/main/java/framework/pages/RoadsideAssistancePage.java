@@ -239,7 +239,12 @@ public class RoadsideAssistancePage extends BasePage {
     }
 
     public void WaitForDialer() throws InterruptedException {
-            Thread.sleep(1000);  
+            String platform = driver.getCapabilities().getPlatformName().name();
+            if (platform.equalsIgnoreCase("ios")) {
+                waitUtils.waitForVisibility(iosDialerCancelButton);
+            } else {
+                waitUtils.waitForPresence(androidBottomSheetTitle);
+            }
     }
 
     public void iosoutsideUaeButtoncall() {

@@ -76,7 +76,7 @@ public class HealthCardNumberPage extends BasePage {
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidAddHealthPolicyButton = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"options-health-insurance\")");
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome");
     private final By iosAddHealthPolicyButton = AppiumBy.accessibilityId("options-health-insurance");
 
     // ================================
@@ -205,8 +205,7 @@ public class HealthCardNumberPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement healthCardField = driver.findElement(iosHealthCardNumberField);
-            staticWait(5);
+            WebElement healthCardField = waitUtils.waitForClickable(iosHealthCardNumberField);
             healthCardField.sendKeys(healthCardNumber);
         } else {
             WebElement healthCardField = waitUtils.waitForVisibility(androidHealthCardNumberField);
@@ -220,8 +219,7 @@ public class HealthCardNumberPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement dobField = driver.findElement(iosDateOfBirthField);
-            staticWait(5);
+            WebElement dobField = waitUtils.waitForClickable(iosDateOfBirthField);
             dobField.sendKeys(dateOfBirth);
         } else {
             WebElement dobField = waitUtils.waitForVisibility(androidDateOfBirthField);
@@ -292,11 +290,11 @@ public class HealthCardNumberPage extends BasePage {
     // ================================
 
     public void waitForTermsModalToLoad() {
-        isDisplayed(androidAgreeButtonModal, iosAgreeButtonModal);
+        waitForVisibility(androidModalTitle, iosModalTitle);
     }
 
     public void waitForFullTermsScreenToLoad() {
-        isDisplayed(androidFullTermsBody, iosFullTermsBody);
+        waitForVisibility(androidFullTermsBody, iosFullTermsBody);
     }
 
     public boolean isHealthcardNumberOptionDisplayed() {
@@ -304,7 +302,7 @@ public class HealthCardNumberPage extends BasePage {
     }
 
     public void waitForDashboardToLoad() {
-        staticWait(3);
+        waitForVisibility(androidAddHealthPolicyButton, iosAddHealthPolicyButton);
     }
 
     // ================================
@@ -318,7 +316,6 @@ public class HealthCardNumberPage extends BasePage {
                             "new UiScrollable(new UiSelector().scrollable(true))"
                                     + ".scrollIntoView(new UiSelector().textContains(\""
                                     + text + "\"))"));
-            Thread.sleep(5000);
         } catch (Exception e) {
             System.out.println("Unable to scroll to text: " + text);
         }

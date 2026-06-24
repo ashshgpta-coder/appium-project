@@ -199,9 +199,7 @@ public class BiometricBottomSheetPage extends BasePage {
             // This is expected behavior and documented in acceptance criteria
 
             By locator = getLocatorForPlatform(biometricSetupPromptAndroid, biometricSetupPromptIos);
-
-            // Use staticWait to allow time for biometric prompt to appear
-            staticWait(3);
+            waitUtils.waitForPresence(locator);
 
             return isDisplayed(biometricSetupPromptAndroid, biometricSetupPromptIos);
         } catch (Exception e) {

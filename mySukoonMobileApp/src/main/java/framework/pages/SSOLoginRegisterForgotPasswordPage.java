@@ -242,19 +242,9 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            //staticWait(4);
-            
-
-            WebElement emailField = waitUtils.waitForVisibility(iosEmailField);
-          
-            
-
-            tap(iosEmailField);
-
-            staticWait(2);
-
+            WebElement emailField = waitUtils.waitForClickable(iosEmailField);
+            emailField.click();
             emailField.clear();
-            staticWait(1);
             emailField.sendKeys(email);
 
             System.out.println("Entered Email : "
@@ -310,9 +300,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     public void tap(By locator) {
-         staticWait(4);
-
-        WebElement element = driver.findElement(locator);
+        WebElement element = waitUtils.waitForClickable(locator);
 
         Point point = element.getLocation();
 

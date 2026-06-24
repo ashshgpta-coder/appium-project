@@ -4,7 +4,13 @@ import framework.utils.WaitUtils;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
+
+import java.time.Duration;
+import java.util.Collections;
 
 public class BasePage {
 
@@ -20,6 +26,10 @@ public class BasePage {
         this.driver = driver;
 
         this.waitUtils = new WaitUtils(driver);
+    }
+
+    public AppiumDriver getDriver() {
+        return driver;
     }
 
     // ================================
@@ -42,6 +52,18 @@ public class BasePage {
         By locator = getLocator(androidBy, iosBy);
 
         return waitUtils.waitForVisibility(locator);
+    }
+
+    protected WebElement waitForVisibility(By androidBy, By iosBy) {
+        return waitUtils.waitForVisibility(getLocator(androidBy, iosBy));
+    }
+
+    protected WebElement waitForClickable(By androidBy, By iosBy) {
+        return waitUtils.waitForClickable(getLocator(androidBy, iosBy));
+    }
+
+    protected WebElement waitForPresence(By androidBy, By iosBy) {
+        return waitUtils.waitForPresence(getLocator(androidBy, iosBy));
     }
 
     // ================================
@@ -168,8 +190,34 @@ public class BasePage {
 
     protected void scrollDown() {
 
-        // We will implement properly later
-        // after WebView support
+        Dimension size = driver.manage().window().getSize();
+
+        int startX = size.width / 2;
+        int startY = (int) (size.height * 0.8);
+        int endY = (int) (size.height * 0.3);
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence swipe = new Sequence(finger, 1);
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ZERO,
+                PointerInput.Origin.viewport(),
+                startX,
+                startY));
+
+        swipe.addAction(finger.createPointerDown(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        swipe.addAction(finger.createPointerMove(
+                Duration.ofMillis(500),
+                PointerInput.Origin.viewport(),
+                startX,
+                endY));
+
+        swipe.addAction(finger.createPointerUp(
+                PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(swipe));
     }
 
     // ================================

@@ -435,7 +435,6 @@ public class FindSupportPage extends BasePage {
                                                         "new UiScrollable(new UiSelector().scrollable(true))"
                                                                         + ".scrollIntoView(new UiSelector().textContains(\""
                                                                         + text + "\"))"));
-                        Thread.sleep(5000);
 
                 } catch (Exception e) {
 
@@ -484,7 +483,6 @@ public class FindSupportPage extends BasePage {
                                                                         + ".scrollBackward()" // scroll up
                                                                         + ".scrollIntoView(new UiSelector().textContains(\""
                                                                         + text + "\"))"));
-                        Thread.sleep(2000);
                 } catch (Exception e) {
                         System.out.println("Unable to scroll up to text: " + text);
                 }
@@ -543,4 +541,3 @@ public class FindSupportPage extends BasePage {
     }
 }
         }
-

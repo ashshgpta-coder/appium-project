@@ -26,7 +26,7 @@ public class GoSaverPolicyPage extends BasePage {
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidDashboardLinkedGoSaver = AppiumBy.androidUIAutomator("new UiSelector().description(\"OTHER POLICY, 1\")");
 
-    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome back");
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome");
     private final By iosDashboardLinkedGoSaver = AppiumBy.accessibilityId("OTHER POLICY, 1");
     private final By androidAddGoSaverPolicyButton = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"options-go-saver\")"); // acc- Link Go Saver Plan
@@ -118,13 +118,7 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void waitForDashboardToLoad() {
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        if (platform.equalsIgnoreCase("ios")) {
-            waitUtils.waitForVisibility(iosDashboardHomeTab);
-        } else {
-            waitUtils.waitForVisibility(androidDashboardHomeTab);
-        }
+        waitForVisibility(androidAddGoSaverPolicyButton, iosAddGoSaverPolicyButton);
     }
 
     // ================================
@@ -219,8 +213,7 @@ public class GoSaverPolicyPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement planField = driver.findElement(iosPlanNumberField);
-            staticWait(5);
+            WebElement planField = waitUtils.waitForClickable(iosPlanNumberField);
             planField.sendKeys(planNumber);
         } else {
             WebElement planField = waitUtils.waitForVisibility(androidPlanNumberField);
@@ -234,8 +227,7 @@ public class GoSaverPolicyPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-            WebElement dobField = driver.findElement(iosDateOfBirthField);
-            staticWait(5);
+            WebElement dobField = waitUtils.waitForClickable(iosDateOfBirthField);
             dobField.sendKeys(dateOfBirth);
         } else {
             WebElement dobField = waitUtils.waitForVisibility(androidDateOfBirthField);

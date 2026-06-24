@@ -32,15 +32,14 @@ public class HealthCardNumberTest extends BaseTest {
         legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 healthCardNumberPage::waitForDashboardToLoad,
-                healthCardNumberPage::isDashboardDisplayed,
+                legalTermsPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
-                "Add policy CTA should be displayed");
+                "Add policy CTA should be displayed",
+                () -> PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
-        // Open the health policy journey and stop at the modal.
-        PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
         ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
@@ -63,15 +62,14 @@ public class HealthCardNumberTest extends BaseTest {
         legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 healthCardNumberPage::waitForDashboardToLoad,
-                healthCardNumberPage::isDashboardDisplayed,
+                legalTermsPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
-                "Add policy CTA should be displayed");
+                "Add policy CTA should be displayed",
+                () -> PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
-        // Open the health policy journey from the dashboard.
-        PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
         ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
@@ -104,17 +102,17 @@ public class HealthCardNumberTest extends BaseTest {
         legalTermsPage = createPage(MotorPolicyPage::new);
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 healthCardNumberPage::waitForDashboardToLoad,
-                healthCardNumberPage::isDashboardDisplayed,
+                legalTermsPage::isDashboardDisplayed,
                 healthCardNumberPage::isAddHealthPolicyButtonDisplayed,
-                "Add policy CTA should be displayed");
+                "Add policy CTA should be displayed",
+                () -> PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HealthCardDashboard");
 
         // Open the health policy journey and validate the modal actions.
         ReportStep.info("Opening the Legal Terms modal before navigating to the full terms screen");
         ReportStep.info("Opening the health policy journey");
-        PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
         ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HealthCardTermsModal");
 
@@ -180,17 +178,17 @@ public class HealthCardNumberTest extends BaseTest {
                 ? AuthFlow.resolveRegisteredEmail(ssoData, "iosauto2")
                 : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto2");
 
-        PolicyJourneyFlow.loginAndAssertDashboard(
+        PolicyJourneyFlow.loginAndOpenJourney(
                 registeredEmail,
                 healthCardNumberPage::waitForDashboardToLoad,
                 legalTermsPage::isDashboardDisplayed,
                 healthPolicyEmiratesIDPage::isAddHealthPolicyButtonDisplayed,
-                "Add policy CTA should be displayed");
+                "Add policy CTA should be displayed",
+                () -> PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage));
         ReportStep.infoWithScreenshot("Health policy dashboard displayed successfully", "HeealthCardDashboard");
 
         //Open the health policy journey.
         ReportStep.info("Opening the health policy journey");
-        PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
         ReportStep.info("Health policy button clicked");
         ReportStep.infoWithScreenshot("Health policy terms modal displayed successfully", "HeealthCardTermsModal");
 

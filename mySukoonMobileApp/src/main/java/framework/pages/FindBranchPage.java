@@ -441,11 +441,9 @@ public class FindBranchPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
         
         if (platform.equalsIgnoreCase("ios")) {
-
-            this.isDisplayed(androidAlert,iosalert);
-
+            waitUtils.waitForVisibility(iosDialerCancelButton);
         } else {
-            staticWait(2);
+            waitUtils.waitForPresence(androidBranchTitle);
         }
     }
     public void clickOnCall(){

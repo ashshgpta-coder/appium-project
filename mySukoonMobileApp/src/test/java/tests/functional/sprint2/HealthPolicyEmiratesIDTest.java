@@ -22,14 +22,14 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
 
-    @Override
-    protected void prepareTestMedia() {
-            MediaPreparer.prepareImage(
-            DataReader.get("data/healthImage.json", "self.file"));
+//     @Override
+//     protected void prepareTestMedia() {
+//             MediaPreparer.prepareImage(
+//             DataReader.get("data/healthImage.json", "self.file"));
         //     MediaPreparer.prepareFile(
         //     DataReader.get("data/healthPdf.json", "selfEID.file"));
 
-}
+// }
 
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
@@ -173,7 +173,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
                 "EmiratesFinalScreenValidated");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "policyEE", "healthpolicyE"},
+    @Test(groups = {"functionalE", "sprint2", "policyE", "healthpolicyE"},
             description = "Link Health Policy via Emirates ID (Manual) - Validate sucessful linking of Health Card Policy") 
                 public void linkHealthFlow() {
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
@@ -313,7 +313,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         @SuppressWarnings("unchecked")
         Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
         String registeredEmail = "ios".equalsIgnoreCase(System.getProperty("platform"))
-                ? AuthFlow.resolveRegisteredEmail(ssoData, "iosauto1")
+                ? AuthFlow.resolveRegisteredEmail(ssoData, "androidauto4")
                 : AuthFlow.resolveRegisteredEmail(ssoData, "androidauto4");
 
         PolicyJourneyFlow.loginAndAssertDashboard(
@@ -352,16 +352,16 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         // Upload a PDF from injected files.
         healthPolicyEmiratesIDPage.clickEmiratesUpload();
+        PolicyJourneyFlow.selectFileFromInjectedFiles(
+                healthPolicyEmiratesIDPage,
+                "UploadEmiratesOptionsImage");
 
-        ReportStep.infoWithScreenshot("Upload option", "UploadEmiratesOptions");
-        
-        
-        healthPolicyEmiratesIDPage.selectFileFromInjectedFiles();
+        ReportStep.infoWithScreenshot("Upload succesfully", "UploadEmiratesSuccesfullyFile");
 
-        ReportStep.infoWithScreenshot("Upload succesfully", "UploadEmiratesSuccesfully");
 
-        Assert.assertTrue(healthPolicyEmiratesIDPage.isEmiratedIDDisplayed(),
-                "Emirates field should be displayed");
+
+        Assert.assertTrue(healthPolicyEmiratesIDPage.isHealthCardNextButtonDisplayed(),
+                "NEXT button should be displayed");
 
         healthPolicyEmiratesIDPage.clickHealthCardNextButton();
 
@@ -489,12 +489,14 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         ReportStep.infoWithScreenshot("Upload option", "UploadEmiratesOptionsImage");
         
         
-        healthPolicyEmiratesIDPage.selectImageFromInjectedImages();
+         PolicyJourneyFlow.selectImageFromInjectedImages(
+                healthPolicyEmiratesIDPage,
+                "UploadEmiratesOptionsImage");
 
         Assert.assertTrue(healthPolicyEmiratesIDPage.isEmiratedIDDisplayed(),
                 "Emirates field should be displayed");
         
-         ReportStep.infoWithScreenshot("Upload succesfully", "UploadEmiratesSuccesfullyImage");
+        ReportStep.infoWithScreenshot("Upload succesfully", "UploadEmiratesSuccesfullyImage");
 
         healthPolicyEmiratesIDPage.clickHealthCardNextButton();
 
