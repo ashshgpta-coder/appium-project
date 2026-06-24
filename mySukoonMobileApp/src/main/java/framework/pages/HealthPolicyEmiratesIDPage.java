@@ -103,12 +103,14 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By iosEmiratedIdField = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-input");
     private final By androidHealthCardNextButton = AppiumBy.accessibilityId("NEXT");  //new UiSelector().resourceId("EmiratesIdScreen-step-1-cta")
     private final By iosHealthCardNextButton = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-cta");
-    private final By iosHealthCardNextButton1 = AppiumBy.accessibilityId("EmiratesIdScreen-step-1-cta");
     private final By androidDateOfBirthField = AppiumBy.androidUIAutomator(
             "new UiSelector().resourceId(\"EmiratesIdScreen-step-2-input\")");
     private final By iosDateOfBirthField = AppiumBy.accessibilityId("EmiratesIdScreen-step-2-input");
     private final By androidVerifyAndLinkButton = AppiumBy.accessibilityId("Verify & Link Policy"); //new UiSelector().resourceId("EmiratesIdScreen-step-2-cta")
     private final By iosVerifyAndLinkButton = AppiumBy.accessibilityId("EmiratesIdScreen-step-2-cta");
+    private final By androidHealthCardNumberOption = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-card-option\")"); // //Health Card Number. Use your insurance health card number. // new UiSelector().text("Health Card Number")
+    private final By androidHealthCardNumberOption2 = AppiumBy.androidUIAutomator("new UiSelector().text(\"Health Card Number\")"); // //Health Card Number. Use your insurance health card number. // new UiSelector().text("Health Card Number")
+    private final By iosHealthCardNumberOption = AppiumBy.accessibilityId("health-card-option");
 
     // ================================
     // VERIFYING / SUCCESS / ERROR
@@ -565,7 +567,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     }
 
     public void waitForPolicySelectionToLoad() {
-        waitForVisibility(androidHealthCardNextButton, iosHealthCardNextButton);
+        waitForVisibility(androidHealthCardNumberOption, iosHealthCardNumberOption);
     }
 
     public void waitForEmiratesIdScreenToLoad() {

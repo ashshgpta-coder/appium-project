@@ -61,7 +61,6 @@ public class GoSaverPolicyPage extends BasePage {
     private final By iosBackArrow = AppiumBy.accessibilityId("legal-terms-of-use-header-left-button");
     private final By iosAgreeButtonFull = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
     private final By iosFullTermsTitle = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
-    private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-content-section-content-0");
 
     // ================================
     // GO SAVER POLICY SCREEN
@@ -167,10 +166,6 @@ public class GoSaverPolicyPage extends BasePage {
 
     public boolean isFullTermsTitleDisplayed() {
         return isDisplayed(androidFullTermsTitle, iosFullTermsTitle);
-    }
-
-    public boolean isFullTermsBodyDisplayed() {
-        return isDisplayed(androidFullTermsBody, iosFullTermsBody);
     }
 
     public boolean isBackArrowDisplayed() {

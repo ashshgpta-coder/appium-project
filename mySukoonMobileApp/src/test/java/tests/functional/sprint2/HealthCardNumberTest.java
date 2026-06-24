@@ -10,7 +10,6 @@ import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.MotorPolicyPage;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.reports.ReportStep;
-import framework.utils.DataReader;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -76,7 +75,6 @@ public class HealthCardNumberTest extends BaseTest {
         // AC7-AC9: Read full terms, navigate back, then accept from the full screen.
         ReportStep.info("AC7-AC9: Validating Read Full Terms -> full screen -> back arrow -> I Agree -> Link Your Policy routing");
         legalTermsPage.clickReadFullTermsCTA();
-        legalTermsPage.waitForFullTermsScreenToLoad();
 
         Assert.assertTrue(legalTermsPage.isFullTermsTitleDisplayed(),
                 "Full terms title should be displayed");

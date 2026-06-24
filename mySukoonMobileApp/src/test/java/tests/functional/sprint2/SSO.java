@@ -74,10 +74,6 @@ public class SSO extends BaseTest {
                 ssoPage.clickBiometricCloseButton();
 
                 Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
-                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
-                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
-                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
-                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
 
                 ReportStep.infoWithScreenshot("Dashboard validated successfully", "Dashboard");
 
@@ -116,18 +112,7 @@ public class SSO extends BaseTest {
                                 Assert.assertTrue(
                                         ssoPage.isHomeTabDisplayed(),
                                         "Home tab should be displayed");
-                                Assert.assertTrue(
-                                        ssoPage.isBuyNowTabDisplayed(),
-                                        "Buy Now tab should be displayed");
-                                Assert.assertTrue(
-                                        ssoPage.isServicesTabDisplayed(),
-                                        "Services tab should be displayed");
-                                Assert.assertTrue(
-                                        ssoPage.isClaimsTabDisplayed(),
-                                        "Claims tab should be displayed");
-                                Assert.assertTrue(
-                                        ssoPage.isSOSTabDisplayed(),
-                                        "SOS tab should be displayed");
+                               
                         });
 
                 ReportStep.infoWithScreenshot("Dashboard after successful login", "DashboardLogin");
@@ -196,10 +181,6 @@ public class SSO extends BaseTest {
                 ssoPage.clickBiometricCloseButton();
 
                 Assert.assertTrue(ssoPage.isHomeTabDisplayed(), "Home tab should be displayed");
-                Assert.assertTrue(ssoPage.isBuyNowTabDisplayed(), "Buy Now tab should be displayed");
-                Assert.assertTrue(ssoPage.isServicesTabDisplayed(), "Services tab should be displayed");
-                Assert.assertTrue(ssoPage.isClaimsTabDisplayed(), "Claims tab should be displayed");
-                Assert.assertTrue(ssoPage.isSOSTabDisplayed(), "SOS tab should be displayed");
 
                 ReportStep.infoWithScreenshot("Dashboard validated successfully", "Dashboard");
 

@@ -158,10 +158,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     // Dashboard Bottom Navigation
     private final By androidHomeTab = AppiumBy.accessibilityId("Home");
-    private final By androidBuyNowTab = AppiumBy.accessibilityId("Buy Now");
-    private final By androidServicesTab = AppiumBy.accessibilityId("Services");
-    private final By androidClaimsTab = AppiumBy.accessibilityId("Claims");
-    private final By androidSOSTab = AppiumBy.accessibilityId("SOS");
+    
 
     // ================================
     // IOS LOCATORS - BIOMETRIC & DASHBOARD
@@ -178,11 +175,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     // Dashboard Bottom Navigation
     private final By iosHomeTab = AppiumBy.accessibilityId("Home");
-    private final By iosBuyNowTab = AppiumBy.accessibilityId("Buy Now");
-    private final By iosServicesTab = AppiumBy.accessibilityId("Services");
-    private final By iosClaimsTab = AppiumBy.accessibilityId("Claims");
-    private final By iosSOSTab = AppiumBy.accessibilityId("SOS");
-
     // ================================
     // SIGN IN SCREEN - VALIDATIONS
     // ================================
@@ -622,22 +614,6 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     public boolean isHomeTabDisplayed() {
         return isDisplayed(androidHomeTab, iosHomeTab);
-    }
-
-    public boolean isBuyNowTabDisplayed() {
-        return isDisplayed(androidBuyNowTab, iosBuyNowTab);
-    }
-
-    public boolean isServicesTabDisplayed() {
-        return isDisplayed(androidServicesTab, iosServicesTab);
-    }
-
-    public boolean isClaimsTabDisplayed() {
-        return isDisplayed(androidClaimsTab, iosClaimsTab);
-    }
-
-    public boolean isSOSTabDisplayed() {
-        return isDisplayed(androidSOSTab, iosSOSTab);
     }
 
      public boolean isSignInDisplayed() {

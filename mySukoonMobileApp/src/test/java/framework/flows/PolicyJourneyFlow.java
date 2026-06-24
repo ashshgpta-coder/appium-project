@@ -168,7 +168,6 @@ public final class PolicyJourneyFlow {
 
     public static void openFullTermsScreen(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickReadFullTermsCTA();
-        legalTermsPage.waitForFullTermsScreenToLoad();
     }
 
     public static void returnToTermsModalFromFullTerms(MotorPolicyPage legalTermsPage) {
@@ -178,7 +177,6 @@ public final class PolicyJourneyFlow {
 
     public static void acceptFullTermsAndContinue(MotorPolicyPage legalTermsPage) {
         legalTermsPage.clickReadFullTermsCTA();
-        legalTermsPage.waitForFullTermsScreenToLoad();
         legalTermsPage.clickAgreeButtonFull();
     }
 

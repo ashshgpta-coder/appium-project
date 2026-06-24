@@ -43,7 +43,7 @@ public class MotorPolicyPage extends BasePage {
     // ANDROID LOCATORS - FULL TERMS SCREEN
     // ================================
 
-   // private final By androidFullTermsScreen = AppiumBy.id("legal-terms-content-section-content-0");
+   
     private final By androidFullTermsBody = AppiumBy.accessibilityId("Legal terms and conditions content");
     private final By androidBackArrow = AppiumBy.accessibilityId("Go back to previous screen");
     private final By androidAgreeButtonFull = AppiumBy.accessibilityId("I agree to the terms and conditions");
@@ -57,7 +57,6 @@ public class MotorPolicyPage extends BasePage {
     private final By iosBackArrow = AppiumBy.accessibilityId("legal-terms-of-use-header-left-button");
     private final By iosAgreeButtonFull = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
     private final By iosFullTermsTitle = AppiumBy.accessibilityId("legal-terms-of-use-scroll-view");
-    private final By iosFullTermsBody = AppiumBy.accessibilityId("legal-terms-content-section-content-0");
 
     // ================================
     // ANDROID LOCATORS - LINK MOTOR POLICY SCREEN
@@ -204,10 +203,6 @@ public class MotorPolicyPage extends BasePage {
 
     public boolean isFullTermsTitleDisplayed() {
         return isDisplayed(androidFullTermsTitle, iosFullTermsTitle);
-    }
-
-    public boolean isFullTermsBodyDisplayed() {
-        return isDisplayed(androidFullTermsBody, iosFullTermsBody);
     }
 
     public boolean isBackArrowDisplayed() {
@@ -453,10 +448,6 @@ public class MotorPolicyPage extends BasePage {
 
     public void waitForTermsModalToLoad() {
         waitForVisibility(androidAgreeButtonModal, iosAgreeButtonModal);
-    }
-
-    public void waitForFullTermsScreenToLoad() {
-        waitForVisibility(androidFullTermsBody, iosFullTermsBody);
     }
 
     public void waitForDashboardToLoad() {

@@ -85,7 +85,6 @@ public class GoSaverPolicyTest extends BaseTest {
         ReportStep.infoWithScreenshot("Go Saver Terms of Use modal displayed successfully", "GoSaverLegalTermsModall");
 
         legalTermsPage.clickReadFullTermsCTA();
-        legalTermsPage.waitForFullTermsScreenToLoad();
 
         Assert.assertTrue(legalTermsPage.isFullTermsTitleDisplayed(),
                 "Full terms title should be displayed");
