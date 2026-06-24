@@ -18,6 +18,7 @@ buildNumber.properties
 *.iml
 .slingshot
 .slingshot.config.js
+.m2/
  
 # OS Files
 .DS_Store
