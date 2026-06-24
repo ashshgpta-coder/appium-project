@@ -423,6 +423,7 @@
   },
   "sso": {
     "defaultPassword": "test@123",
+    "newpassword": "test@1234",
     "registeredEmail": "dummy1@yopmail.com",
     "iosauto1":"iosauto1@yopmail.com",
     "iosauto2":"iosauto2@yopmail.com",
@@ -433,6 +434,8 @@
     "androidauto4":"androidauto4@yopmail.com",
     "androidauto5":"androidauto5@yopmail.com",
     "androidauto6":"androidauto6@yopmail.com",
+    "nopolicy":"auto_nopolicy@yopmail.com",
+    "fullpolicy":"testuser_ps004@yopmail.com",
     "UAEMobileNumber": "501234567",
     "iosTrafficCardNumber": "39758660",
     "iosChassisNumber": "PLWBCFSGZWVDEXEFX",
