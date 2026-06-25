@@ -25,6 +25,7 @@ public class DashboardPage extends BasePage {
     // ================================
     // ANDROID LOCATORS
     // ================================
+    private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidhealthPolicyBanner = AppiumBy.androidUIAutomator("new UiSelector().text(\"Link Health Policy\")");
     private final By androidmotorPolicyBanner = AppiumBy.androidUIAutomator("new UiSelector().text(\"Link Motor Policy\")");
     private final By androidgoSaverPolicyBanner = AppiumBy.androidUIAutomator("new UiSelector().text(\"Link Go Saver Plan\")");
@@ -54,6 +55,7 @@ public class DashboardPage extends BasePage {
     // ================================
     // IOS LOCATORS
     // ================================
+    private final By iosDashboardHomeTab = AppiumBy.accessibilityId("Welcome");
     private final By ioshealthPolicyBanner = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`name == \"options-health-insurance\"`]/XCUIElementTypeOther");
     private final By iosmotorPolicyBanner = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`name == \"options-motor-policy\"`]/XCUIElementTypeOther");
     private final By iosgoSaverPolicyBanner = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`name == \"options-go-saver\"`]/XCUIElementTypeOther");
@@ -82,6 +84,10 @@ public class DashboardPage extends BasePage {
 
     public void waitForDashboardToLoad() {
         waitForVisibility(androidgetMotorQuoteButton, iosgetMotorQuoteButton);
+    }
+
+     public boolean isDashboardDisplayed() {
+        return isDisplayed(androidDashboardHomeTab, iosDashboardHomeTab);
     }
 
     public boolean isLegalTermsOfUseDisplayed() {

@@ -35,12 +35,10 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
         String password = (String) ssoData.get("newpassword");
 
         AuthFlow.loginAndReachDashboard(registeredEmail, password, () -> {
-            if (ssoPage.isSkipForNowButtonPresent()) {
-                ssoPage.clickBiometricCloseButton();
-            }
+          
         });
 
-        dashboardPage.waitForDashboardToLoad();
+        dashboardPage.isDashboardDisplayed();
         ReportStep.infoWithScreenshot("Dashboard with Full Policy", "Dashboard first screen");
 
         dashboardPage.linkedHealthPolicyButton();
