@@ -503,10 +503,10 @@ public class FindBranchPage extends BasePage {
      * @param iosBy iOS locator
      * @return platform-specific By locator
      */
-    private By getLocator(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities().getPlatformName().name();
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
-    }
+    // private By getLocator(By androidBy, By iosBy) {
+    //     String platform = driver.getCapabilities().getPlatformName().name();
+    //     return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    // }
 
     public void handleLocationPermissions() {
        

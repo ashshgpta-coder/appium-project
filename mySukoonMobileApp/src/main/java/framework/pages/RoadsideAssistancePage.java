@@ -233,10 +233,10 @@ public class RoadsideAssistancePage extends BasePage {
     }
 
     // Helper method to get platform-specific locator
-    private By getLocator(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities().getPlatformName().name();
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
-    }
+    // private By getLocator(By androidBy, By iosBy) {
+    //     String platform = driver.getCapabilities().getPlatformName().name();
+    //     return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    // }
 
     public void WaitForDialer() throws InterruptedException {
             String platform = driver.getCapabilities().getPlatformName().name();

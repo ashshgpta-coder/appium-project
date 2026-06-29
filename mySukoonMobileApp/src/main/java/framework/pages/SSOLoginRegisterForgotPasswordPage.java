@@ -352,7 +352,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         }
     }
 
-    private void tapAt(int x, int y) {
+    protected void tapAt(int x, int y) {
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Sequence tap = new Sequence(finger, 1);
 

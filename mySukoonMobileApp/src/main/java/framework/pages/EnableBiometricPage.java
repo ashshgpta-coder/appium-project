@@ -449,10 +449,10 @@ public class EnableBiometricPage extends BasePage {
      * @param iosBy iOS locator
      * @return platform-specific locator
      */
-    private By getLocator(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities().getPlatformName().name();
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
-    }
+    // private By getLocator(By androidBy, By iosBy) {
+    //     String platform = driver.getCapabilities().getPlatformName().name();
+    //     return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    // }
 
     /**
      * Complete biometric setup flow (for testing purposes)

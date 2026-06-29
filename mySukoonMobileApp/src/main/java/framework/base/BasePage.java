@@ -5,26 +5,30 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
 
 import java.time.Duration;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BasePage {
 
-    protected AppiumDriver driver;
-    protected WaitUtils waitUtils;
+    protected final AppiumDriver driver;
+    protected final WaitUtils waitUtils;
 
     // ================================
     // CONSTRUCTOR
     // ================================
-
     public BasePage(AppiumDriver driver) {
-
         this.driver = driver;
-
         this.waitUtils = new WaitUtils(driver);
     }
 
@@ -33,25 +37,50 @@ public class BasePage {
     }
 
     // ================================
-    // GET PLATFORM LOCATOR
+    // PLATFORM HELPERS
     // ================================
+    protected boolean isAndroid() {
+        return driver.getCapabilities()
+                .getPlatformName()
+                .name()
+                .equalsIgnoreCase("android");
+    }
 
-    private By getLocator(By androidBy, By iosBy) {
+    protected boolean isIOS() {
+        return driver.getCapabilities()
+                .getPlatformName()
+                .name()
+                .equalsIgnoreCase("ios");
+    }
 
-        String platform = driver.getCapabilities().getPlatformName().name();
-
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    protected String getPlatformName() {
+        return driver.getCapabilities()
+                .getPlatformName()
+                .name();
     }
 
     // ================================
-    // FIND ELEMENT
+    // GET PLATFORM LOCATOR
     // ================================
+    protected By getLocator(By androidBy, By iosBy) {
+        if (isAndroid()) {
+            return androidBy;
+        }
 
+        if (isIOS()) {
+            return iosBy;
+        }
+
+        throw new IllegalArgumentException(
+                "Unsupported platform: " + getPlatformName()
+        );
+    }
+
+    // ================================
+    // FIND / WAIT METHODS
+    // ================================
     protected WebElement find(By androidBy, By iosBy) {
-
-        By locator = getLocator(androidBy, iosBy);
-
-        return waitUtils.waitForVisibility(locator);
+        return waitForVisibility(androidBy, iosBy);
     }
 
     protected WebElement waitForVisibility(By androidBy, By iosBy) {
@@ -66,130 +95,190 @@ public class BasePage {
         return waitUtils.waitForPresence(getLocator(androidBy, iosBy));
     }
 
-    // ================================
-    // CLICK
-    // ================================
+    protected boolean waitForInvisibility(By androidBy, By iosBy) {
+        return waitUtils.waitForInvisibility(getLocator(androidBy, iosBy));
+    }
 
-    protected void click(By androidBy, By iosBy) {
+    protected boolean waitForText(By androidBy, By iosBy, String text) {
+        return waitUtils.waitForText(getLocator(androidBy, iosBy), text);
+    }
 
-        By locator = getLocator(androidBy, iosBy);
-
-        waitUtils.waitForClickable(locator).click();
+    protected boolean waitForAttribute(By androidBy, By iosBy, String attribute, String value) {
+        return waitUtils.waitForAttribute(getLocator(androidBy, iosBy), attribute, value);
     }
 
     // ================================
-    // TYPE
+    // BASIC ACTIONS
     // ================================
+    protected void click(By androidBy, By iosBy) {
+        waitForClickable(androidBy, iosBy).click();
+    }
 
     protected void type(By androidBy, By iosBy, String text) {
-
-        WebElement element = find(androidBy, iosBy);
-
+        WebElement element = waitForClickable(androidBy, iosBy);
+        element.click();
         element.clear();
-
         element.sendKeys(text);
     }
 
-    // ================================
-    // CLEAR FIELD
-    // ================================
-
     protected void clear(By androidBy, By iosBy) {
-
-        find(androidBy, iosBy).clear();
+        waitForClickable(androidBy, iosBy).clear();
     }
-
-    // ================================
-    // GET TEXT
-    // ================================
 
     protected String getText(By androidBy, By iosBy) {
-
-        return find(androidBy, iosBy).getText();
+        return waitForVisibility(androidBy, iosBy).getText();
     }
-
-    // ================================
-    // GET ATTRIBUTE
-    // ================================
 
     protected String getAttribute(By androidBy, By iosBy, String attribute) {
-
-        return find(androidBy, iosBy).getAttribute(attribute);
+        return waitForVisibility(androidBy, iosBy).getAttribute(attribute);
     }
 
-    // ================================
-    // IS DISPLAYED
-    // ================================
-
     protected boolean isDisplayed(By androidBy, By iosBy) {
-
         try {
+            return waitForVisibility(androidBy, iosBy).isDisplayed();
+        } catch (NoSuchElementException | TimeoutException | StaleElementReferenceException e) {
+            return false;
+        }
+    }
 
-            return find(androidBy, iosBy).isDisplayed();
+    protected boolean isElementPresent(By androidBy, By iosBy) {
+        try {
+            waitForPresence(androidBy, iosBy);
+            return true;
+        } catch (NoSuchElementException | TimeoutException | StaleElementReferenceException e) {
+            return false;
+        }
+    }
 
-        } catch (Exception e) {
-
+    protected boolean isElementPresent(By locator) {
+        try {
+            waitUtils.waitForPresence(locator);
+            return true;
+        } catch (NoSuchElementException | TimeoutException | StaleElementReferenceException e) {
             return false;
         }
     }
 
     // ================================
-    // WAIT FOR TEXT
-    // ================================
-
-    protected boolean waitForText(By androidBy, By iosBy, String text) {
-
-        By locator = getLocator(androidBy, iosBy);
-
-        return waitUtils.waitForText(locator, text);
-    }
-
-    // ================================
-    // WAIT FOR ATTRIBUTE
-    // ================================
-
-    protected boolean waitForAttribute(By androidBy, By iosBy, String attribute, String value) {
-
-        By locator = getLocator(androidBy, iosBy);
-
-        return waitUtils.waitForAttribute(locator, attribute, value);
-    }
-
-    // ================================
-    // WAIT FOR INVISIBILITY
-    // ================================
-
-    protected boolean waitForInvisibility(By androidBy, By iosBy) {
-
-        By locator = getLocator(androidBy, iosBy);
-
-        return waitUtils.waitForInvisibility(locator);
-    }
-
-    // ================================
-    // STATIC WAIT
-    // ================================
-
-    public void staticWait(int seconds) {
-
-        waitUtils.staticWait(seconds);
-    }
-
-    // ================================
     // PAGE SOURCE VALIDATION
     // ================================
-
     protected boolean pageSourceContains(String text) {
-
         return waitUtils.waitForPageSourceContains(text);
     }
 
-    // ================================
-    // SIMPLE SCROLL PLACEHOLDER
-    // ================================
+    protected boolean pageSourceDoesNotContain(String text) {
+        return waitUtils.waitForPageSourceNotContains(text);
+    }
 
+    // ================================
+    // TEMP COMPATIBILITY WAIT
+    // ================================
+    /*
+     * Temporary compatibility wrapper.
+     * Existing pages/tests are still using staticWait().
+     * We will gradually replace these calls with proper explicit waits.
+     */
+    @Deprecated
+    public void staticWait(int seconds) {
+        waitUtils.waitForSeconds(seconds);
+    }
+
+    // ================================
+    // NAVIGATION HELPERS
+    // ================================
+   
+public void navigateBack() {
+    driver.navigate().back();
+}
+
+
+    protected void activateIosApp(String bundleId) {
+        if (!isIOS()) {
+            return;
+        }
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("bundleId", bundleId);
+        driver.executeScript("mobile: activateApp", params);
+    }
+
+    // ================================
+    // KEYBOARD HELPERS
+    // ================================
+    protected void closeKeyboardIfVisible() {
+        try {
+            if (isIOS()) {
+                try {
+                    driver.executeScript("mobile: dismissKeyboard", new HashMap<String, Object>());
+                } catch (Exception dismissFailure) {
+                    try {
+                        driver.findElement(AppiumBy.accessibilityId("Return")).click();
+                    } catch (Exception returnKeyFailure) {
+                        driver.navigate().back();
+                    }
+                }
+            } else {
+                driver.navigate().back();
+            }
+        } catch (Exception ignored) {
+            // Keyboard may already be closed.
+        }
+    }
+
+    // ================================
+    // TAP HELPERS
+    // ================================
+    protected void tap(By androidBy, By iosBy) {
+        WebElement element = waitForClickable(androidBy, iosBy);
+        tap(element);
+    }
+
+    protected void tap(By locator) {
+        WebElement element = waitUtils.waitForClickable(locator);
+        tap(element);
+    }
+
+    protected void tap(WebElement element) {
+        Point point = element.getLocation();
+        Dimension size = element.getSize();
+
+        int centerX = point.getX() + (size.getWidth() / 2);
+        int centerY = point.getY() + (size.getHeight() / 2);
+
+        tapAt(centerX, centerY);
+    }
+
+    protected void tapAt(int x, int y) {
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+
+        Sequence tap = new Sequence(finger, 1);
+        tap.addAction(
+                finger.createPointerMove(
+                        Duration.ZERO,
+                        PointerInput.Origin.viewport(),
+                        x,
+                        y
+                )
+        );
+        tap.addAction(
+                finger.createPointerDown(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
+        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+        tap.addAction(
+                finger.createPointerUp(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
+
+        driver.perform(Collections.singletonList(tap));
+    }
+
+    // ================================
+    // SCROLL HELPERS
+    // ================================
     protected void scrollDown() {
-
         Dimension size = driver.manage().window().getSize();
 
         int startX = size.width / 2;
@@ -197,111 +286,184 @@ public class BasePage {
         int endY = (int) (size.height * 0.3);
 
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+
         Sequence swipe = new Sequence(finger, 1);
-
-        swipe.addAction(finger.createPointerMove(
-                Duration.ZERO,
-                PointerInput.Origin.viewport(),
-                startX,
-                startY));
-
-        swipe.addAction(finger.createPointerDown(
-                PointerInput.MouseButton.LEFT.asArg()));
-
-        swipe.addAction(finger.createPointerMove(
-                Duration.ofMillis(500),
-                PointerInput.Origin.viewport(),
-                startX,
-                endY));
-
-        swipe.addAction(finger.createPointerUp(
-                PointerInput.MouseButton.LEFT.asArg()));
+        swipe.addAction(
+                finger.createPointerMove(
+                        Duration.ZERO,
+                        PointerInput.Origin.viewport(),
+                        startX,
+                        startY
+                )
+        );
+        swipe.addAction(
+                finger.createPointerDown(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
+        swipe.addAction(
+                finger.createPointerMove(
+                        Duration.ofMillis(500),
+                        PointerInput.Origin.viewport(),
+                        startX,
+                        endY
+                )
+        );
+        swipe.addAction(
+                finger.createPointerUp(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
 
         driver.perform(Collections.singletonList(swipe));
     }
 
-    // ================================
-    // SCROLL TO TEXT
-    // ================================
+    protected void scrollUp() {
+        Dimension size = driver.manage().window().getSize();
+
+        int startX = size.width / 2;
+        int startY = (int) (size.height * 0.3);
+        int endY = (int) (size.height * 0.8);
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+
+        Sequence swipe = new Sequence(finger, 1);
+        swipe.addAction(
+                finger.createPointerMove(
+                        Duration.ZERO,
+                        PointerInput.Origin.viewport(),
+                        startX,
+                        startY
+                )
+        );
+        swipe.addAction(
+                finger.createPointerDown(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
+        swipe.addAction(
+                finger.createPointerMove(
+                        Duration.ofMillis(500),
+                        PointerInput.Origin.viewport(),
+                        startX,
+                        endY
+                )
+        );
+        swipe.addAction(
+                finger.createPointerUp(
+                        PointerInput.MouseButton.LEFT.asArg()
+                )
+        );
+
+        driver.perform(Collections.singletonList(swipe));
+    }
 
     protected void scrollToText(String text) {
-
-        try {
-
-            driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true))" + ".scrollIntoView(new UiSelector().textContains(\"" + text + "\"))"));
-
-        } catch (Exception e) {
-
-            System.out.println("Unable to scroll to text: " + text);
+        if (isAndroid()) {
+            scrollToTextAndroid(text);
+            return;
         }
-    }
-}
 
-/*
- * package framework.base;
- *
- * import io.appium.java_client.AppiumDriver;
- *
- * import org.openqa.selenium.By;
- * import org.openqa.selenium.WebElement;
- * import org.openqa.selenium.support.ui.ExpectedConditions;
- * import org.openqa.selenium.support.ui.WebDriverWait;
- *
- * import java.time.Duration;
- *
- * public class BasePage {
- *
- * protected AppiumDriver driver;
- * protected WebDriverWait wait;
- * protected String platform;
- *
- * public BasePage(AppiumDriver driver) {
- * this.driver = driver;
- * this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
- * this.platform =
- * driver.getCapabilities().getPlatformName().toString().toLowerCase();
- * }
- *
- * protected WebElement find(By androidBy, By iosBy) {
- * if (platform.contains("android")) {
- * return wait.until(ExpectedConditions.presenceOfElementLocated(androidBy));
- * } else {
- * return wait.until(ExpectedConditions.presenceOfElementLocated(iosBy));
- * }
- * }
- *
- * protected void click(By androidBy, By iosBy) {
- * WebElement element;
- * if (platform.contains("android")) {
- * element = wait.until(ExpectedConditions.elementToBeClickable(androidBy));
- * } else {
- * element = wait.until(ExpectedConditions.elementToBeClickable(iosBy));
- * }
- * element.click();
- * }
- *
- * protected void type(By androidBy, By iosBy, String text) {
- * WebElement element;
- * if (platform.contains("android")) {
- * element = wait.until(ExpectedConditions.elementToBeClickable(androidBy));
- * } else {
- * element = wait.until(ExpectedConditions.elementToBeClickable(iosBy));
- * }
- * element.clear();
- * element.sendKeys(text);
- * }
- *
- * protected boolean isDisplayed(By androidBy, By iosBy) {
- * try {
- * if (platform.contains("android")) {
- * wait.until(ExpectedConditions.presenceOfElementLocated(androidBy));
- * } else {
- * wait.until(ExpectedConditions.presenceOfElementLocated(iosBy));
- * }
- * return true;
- * } catch (Exception e) {
- * return false;
- * }
- * }
- * }
- */
+        scrollToTextIOS(text);
+    }
+
+    protected void scrollToTextAndroid(String text) {
+        driver.findElement(
+                AppiumBy.androidUIAutomator(
+                        "new UiScrollable(new UiSelector().scrollable(true))"
+                                + ".scrollIntoView(new UiSelector().textContains(\""
+                                + text
+                                + "\"))"
+                )
+        );
+    }
+
+    protected void scrollToTextIOS(String text) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("direction", "down");
+        params.put("predicateString", "label CONTAINS '" + text + "' OR name CONTAINS '" + text + "'");
+
+        driver.executeScript("mobile: scroll", params);
+    }
+
+    protected void scrollToBottomIOS() {
+        if (!isIOS()) {
+            return;
+        }
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("direction", "up");
+        params.put("velocity", 1200);
+
+        driver.executeScript("mobile: swipe", params);
+    }
+
+    protected void scrollUntilVisible(By androidBy, By iosBy, int maxScrolls) {
+        By locator = getLocator(androidBy, iosBy);
+
+        for (int i = 0; i < maxScrolls; i++) {
+            if (isElementPresent(locator)) {
+                return;
+            }
+
+            scrollDown();
+        }
+
+        throw new NoSuchElementException(
+                "Element not found after scrolling: " + locator
+        );
+    }
+
+    protected void scrollDownUntilPageSourceContains(String text, int maxScrolls) {
+        for (int i = 0; i < maxScrolls; i++) {
+            if (driver.getPageSource().contains(text)) {
+                return;
+            }
+
+            scrollDown();
+        }
+
+        throw new NoSuchElementException(
+                "Text not found after scrolling: " + text
+        );
+    }
+
+    // ================================
+// SCROLL LEFT (CAROUSEL)
+// ================================
+public void scrollLeft() {
+    Dimension size = driver.manage().window().getSize();
+
+    int startX = (int) (size.width * 0.8);
+    int endX = (int) (size.width * 0.2);
+    int y = size.height / 2;
+
+    PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+
+    Sequence swipe = new Sequence(finger, 1);
+    swipe.addAction(
+            finger.createPointerMove(
+                    Duration.ZERO,
+                    PointerInput.Origin.viewport(),
+                    startX,
+                    y
+            )
+    );
+    swipe.addAction(
+            finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg())
+    );
+    swipe.addAction(
+            finger.createPointerMove(
+                    Duration.ofMillis(500),
+                    PointerInput.Origin.viewport(),
+                    endX,
+                    y
+            )
+    );
+    swipe.addAction(
+            finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg())
+    );
+
+    driver.perform(Collections.singletonList(swipe));
+}
+}

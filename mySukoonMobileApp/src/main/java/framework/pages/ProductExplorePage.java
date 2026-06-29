@@ -712,12 +712,12 @@ public class ProductExplorePage extends BasePage {
     // PLATFORM HELPER
     // ================================
 
-    private By getLocator(By androidBy, By iosBy) {
+    // private By getLocator(By androidBy, By iosBy) {
 
-        return platform.equalsIgnoreCase("android")
-                ? androidBy
-                : iosBy;
-    }
+    //     return platform.equalsIgnoreCase("android")
+    //             ? androidBy
+    //             : iosBy;
+    // }
 
     // ================================
     // PLATFORM HELPER

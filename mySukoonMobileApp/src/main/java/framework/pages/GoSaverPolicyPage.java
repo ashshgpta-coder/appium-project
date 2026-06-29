@@ -205,9 +205,10 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void enterPlanNumber(String planNumber) {
-        String platform = driver.getCapabilities().getPlatformName().name();
+        //String platform = driver.getCapabilities().getPlatformName().name();
 
-        if (platform.equalsIgnoreCase("ios")) {
+        if (isIOS()) {
+
             WebElement planField = waitUtils.waitForClickable(iosPlanNumberField);
             planField.sendKeys(planNumber);
         } else {
@@ -219,9 +220,10 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void enterDateOfBirth(String dateOfBirth) {
-        String platform = driver.getCapabilities().getPlatformName().name();
+        //String platform = driver.getCapabilities().getPlatformName().name();
 
-        if (platform.equalsIgnoreCase("ios")) {
+        if (isIOS()) {
+
             WebElement dobField = waitUtils.waitForClickable(iosDateOfBirthField);
             dobField.sendKeys(dateOfBirth);
         } else {
@@ -233,9 +235,10 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void clickVerifyAndLinkButton() {
-        String platform = driver.getCapabilities().getPlatformName().name();
+        // String platform = driver.getCapabilities().getPlatformName().name();
 
-        if (platform.equalsIgnoreCase("ios")) {
+        if (isIOS()) {
+
             tap(driver.findElement(iosVerifyAndLinkButton));
             return;
         }
@@ -248,9 +251,10 @@ public class GoSaverPolicyPage extends BasePage {
     }
 
     public void waitForGoSaverPolicyScreenToLoad() {
-        String platform = driver.getCapabilities().getPlatformName().name();
+        // String platform = driver.getCapabilities().getPlatformName().name();
 
-        if (platform.equalsIgnoreCase("ios")) {
+        if (isIOS()) {
+
             waitUtils.waitForVisibility(iosPlanNumberField);
         } else {
             waitUtils.waitForVisibility(androidPlanNumberField);
@@ -289,21 +293,21 @@ public class GoSaverPolicyPage extends BasePage {
         return isDisplayed(androidBackToHomePolicyNotLinkedButton, iosBackToHomePolicyNotLinkedButton);
     }
 
-    private void tap(WebElement element) {
-        Point point = element.getLocation();
-        Dimension size = element.getSize();
+    // protected void tap(WebElement element) {
+    //     Point point = element.getLocation();
+    //     Dimension size = element.getSize();
 
-        int centerX = point.getX() + (size.getWidth() / 2);
-        int centerY = point.getY() + (size.getHeight() / 2);
+    //     int centerX = point.getX() + (size.getWidth() / 2);
+    //     int centerY = point.getY() + (size.getHeight() / 2);
 
-        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
-        Sequence tap = new Sequence(finger, 1);
+    //     PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+    //     Sequence tap = new Sequence(finger, 1);
 
-        tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), centerX, centerY));
-        tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
-        tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+    //     tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), centerX, centerY));
+    //     tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+    //     tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+    //     tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
 
-        driver.perform(Collections.singletonList(tap));
-    }
+    //     driver.perform(Collections.singletonList(tap));
+    // }
 }
