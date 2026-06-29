@@ -11,7 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import java.io.File;
 
-public class OnboardingCarouselTest extends BaseTest {
+public class OnboardingScreen extends BaseTest {
 
         private CarousalScreenPage carouselPage;
         private JsonNode testData;
@@ -20,7 +20,7 @@ public class OnboardingCarouselTest extends BaseTest {
         // AC1: APP LAUNCH AND CAROUSEL DISPLAY
         // ================================
 
-        @Test(groups = { "functional", "sprint1" }, description = "Req: 267677 | AC1, AC2 | Validation of all the Carousal Behaviours")
+        @Test(groups = { "functional", "sprint1","demorun" }, description = "Req: 267677 | AC1, AC2 | Validation of all the Carousal Behaviours (3 carousels validation)")
         public void testAppLaunchAndCarouselDisplay() throws InterruptedException, Exception {
                 // start of AC 1
                 AppiumDriver driver = DriverManager.getDriver();
@@ -47,7 +47,7 @@ public class OnboardingCarouselTest extends BaseTest {
         // AC2: SLIDE CONTENT VALIDATION
         // ================================
 
-        @Test(groups = { "functional", "sprint1" }, description = "Req: 267677 | AC3 - AC10 | Validations of auto scroll Carousal Functions")
+        @Test(groups = { "functional", "sprint1","demorun" }, description = "Req: 267677 | AC3 - AC10 | Validations of auto scroll Carousal Functions- (auto scroll, cyclic scroll, tap and hold)")
         public void testSlideContentValidation() throws Exception {
 
                 AppiumDriver driver = DriverManager.getDriver();

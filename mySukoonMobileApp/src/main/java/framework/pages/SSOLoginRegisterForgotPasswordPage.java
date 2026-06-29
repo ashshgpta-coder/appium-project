@@ -3,9 +3,9 @@ package framework.pages;
 import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.ios.IOSDriver;
 
 import java.util.Collections;
+import java.util.HashMap;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Point;
@@ -13,6 +13,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
 import org.openqa.selenium.interactions.Sequence;
+
+import com.aventstack.extentreports.util.Assert;
+
 import java.time.Duration;
 
 public class SSOLoginRegisterForgotPasswordPage extends BasePage {
@@ -145,6 +148,8 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By androidEnableBiometricsButton = AppiumBy
             .androidUIAutomator("new UiSelector().text(\"ENABLE BIOMETRICS\")");
     private final By androidSkipForNowButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"Skip for now\")");
+    private final By androidRemindMeLaterButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"biometrics-setup-sheet-main-cta\")"); // new UiSelector().text("REMIND ME LATER") // ios- biometrics-setup-sheet-main-cta // chain - **/XCUIElementTypeOther[`name == "biometrics-setup-sheet-main-cta"`]
+
 
     private final By androidBiometricNotEnabledHeading = AppiumBy
             .xpath("//android.widget.TextView[@text='BIOMETRICS NOT ENABLED']");
@@ -153,10 +158,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     // Dashboard Bottom Navigation
     private final By androidHomeTab = AppiumBy.accessibilityId("Home");
-    private final By androidBuyNowTab = AppiumBy.accessibilityId("Buy Now");
-    private final By androidServicesTab = AppiumBy.accessibilityId("Services");
-    private final By androidClaimsTab = AppiumBy.accessibilityId("Claims");
-    private final By androidSOSTab = AppiumBy.accessibilityId("SOS");
+    
 
     // ================================
     // IOS LOCATORS - BIOMETRIC & DASHBOARD
@@ -165,17 +167,14 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     private final By iosEnableBiometricsHeading = AppiumBy.accessibilityId("Enable biometric login screen");
     private final By iosEnableBiometricsButton = AppiumBy.accessibilityId("biometric-setup-screen-main-cta");
     private final By iosSkipForNowButton = AppiumBy.accessibilityId("biometric-setup-screen-skip-link");
+    private final By iosRemindMeLaterButton = AppiumBy.accessibilityId("biometrics-setup-sheet-main-cta");
+    
 
     private final By iosBiometricNotEnabledHeading = AppiumBy.accessibilityId("Enable biometric login screen");
-    private final By iosBiometricCloseButton = AppiumBy.accessibilityId("bottom-sheet-modal-close-button");
+    private final By iosBiometricCloseButton = AppiumBy.accessibilityId("bottom-sheet-modal-close-button"); //bottom-sheet-modal-close-button
 
     // Dashboard Bottom Navigation
-    private final By iosHomeTab = AppiumBy.accessibilityId("Home, tab, 1 of 5");
-    private final By iosBuyNowTab = AppiumBy.accessibilityId("Buy Now, tab, 2 of 5");
-    private final By iosServicesTab = AppiumBy.accessibilityId("Services, tab, 3 of 5");
-    private final By iosClaimsTab = AppiumBy.accessibilityId("Claims, tab, 4 of 5");
-    private final By iosSOSTab = AppiumBy.accessibilityId("SOS, tab, 5 of 5");
-
+    private final By iosHomeTab = AppiumBy.accessibilityId("Home");
     // ================================
     // SIGN IN SCREEN - VALIDATIONS
     // ================================
@@ -235,15 +234,9 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
 
         if (platform.equalsIgnoreCase("ios")) {
-
-            WebElement emailField = waitUtils.waitForVisibility(iosEmailField);
-
-            tap(iosEmailField);
-
-            staticWait(2);
-
+            WebElement emailField = waitUtils.waitForClickable(iosEmailField);
+            emailField.click();
             emailField.clear();
-            staticWait(1);
             emailField.sendKeys(email);
 
             System.out.println("Entered Email : "
@@ -257,6 +250,11 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
             emailField.clear();
             emailField.sendKeys(email);
         }
+    }
+
+    private Object EmailElementsDisplayed() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'EmailElementsDisplayed'");
     }
 
     public void enterPassword(String password) {
@@ -275,6 +273,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         click(androidRegisterNowLink, iosRegisterNowLink);
     }
 
+        public boolean isLoginButtonDisplayed() {
+        return isDisplayed(androidLoginButton, iosLoginButton);
+    }
+
 
     public boolean isVerificationCodeFieldDisplayed() {
         return isDisplayed(androidVerificationCodeField, iosVerificationCodeField);
@@ -290,8 +292,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     // ================================
 
     public void tap(By locator) {
-
-        WebElement element = driver.findElement(locator);
+        WebElement element = waitUtils.waitForClickable(locator);
 
         Point point = element.getLocation();
 
@@ -326,17 +327,41 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     }
 
     public void closeKeyboardIfVisible() {
-
         try {
-
-            driver.navigate().back();
-
+            String platform = driver.getCapabilities().getPlatformName().name();
+            if (platform.equalsIgnoreCase("ios")) {
+                try {
+                    driver.executeScript("mobile: dismissKeyboard", new HashMap<String, Object>());
+                } catch (Exception dismissFailure) {
+                    try {
+                        tapAt(200, 260);
+                    } catch (Exception tapFailure) {
+                        try {
+                            driver.findElement(AppiumBy.accessibilityId("Return")).click();
+                        } catch (Exception returnKeyFailure) {
+                            driver.navigate().back();
+                        }
+                    }
+                }
+            } else {
+                driver.navigate().back();
+            }
             System.out.println("Keyboard dismissed");
-
         } catch (Exception e) {
-
             System.out.println("Unable to dismiss keyboard");
         }
+    }
+
+    protected void tapAt(int x, int y) {
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence tap = new Sequence(finger, 1);
+
+        tap.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), x, y));
+        tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        tap.addAction(new Pause(finger, Duration.ofMillis(150)));
+        tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+
+        driver.perform(Collections.singletonList(tap));
     }
 
     public void enterRegisterEmail(String email) {
@@ -575,6 +600,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         click(androidSkipForNowButton, iosSkipForNowButton);
     }
 
+     public void clickRemindMeLaterButton() {
+        click(androidRemindMeLaterButton, iosRemindMeLaterButton);
+    }
+
     public void clickBiometricCloseButton() {
         click(androidBiometricCloseButton, iosBiometricCloseButton);
     }
@@ -587,19 +616,39 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         return isDisplayed(androidHomeTab, iosHomeTab);
     }
 
-    public boolean isBuyNowTabDisplayed() {
-        return isDisplayed(androidBuyNowTab, iosBuyNowTab);
+     public boolean isSignInDisplayed() {
+        return (isDisplayed(androidEmailField, iosEmailField) && isDisplayed(androidPasswordField, iosPasswordField)) ;
     }
 
-    public boolean isServicesTabDisplayed() {
-        return isDisplayed(androidServicesTab, iosServicesTab);
-    }
+    // ================================
+    // WAIT HELPERS
+    // ================================
 
-    public boolean isClaimsTabDisplayed() {
-        return isDisplayed(androidClaimsTab, iosClaimsTab);
-    }
+    // public void waitForSignInScreenToLoad() {
+    // staticWait(6);
+    // }
 
-    public boolean isSOSTabDisplayed() {
-        return isDisplayed(androidSOSTab, iosSOSTab);
-    }
+    // public void waitForRegisterScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForForgotPasswordScreenToLoad() {
+    // staticWait(2);
+    // }
+
+    // public void waitForBiometricScreenToLoad() {
+    // staticWait(6);
+    // }
+
+    // public void waitForDashboardToLoad() {
+    // staticWait(4);
+    // }
+
+    // public void waitForOTPField() {
+    // staticWait(2);
+    // }
+
+    // public void waitForRegistration() {
+    // staticWait(6);
+    // }
 }

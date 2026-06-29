@@ -21,7 +21,7 @@ import java.util.List;
  * Covers all acceptance criteria including location permissions, sorting, and
  * external app validations
  */
-public class FindBranchTest extends BaseTest {
+public class FindBranch extends BaseTest {
 
     private JsonNode testData;
     private FindBranchPage findBranchPage;
@@ -31,7 +31,7 @@ public class FindBranchTest extends BaseTest {
      * AC2: Validate loaders displayed until API response
      */
     @Test(groups = { "functional",
-    "sprint2" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in first landing screen")
+    "sprint2","demorun" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in first landing screen")
     public void testFindBranchScreenTitleAndBranchCards() throws Exception {
 
     AppiumDriver driver = DriverManager.getDriver();
@@ -90,7 +90,7 @@ public class FindBranchTest extends BaseTest {
     "findBranchComplete");
     }
     @Test(groups = { "functional",
-    "sprint2","ISSUE:272991" }, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in second quick link screen")
+    "sprint2","ISSUE:272991","demorun"}, description = "Req:XXXXX | AC1 & AC2 | Validate Find a Branchscreen title, branch cards, and loader in welcome screen")
     public void testSecondFindBranchScreenTitleAndBranchCards() throws Exception {
 
     AppiumDriver driver = DriverManager.getDriver();
@@ -156,7 +156,7 @@ public class FindBranchTest extends BaseTest {
      * closest to farthest
      */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC3 & AC7 | Validate branches sorted by distance after location permission granted")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC3 & AC7 | Validate branches sorted by distance after location permission granted (IOS only)")
 
     public void testBranchesSortedByDistanceWithLocationGranted() throws Exception {
         AppiumDriver driver = DriverManager.getDriver();
@@ -172,10 +172,14 @@ public class FindBranchTest extends BaseTest {
         ReportStep.info("AC7: Tap on 'Find a Branch' and grant location permission");
 
         findBranchPage.clickFindBranchQuickLink();
-
+        
         if(platform.equalsIgnoreCase("ios")){
-                Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+        Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
         }
+
+        // if(platform.equalsIgnoreCase("ios")){
+        //         Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");
+        // }
 
         // Handle first location permission prompt if displayed
         if (findBranchPage.isLocationPromptDisplayed()) {
@@ -234,7 +238,7 @@ public class FindBranchTest extends BaseTest {
     // * AC8: Validate Decline → alphabetical order, prompt shown again next visit
     // */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC4 & AC8 | Validate branches sorted alphabetically when location permission denied")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC4 & AC8 | Validate branches sorted alphabetically when location permission denied (IOS only)")
 
     public void testBranchesSortedAlphabeticallyWithLocationDenied() throws Exception {
         AppiumDriver driver = DriverManager.getDriver();
@@ -252,7 +256,8 @@ public class FindBranchTest extends BaseTest {
         findBranchPage.clickFindBranchQuickLink();
 
         // Handle first location permission prompt if displayed
-         if(platform.equalsIgnoreCase("ios")){
+        
+        if(platform.equalsIgnoreCase("ios")){
         Assert.assertTrue(findBranchPage.isLocationPromptDisplayed(),"prompt not displayed");}
         
         if (findBranchPage.isLocationPromptDisplayed()) {
@@ -295,7 +300,7 @@ public class FindBranchTest extends BaseTest {
     // granted/denied
     // */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC6 | Validate location permission prompt shown when not previously granted/denied")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC6 | Validate location permission prompt shown when not previously granted/denied (IOS only)")
     public void testLocationPermissionPromptDisplayed() throws Exception {
 
         AppiumDriver driver = DriverManager.getDriver();
@@ -348,7 +353,7 @@ public class FindBranchTest extends BaseTest {
     // destination
     // */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC10 | Validate Directions actionopens Google Maps with branch destination")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC10 | Validate Directions action opens Google Maps with branch destination")
 
     public void testDirectionsActionOpensGoogleMaps() throws Exception {
 
@@ -417,7 +422,7 @@ public class FindBranchTest extends BaseTest {
     // * AC11: Validate Contact action → Dialer opens with branch contact number
     // */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC11 | Validate Contact action opens dialer with branch contact number")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC11 | Validate Contact action opens dialer with branch contact number")
     public void testContactActionOpensDialer() throws Exception {
 
         AppiumDriver driver = DriverManager.getDriver();
@@ -490,7 +495,7 @@ public class FindBranchTest extends BaseTest {
     // * AC12: Validate Back arrow → screen dismissed, return to previous screen
     // */
     @Test(groups = { "functional",
-            "sprint2" }, description = "Req:XXXXX | AC12 | Validate Back arrow navigation returns to previous screen")
+            "sprint2","demorun" }, description = "Req:XXXXX | AC12 | Validate Back arrow navigation returns to previous screen")
 
     public void testBackArrowNavigation() throws Exception {
 

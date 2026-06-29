@@ -8,6 +8,7 @@ import io.appium.java_client.remote.SupportsContextSwitching;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.sql.DriverManager;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -63,7 +64,7 @@ public class FindSupportPage extends BasePage {
                         "//android.widget.Button[@content-desc=\"Browse FAQs. Answers to all your insurance queries\"]/android.view.ViewGroup");
 
         // Back Button - Android
-        private final By backButtonAndroid = AppiumBy.accessibilityId("TODO_FIND_SUPPORT_BACK_BUTTON");
+        private final By backButtonAndroid = AppiumBy.accessibilityId("Go back");
 
         // ================================
         // IOS LOCATORS
@@ -434,7 +435,6 @@ public class FindSupportPage extends BasePage {
                                                         "new UiScrollable(new UiSelector().scrollable(true))"
                                                                         + ".scrollIntoView(new UiSelector().textContains(\""
                                                                         + text + "\"))"));
-                        Thread.sleep(5000);
 
                 } catch (Exception e) {
 
@@ -483,7 +483,6 @@ public class FindSupportPage extends BasePage {
                                                                         + ".scrollBackward()" // scroll up
                                                                         + ".scrollIntoView(new UiSelector().textContains(\""
                                                                         + text + "\"))"));
-                        Thread.sleep(2000);
                 } catch (Exception e) {
                         System.out.println("Unable to scroll up to text: " + text);
                 }
@@ -518,5 +517,27 @@ public class FindSupportPage extends BasePage {
                  return  isDisplayed(callOutSideUAEButtonAndroid, callOutsideUAEButtonIOS);
             // TODO Auto-generated method stub
         }
-        }
+        public void scrollToTextUniversal(String text) {
 
+        String platform = driver.getCapabilities().getPlatformName().name();
+    try {
+        
+        if (platform.equalsIgnoreCase("Android")) {
+            // Android: UiScrollable
+            driver.findElement(
+                AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true))"
+                    + ".scrollIntoView(new UiSelector().textContains(\"" + text + "\"))")
+            );
+        } else if (platform.equalsIgnoreCase("iOS")) {
+            // iOS: mobile scroll with predicate
+            Map<String, Object> args = new HashMap<>();
+            args.put("direction", "down");
+            args.put("predicateString", "label CONTAINS '" + text + "'");
+            driver.executeScript("mobile: scroll", args);
+        }
+    } catch (Exception e) {
+        System.out.println("Unable to scroll to text: " + text);
+    }
+}
+        }

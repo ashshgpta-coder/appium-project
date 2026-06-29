@@ -123,6 +123,10 @@ public class FindBranchPage extends BasePage {
 
     private final By callButtonAndroid=AppiumBy.iOSNsPredicateString("name CONTAINS 'branch-card-' AND name ENDSWITH '-actions-contact-button'");
 
+    private final By iosHealthQuickLink = AppiumBy.accessibilityId("quick-footer-card-medical-emergency");
+
+    private final By androidHealthQuickLink=AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"quick-footer-card-medical-emergency\")");
+
     // ================================
     // NAVIGATION ACTIONS
     // ================================
@@ -132,6 +136,9 @@ public class FindBranchPage extends BasePage {
      */
     public void clickFindBranchQuickLink() {
         click(androidFindBranchQuickLink, iosFindBranchQuickLink);
+    }
+    public void clickMedicalQuickLink() {
+        click(androidHealthQuickLink, iosHealthQuickLink);
     }
 
     /**
@@ -434,11 +441,9 @@ public class FindBranchPage extends BasePage {
         String platform = driver.getCapabilities().getPlatformName().name();
         
         if (platform.equalsIgnoreCase("ios")) {
-
-            this.isDisplayed(androidAlert,iosalert);
-
+            waitUtils.waitForVisibility(iosDialerCancelButton);
         } else {
-            staticWait(2);
+            waitUtils.waitForPresence(androidBranchTitle);
         }
     }
     public void clickOnCall(){
@@ -498,10 +503,10 @@ public class FindBranchPage extends BasePage {
      * @param iosBy iOS locator
      * @return platform-specific By locator
      */
-    private By getLocator(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities().getPlatformName().name();
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
-    }
+    // private By getLocator(By androidBy, By iosBy) {
+    //     String platform = driver.getCapabilities().getPlatformName().name();
+    //     return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    // }
 
     public void handleLocationPermissions() {
        

@@ -4,6 +4,10 @@ import framework.base.BasePage;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class EnableBiometricPage extends BasePage {
 
@@ -344,9 +348,10 @@ public class EnableBiometricPage extends BasePage {
      */
     public boolean validateBiometricSetupPromptInitiation(int timeoutSeconds) {
         try {
-            // Wait for biometric setup prompt to appear
-            staticWait(2); // Brief wait for OS-level prompt to appear
-            
+            By locator = getLocator(androidBiometricSetupPromptTitle, iosBiometricSetupPromptTitle);
+            WebDriverWait customWait = new WebDriverWait(driver, Duration.ofSeconds(Math.max(timeoutSeconds, 1)));
+            customWait.until(ExpectedConditions.presenceOfElementLocated(locator));
+
             // Check if biometric setup prompt is displayed
             // Note: On iOS, biometric prompts are OS-level and may not be accessible
             boolean promptDisplayed = isBiometricSetupPromptDisplayed();
@@ -424,8 +429,7 @@ public class EnableBiometricPage extends BasePage {
      */
     public boolean isEnableBiometricLoginScreenNotDisplayed() {
         try {
-            // Wait briefly to ensure screen transition is complete
-            staticWait(2);
+            waitUtils.waitForInvisibility(getLocator(androidEnableBiometricHeading, iosEnableBiometricHeading));
             
             // Check if Enable Biometric heading is NOT displayed
             return !isEnableBiometricHeadingDisplayed();
@@ -445,10 +449,10 @@ public class EnableBiometricPage extends BasePage {
      * @param iosBy iOS locator
      * @return platform-specific locator
      */
-    private By getLocator(By androidBy, By iosBy) {
-        String platform = driver.getCapabilities().getPlatformName().name();
-        return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
-    }
+    // private By getLocator(By androidBy, By iosBy) {
+    //     String platform = driver.getCapabilities().getPlatformName().name();
+    //     return platform.equalsIgnoreCase("android") ? androidBy : iosBy;
+    // }
 
     /**
      * Complete biometric setup flow (for testing purposes)
@@ -460,7 +464,7 @@ public class EnableBiometricPage extends BasePage {
         clickEnableBiometricButton();
         
         // Wait for biometric setup prompt (may not be accessible on all platforms)
-        staticWait(3);
+        validateBiometricSetupPromptInitiation(3);
         
         // Note: Actual biometric setup cannot be automated
         // In real test scenarios, this would require manual intervention or device-specific automation

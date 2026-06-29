@@ -8,6 +8,8 @@ import framework.utils.LoggerUtils;
 import framework.utils.TestNameBuilder;
 import framework.validator.ConfigValidator;
 import framework.browserstack.BrowserStackLocalManager;
+import framework.config.YamlLoader;
+import io.appium.java_client.InteractsWithApps;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.AfterSuite;
 
@@ -21,6 +23,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.lang.reflect.Method;
+import java.util.Map;
+import java.util.function.Function;
 
 public class BaseTest {
 
@@ -79,13 +83,15 @@ public class BaseTest {
         // Build readable session name
         // --------------------------------------------
 
-        /*String testName =
-                env + "_"
-                        + className
-                        + "."
-                        + readableName
-                        + "_"
-                        + device;*/
+        /*
+         * String testName =
+         * env + "_"
+         * + className
+         * + "."
+         * + readableName
+         * + "_"
+         * + device;
+         */
 
         String testName = TestNameBuilder.build(method);
 
@@ -141,7 +147,8 @@ public class BaseTest {
                 logger.info("Status : {}", status);
                 logger.info("Reason : {}", safeReason);
 
-                String executorCommand = String.format("browserstack_executor: " + "{\"action\":\"setSessionStatus\"," + "\"arguments\":{" + "\"status\":\"%s\"," + "\"reason\":\"%s\"" + "}}", status, safeReason);
+                String executorCommand = String.format("browserstack_executor: " + "{\"action\":\"setSessionStatus\","
+                        + "\"arguments\":{" + "\"status\":\"%s\"," + "\"reason\":\"%s\"" + "}}", status, safeReason);
 
                 logger.debug("BrowserStack Executor Command : {}", executorCommand);
 
@@ -161,6 +168,8 @@ public class BaseTest {
             // --------------------------------------------
 
             logger.info("Closing driver session");
+
+            terminateCurrentApp(driver);
 
             DriverManager.quitDriver();
 
@@ -235,6 +244,119 @@ public class BaseTest {
         return reason;
     }
 
+    private void terminateCurrentApp(AppiumDriver driver) {
+
+        if (driver == null) {
+            return;
+        }
+
+        String appIdentifier = resolveAppIdentifier(driver);
+
+        if (appIdentifier == null || appIdentifier.trim().isEmpty()) {
+            logger.info("Skipping app termination because no app identifier was resolved");
+            return;
+        }
+
+        try {
+
+            logger.info("Terminating app before driver quit");
+            logger.info("App identifier : {}", appIdentifier);
+
+            if (driver instanceof InteractsWithApps interactsWithApps) {
+                interactsWithApps.terminateApp(appIdentifier);
+            } else {
+                logger.info("Driver does not support app termination; skipping terminateApp call");
+            }
+
+            logger.info("App terminated successfully");
+
+        } catch (Exception e) {
+
+            logger.warn("Unable to terminate app before driver quit", e);
+        }
+    }
+
+    private String resolveAppIdentifier(AppiumDriver driver) {
+
+        if (driver == null || driver.getCapabilities() == null) {
+            return null;
+        }
+
+        String platform = driver.getCapabilities().getPlatformName() != null
+                ? driver.getCapabilities().getPlatformName().toString().toLowerCase()
+                : ConfigManager.getPlatform();
+
+        if ("android".equalsIgnoreCase(platform)) {
+
+            String appPackage = getCapabilityAsString(driver, "appPackage");
+
+            if (appPackage != null && !appPackage.trim().isEmpty()) {
+                return appPackage;
+            }
+        }
+
+        if ("ios".equalsIgnoreCase(platform)) {
+
+            String bundleId = getCapabilityAsString(driver, "bundleId");
+
+            if (bundleId == null || bundleId.trim().isEmpty()) {
+                bundleId = getCapabilityAsString(driver, "bundleID");
+            }
+
+            if (bundleId != null && !bundleId.trim().isEmpty()) {
+                return bundleId;
+            }
+        }
+
+        return resolveAppIdentifierFromYaml(platform);
+    }
+
+    @SuppressWarnings("unchecked")
+    private String resolveAppIdentifierFromYaml(String platform) {
+
+        try {
+
+            Map<String, Object> root = YamlLoader.loadYamlFile("config/emulator-devices.yaml");
+            Map<String, Object> executionConfig = (Map<String, Object>) root.get("emulator");
+
+            if (executionConfig == null) {
+                executionConfig = (Map<String, Object>) root.get("real_device");
+            }
+
+            if (executionConfig == null) {
+                return null;
+            }
+
+            Map<String, Object> appMap = (Map<String, Object>) executionConfig.get("app");
+
+            if (appMap == null) {
+                return null;
+            }
+
+            Map<String, Object> envMap = (Map<String, Object>) appMap.get(ConfigManager.getEnv());
+
+            if (envMap == null) {
+                return null;
+            }
+
+            Object appIdentifier = envMap.get(platform.toLowerCase());
+
+            return appIdentifier != null ? appIdentifier.toString() : null;
+
+        } catch (Exception e) {
+
+            logger.warn("Unable to resolve app identifier from YAML", e);
+            return null;
+        }
+    }
+
+    private String getCapabilityAsString(AppiumDriver driver, String capabilityName) {
+
+        Object value = driver.getCapabilities().getCapability(capabilityName);
+
+        return value != null ? value.toString() : null;
+    }
+
     // ============================================
     // GET DRIVER
     // ============================================
@@ -244,9 +366,18 @@ public class BaseTest {
         return DriverManager.getDriver();
     }
 
-// ============================================
-// PLATFORM SKIP HELPERS
-// ============================================
+    // ============================================
+    // PAGE FACTORY
+    // ============================================
+
+    protected <T> T createPage(Function<AppiumDriver, T> pageFactory) {
+
+        return pageFactory.apply(getDriver());
+    }
+
+    // ============================================
+    // PLATFORM SKIP HELPERS
+    // ============================================
 
     protected void skipOnIos() {
 

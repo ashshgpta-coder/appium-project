@@ -1,16 +1,37 @@
 {
-  "self": {
+  "selfDummy": {
     "policyNumber": "HLT001",
-    "file": "documents/health-self.pdf"
+    "file": "documents/test.pdf"
   },
- 
   "selfPlusOneDependent": {
     "policyNumber": "HLT002",
     "file": "documents/health-self-plus-one-dependent.pdf"
   },
- 
   "selfPlusTwoDependents": {
     "policyNumber": "HLT003",
     "file": "documents/health-self-plus-two-dependents.pdf"
+  },
+   "selfEID": {
+    "policyNumber": "6882956",
+    "EmiratesID": "784198425419367",
+    "file": "documents/EID-67.pdf"
+  },
+  "selfEID-2": {
+    "policyNumber": "HLT003",
+    "file": "documents/EID-646.pdf"
+  },
+  "selfHC-1": {
+    "policyNumber": "HLT002",
+    "file": "documents/HC-8458855.pdf"
+  },
+  "selfHC-2": {
+    "policyNumber": "HLT003",
+    "file": "documents/HC-11210233.pdf"
+  },
+   "selfMulkiya": {
+    "TrafficCardNumber": "89975500",
+    "chassisNumber": "RIWEKADDZDYIBNROR",
+    "policyNumber": "0102010102690202000000",
+    "file": "documents/Mulkiya.pdf"
   }
 }

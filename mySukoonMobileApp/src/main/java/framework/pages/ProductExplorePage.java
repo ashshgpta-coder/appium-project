@@ -425,8 +425,8 @@ public class ProductExplorePage extends BasePage {
                 throw new IllegalArgumentException("Invalid tile name: " + tileName);
         }
 
-        // Wait for navigation to complete
-        staticWait(2);
+        // Wait for the destination page to finish loading before validating it
+        waitForWebPageToLoad();
     }
 
     public boolean isTileClickable(String tileName) {
@@ -595,33 +595,14 @@ public class ProductExplorePage extends BasePage {
             String expectedKeyword) {
 
         try {
+            String currentUrl = driver.getPageSource().toLowerCase();
+            String expected = expectedKeyword == null ? "" : expectedKeyword.toLowerCase();
 
-            if (platform.equalsIgnoreCase("android")) {
-
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-
-                String currentUrl = driver.getPageSource();
-
-                return currentUrl.toLowerCase()
-                        .contains("sukoon");
-
-            } else {
-
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                String currentUrl = driver.getPageSource();
-
-                return currentUrl.toLowerCase()
-                        .contains("sukoon");
-
+            if (!expected.isBlank()) {
+                return currentUrl.contains(expected);
             }
+
+            return currentUrl.contains("sukoon");
 
         } catch (Exception e) {
 
@@ -723,13 +704,6 @@ public class ProductExplorePage extends BasePage {
         }
 
         waitForWebPageToLoad();
-        try {
-            Thread.sleep(10000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        pageSourceContains("sukoon");
 
         return isExpectedWebPageOpened(expectedUrlKeyword);
     }
@@ -738,12 +712,12 @@ public class ProductExplorePage extends BasePage {
     // PLATFORM HELPER
     // ================================
 
-    private By getLocator(By androidBy, By iosBy) {
+    // private By getLocator(By androidBy, By iosBy) {
 
-        return platform.equalsIgnoreCase("android")
-                ? androidBy
-                : iosBy;
-    }
+    //     return platform.equalsIgnoreCase("android")
+    //             ? androidBy
+    //             : iosBy;
+    // }
 
     // ================================
     // PLATFORM HELPER

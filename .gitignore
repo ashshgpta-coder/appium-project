@@ -18,6 +18,7 @@ buildNumber.properties
 *.iml
 .slingshot
 .slingshot.config.js
+.m2/
  
 # OS Files
 .DS_Store
@@ -71,3 +72,4 @@ mySukoonMobileApp/src/test/resources/visual/normalized/**/*.png
 mySukoonMobileApp/src/test/resources/apps/**/*.apk
 mySukoonMobileApp/src/test/resources/apps/**/*.app
 mySukoonMobileApp/src/test/resources/apps/**/*.ipa
+mySukoonMobileApp.zip
