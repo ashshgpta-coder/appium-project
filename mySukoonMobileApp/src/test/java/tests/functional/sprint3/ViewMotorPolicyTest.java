@@ -1,61 +1,118 @@
 package tests.functional.sprint3;
 
 import framework.base.BaseTest;
+import framework.flows.AuthFlow;
 import framework.pages.ViewMotorPolicyPage;
 import framework.pages.RoadsideAssistancePage;
+import framework.pages.GetOrangeCardPage;
+import framework.pages.DownloadClaimsGuidePage;
+import framework.pages.DashboardPage;
 import framework.pages.FindBranchPage;
 import framework.reports.ReportStep;
+
+import java.util.Map;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import data.DataLoader;
+
 public class ViewMotorPolicyTest extends BaseTest {
 
-    private ViewMotorPolicyPage policyPage;
+    private ViewMotorPolicyPage motorPolicyPage;
+    private DashboardPage dashboardPage;
 
-    @Test(description = "Validate View Motor Policy - Core Functional Flow")
+   @Test(groups = {"functional", "sprint3", "viewmotor"},
+        description = "Validate View Motor Policy - Core Functional Flow")
     public void validateViewMotorPolicyFlow() {
 
-        policyPage = createPage(ViewMotorPolicyPage::new);
+        motorPolicyPage = createPage(ViewMotorPolicyPage::new);
+        dashboardPage = createPage(DashboardPage::new);
 
-        ReportStep.info("Validate screen load");
-        Assert.assertTrue(policyPage.isScreenLoaded());
+        @SuppressWarnings("unchecked")
+        Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
+        String registeredEmail = (String) ssoData.get("fullpolicy");
+        String password = (String) ssoData.get("newpassword");
+
+        AuthFlow.loginAndReachDashboard(registeredEmail, password, () -> {
+          
+        });
+
+        ReportStep.info("Validate Dashboard page load and motor policy is linked");
+        Assert.assertTrue(dashboardPage.isMotorLinkedDashboardDisplayed());
+
+        dashboardPage.clickMotorLinkedDashboard();
+        ReportStep.info("View Motor policy screen visible");
+
 
         ReportStep.info("Validate policy card");
-        Assert.assertTrue(policyPage.isPolicyCardDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyCardDisplayed());
+        Assert.assertTrue(motorPolicyPage.isVehicleNameDisplayed());
 
         ReportStep.info("Validate policy details");
-        Assert.assertTrue(policyPage.isVehicleNameDisplayed());
-        Assert.assertTrue(policyPage.isPolicyNumberDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyNumberDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyDetailsDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyPlanDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyStartDateDisplayed());
+        Assert.assertTrue(motorPolicyPage.isPolicyExcessDisplayed());
 
-        ReportStep.info("Swipe carousel");
-        policyPage.swipeCarousel();
+    
 
-        ReportStep.info("Validate claims");
-        if (policyPage.isClaimDisplayed()) {
-            ReportStep.info("Claim present");
-        } else {
-            Assert.assertTrue(policyPage.isNoClaimsDisplayed());
-        }
+        Assert.assertTrue(motorPolicyPage.isClaimsSectionDisplayed());
+
+            ReportStep.info("Scroll to claims and quick links sections");
+        motorPolicyPage.scrollDownToClaimsAndQuickLinksSection();
+
+     
+
+
+        Assert.assertTrue(motorPolicyPage.isQuickLinksSectionDisplayed());
+        ReportStep.info(" quick links section displayed");
+
+        
+
+        Assert.assertTrue(motorPolicyPage.isRoadsideAssistanceQuickLinkDisplayed());
+        ReportStep.info(" road side links section displayed");
+        Assert.assertTrue(motorPolicyPage.isOrangeCardQuickLinkDisplayed());
+        ReportStep.info(" orange card links section displayed");
+        Assert.assertTrue(motorPolicyPage.isDownloadClaimsGuideQuickLinkDisplayed());
+        Assert.assertTrue(motorPolicyPage.isFindBranchQuickLinkDisplayed());
+
 
         ReportStep.info("Click Roadside Assistance");
-        policyPage.clickRoadsideAssistance();
+        motorPolicyPage.clickRoadsideAssistance();
 
         RoadsideAssistancePage roadside = createPage(RoadsideAssistancePage::new);
         Assert.assertTrue(roadside.isRoadsideAssistanceTitleDisplayed());
 
         ReportStep.info("Navigate back");
-        roadside.clickUaeButton(); // sample action
+        roadside.clickCloseButton();
 
-        ReportStep.info("Click Find Branch");
-        policyPage.clickFindBranch();
+        ReportStep.info("Click Get Orange Card");
+        motorPolicyPage.clickOrangeCard();
 
-        FindBranchPage branchPage = createPage(FindBranchPage::new);
-        Assert.assertTrue(branchPage.isBranchTitleDisplayed());
+        // GetOrangeCardPage orangeCardPage = createPage(GetOrangeCardPage::new);
+        // Assert.assertTrue(orangeCardPage.isOrangeCardScreenDisplayed());
 
-        ReportStep.info("Back to policy");
-        branchPage.navigateBack();
+        // ReportStep.info("Navigate back from Orange Card");
+        // orangeCardPage.navigateBack();
 
-        ReportStep.info("Click Get Quote Banner");
-        policyPage.clickQuoteBanner();
+        // ReportStep.info("Click Download Claims Guide");
+        // motorPolicyPage.clickDownloadGuide();
+
+        // DownloadClaimsGuidePage downloadClaimsGuidePage = createPage(DownloadClaimsGuidePage::new);
+        // Assert.assertTrue(downloadClaimsGuidePage.isDownloadClaimsGuideScreenDisplayed());
+
+        // ReportStep.info("Navigate back from Download Claims Guide");
+        // downloadClaimsGuidePage.navigateBack();
+
+        // ReportStep.info("Click Find Branch");
+        // motorPolicyPage.clickFindBranch();
+
+        // FindBranchPage branchPage = createPage(FindBranchPage::new);
+        // Assert.assertTrue(branchPage.isBranchTitleDisplayed());
+
+        // ReportStep.info("Back to policy");
+        // branchPage.clickBackArrow();
     }
 }

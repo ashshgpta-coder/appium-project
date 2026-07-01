@@ -82,6 +82,7 @@ public class DashboardPage extends BasePage {
     private final By iosLinkedGoSaverPolicy = AppiumBy.accessibilityId("go-saver-policy-item");
     private final By iosGetMotorQuoteTab = AppiumBy.accessibilityId("quote-card");
 
+
     public void waitForDashboardToLoad() {
         waitForVisibility(androidgetMotorQuoteButton, iosgetMotorQuoteButton);
     }
@@ -148,6 +149,14 @@ public class DashboardPage extends BasePage {
 
     public void clickBackButton() {
         click(androidallPolicy_TC_BackButton, iosallPolicy_TC_BackButton);
+    }
+
+       public boolean isMotorLinkedDashboardDisplayed() {
+        return isDisplayed(androidLinkedMotorPolicy, iosLinkedMotorPolicy);
+    }
+
+    public void clickMotorLinkedDashboard() {
+        click(androidLinkedMotorPolicy, iosLinkedMotorPolicy);
     }
 
     public void swipePromotionalBanner() {

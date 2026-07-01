@@ -40,8 +40,8 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
 
         @SuppressWarnings("unchecked")
         Map<String, Object> ssoData = (Map<String, Object>) DataLoader.get("sukoon-content.json", "sso");
-        @SuppressWarnings("unchecked")
-        Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
+        // @SuppressWarnings("unchecked")
+        // Map<String, Object> validationMessages = (Map<String, Object>) ssoData.get("validationMessages");
 
         PolicyJourneyFlow.loginAndAssertDashboard(
                 healthPolicyEmiratesIDPage::waitForDashboardToLoad,
