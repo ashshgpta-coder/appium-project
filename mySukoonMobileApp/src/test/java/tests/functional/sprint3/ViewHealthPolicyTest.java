@@ -14,7 +14,6 @@ import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.pages.ViewHealthPolicyPage;
 import framework.reports.ReportStep;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.android.AndroidDriver;
 
 public class ViewHealthPolicyTest extends BaseVisualTest {
 
@@ -53,14 +52,16 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
         viewHealthPolicyPage.clickShowCardBackButton();
 
         String platform = driver.getCapabilities().getPlatformName().name();
+
         if (platform.equalsIgnoreCase("android")) {
             viewHealthPolicyPage.clickCardZoomButton();
             viewHealthPolicyPage.KeyboardBack();
             viewHealthPolicyPage.clickCardShareButton();
             viewHealthPolicyPage.waitForShareSheetToOpen();
             viewHealthPolicyPage.KeyboardBack();
+
             viewHealthPolicyPage.clickCardDownloadButton();
-            ((AndroidDriver) driver).activateApp("ae.tameen.myoic.stg");
+            viewHealthPolicyPage.clickCardDownloadOkButton();
         }
 
         viewHealthPolicyPage.clickCardCloseButton();

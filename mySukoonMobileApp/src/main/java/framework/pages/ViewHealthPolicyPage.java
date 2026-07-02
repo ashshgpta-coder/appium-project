@@ -40,6 +40,7 @@ public class ViewHealthPolicyPage extends BasePage {
     private final By androidCardZoomButton = AppiumBy.accessibilityId("Zoom card image");
     private final By androidCardShareButton = AppiumBy.accessibilityId("Share card");
     private final By androidCardDownloadButton = AppiumBy.accessibilityId("Download card");
+    private final By androidCardDownloadOk = AppiumBy.id("android:id/button1");
     private final By androidCardCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
     private final By androidStartNewClaimButton = AppiumBy.accessibilityId("Start a new claim");
     private final By androidMyClaimsTab = AppiumBy.accessibilityId("My Claims");
@@ -47,12 +48,12 @@ public class ViewHealthPolicyPage extends BasePage {
     private final By androidManageHealthPolicyTab = AppiumBy.accessibilityId("MANAGE HEALTH POLICY");
     private final By androidManageHealthPolicyTitle = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"manage-health-policy-hero-title\")");
     private final By androidManageHealthPolicyBackButton = AppiumBy.accessibilityId("Go back to the previous screen");
-    private final By androidHospitalQuickLink = AppiumBy.accessibilityId("Hospitals, clinics & pharmacies");
+    private final By androidHospitalQuickLink = AppiumBy.accessibilityId("Hospitals, Clinics & Pharmacies");
     private final By androidHospitalQuickContinueButton = AppiumBy.accessibilityId("EXCLUDED MEDICAL FACILITIES");
     private final By androidLocationDeclineButton = AppiumBy.id("android:id/button2");
     private final By androidHospitalQuickBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"primary-header-left-button\")");
-    private final By androidFindBranchQuickLinks = AppiumBy.accessibilityId("Find the nearest sukoon branch");
-    private final By androidDoctorAccessQuickLinks = AppiumBy.accessibilityId("24/7 Doctor access. Download trudoc.");
+    private final By androidFindBranchQuickLinks = AppiumBy.accessibilityId("Find the Nearest Sukoon Branch");
+    private final By androidDoctorAccessQuickLinks = AppiumBy.accessibilityId("24/7 Doctor Access. Download TruDoc.");
     private final By androidLocateABranchBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"primary-header-left-button\")");
     private final By androidGetMotorQuoteTab = AppiumBy.accessibilityId("Get a Motor Quote");
 
@@ -142,6 +143,10 @@ public class ViewHealthPolicyPage extends BasePage {
 
     public void clickCardDownloadButton() {
         click(androidCardDownloadButton, iosCardDownloadButton);
+    }
+
+     public void clickCardDownloadOkButton() {
+        click(androidCardDownloadOk, androidCardDownloadOk);
     }
 
     public void clickCardCloseButton() {
