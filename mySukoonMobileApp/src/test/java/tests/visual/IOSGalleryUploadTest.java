@@ -35,7 +35,7 @@ public class IOSGalleryUploadTest extends BaseTest {
  
     private SSOLoginRegisterForgotPasswordPage ssoPage;
  
-    @Override
+    /*@Override
     protected void prepareTestMedia() {
          //MediaPreparer.prepareImage(
           //      "uploads/test.png");
@@ -46,7 +46,7 @@ public class IOSGalleryUploadTest extends BaseTest {
 
 
 
-    }
+    }*/
  
     @Test(
             groups = {

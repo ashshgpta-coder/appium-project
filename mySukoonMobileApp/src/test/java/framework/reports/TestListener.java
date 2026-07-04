@@ -1,21 +1,22 @@
 package framework.reports;
 
 import framework.utils.TestNameBuilder;
+import framework.service.ExtentAttachmentUtil;
 
-import com.aventstack.extentreports.MediaEntityBuilder;
 import com.aventstack.extentreports.Status;
 
 import framework.base.BaseTest;
+
 import framework.utils.ScreenshotUtils;
 
 import io.appium.java_client.AppiumDriver;
 
-import java.io.File;
+
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
-import org.testng.SkipException;
+
 
 public class TestListener implements ITestListener {
 
@@ -36,19 +37,6 @@ public class TestListener implements ITestListener {
                 ExtentManager.getInstance().createTest(TestNameBuilder.build(result)));
     }
 
-//     @Override
-//     public void onTestStart(ITestResult result) {
-
-//         ExtentTestManager.setTest(
-
-//                 ExtentManager.getInstance()
-//                         .createTest(
-//                                 result.getMethod()
-//                                         .getMethodName()
-//                         )
-//         );
-//     }
-
     // ================================
     // TEST SUCCESS
     // ================================
@@ -64,23 +52,32 @@ public class TestListener implements ITestListener {
     // ================================
 
     @Override
-    public void onTestFailure(ITestResult result) {
+public void onTestFailure(ITestResult result) {
 
-        try {
+    try {
 
-            // Get driver from BaseTest
-            AppiumDriver driver = BaseTest.getDriver();
+        AppiumDriver driver = BaseTest.getDriver();
 
-            String screenshotPath = ScreenshotUtils.captureScreenshot(driver, result.getMethod().getMethodName());
+        String screenshotPath =
+                ScreenshotUtils.captureScreenshot(
+                        driver,
+                        result.getMethod().getMethodName());
 
-            String relativePath = "screenshots/" + new File(screenshotPath).getName();
+        ExtentAttachmentUtil.attachImage(
 
-            ExtentTestManager.getTest().fail(result.getThrowable(), MediaEntityBuilder.createScreenCaptureFromPath(relativePath).build());
-        } catch (Exception e) {
+                ExtentTestManager.getTest(),
+                screenshotPath,
+                "Failure Screenshot");
 
-            ExtentTestManager.getTest().fail("Failed to capture screenshot: " + e.getMessage());
-        }
+        ExtentTestManager.getTest().fail(result.getThrowable());
+
+    } catch (Exception e) {
+
+        ExtentTestManager.getTest().fail(
+                "Failed to capture screenshot : "
+                        + e.getMessage());
     }
+}
 
     // ================================
     // TEST SKIPPED

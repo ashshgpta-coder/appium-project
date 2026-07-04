@@ -26,53 +26,91 @@ public class BrowserStackMediaUploader {
         // Utility class
     }
 
-    public static String uploadMedia(String relativeFilePath) {
+    public static MediaUploadResult upload(String... relativeFilePaths) {
+
+    logger.info("Starting BrowserStack media upload");
+
+    java.util.List<String> mediaUrls = new java.util.ArrayList<>();
+    java.util.List<String> displayNames = new java.util.ArrayList<>();
+
+    HttpClient client = HttpClient.newHttpClient();
+
+    for (String relativeFilePath : relativeFilePaths) {
 
         try {
 
-            logger.info("Starting BrowserStack media upload");
-
-            File file = new File("src/test/resources/testdata/media", relativeFilePath);
+            File file = new File(
+                    "src/test/resources/testdata/media",
+                    relativeFilePath);
 
             if (!file.exists()) {
 
-                throw new RuntimeException("Media file not found : " + file.getAbsolutePath());
+                throw new RuntimeException(
+                        "Media file not found : "
+                                + file.getAbsolutePath());
             }
 
             logger.info("Uploading media file : {}", file.getAbsolutePath());
 
             String boundary = "Boundary-" + UUID.randomUUID();
 
-            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(UPLOAD_URL)).header("Authorization", buildBasicAuth()).header("Content-Type", "multipart/form-data; boundary=" + boundary).POST(HttpRequest.BodyPublishers.ofByteArrays(buildMultipartBody(file, boundary))).build();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(UPLOAD_URL))
+                    .header("Authorization", buildBasicAuth())
+                    .header("Content-Type",
+                            "multipart/form-data; boundary=" + boundary)
+                    .POST(HttpRequest.BodyPublishers.ofByteArrays(
+                            buildMultipartBody(file, boundary)))
+                    .build();
 
-            HttpClient client = HttpClient.newHttpClient();
+            HttpResponse<String> response =
+                    client.send(
+                            request,
+                            HttpResponse.BodyHandlers.ofString());
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            logger.info("BrowserStack upload response status : {}",
+                    response.statusCode());
 
-            logger.info("BrowserStack upload response status : {}", response.statusCode());
-
-            logger.debug("BrowserStack upload response body : {}", response.body());
+            logger.debug("BrowserStack upload response body : {}",
+                    response.body());
 
             if (response.statusCode() != 200) {
 
-                throw new RuntimeException("BrowserStack media upload failed : " + response.body());
+                throw new RuntimeException(
+                        "BrowserStack media upload failed : "
+                                + response.body());
             }
 
-            String mediaUrl = extractMediaUrl(response.body());
+            String mediaUrl =
+                    extractMediaUrl(response.body());
 
             logger.info("BrowserStack media uploaded successfully");
 
-            logger.info("Media URL : {}", mediaUrl);
+            logger.info("{} -> {}",
+                    file.getName(),
+                    mediaUrl);
 
-            return mediaUrl;
+            mediaUrls.add(mediaUrl);
+            displayNames.add(file.getName());
 
         } catch (Exception e) {
 
-            logger.error("Failed to upload media to BrowserStack", e);
+            logger.error(
+                    "Failed to upload media : {}",
+                    relativeFilePath,
+                    e);
 
-            throw new RuntimeException("Failed to upload media to BrowserStack", e);
+            throw new RuntimeException(
+                    "Failed to upload media : "
+                            + relativeFilePath,
+                    e);
         }
     }
+
+    return new MediaUploadResult(
+            mediaUrls,
+            displayNames);
+}
 
     private static String buildBasicAuth() {
 

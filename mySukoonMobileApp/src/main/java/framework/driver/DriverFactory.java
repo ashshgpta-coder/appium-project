@@ -18,6 +18,7 @@ import java.io.File;
 import java.net.URL;
 import java.time.Duration;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DriverFactory {
@@ -222,17 +223,15 @@ public class DriverFactory {
 
                 String key = ConfigManager.getBrowserStackKey();
 
-                String uploadedMedia = MediaContext.getUploadedMedia();
+                List<String> uploadedMedia = MediaContext.getUploadedMedia();
 
-                if (uploadedMedia != null) {
+            if (!uploadedMedia.isEmpty()) {
 
-                    logger.info("Injecting uploaded media into BrowserStack session");
+                logger.info("Injecting uploaded media into BrowserStack session");
+                logger.info("Uploaded media : {}", uploadedMedia);
 
-                    logger.info("Uploaded media : {}", uploadedMedia);
-
-                    options.setCapability("browserstack.uploadMedia", java.util.Arrays.asList(uploadedMedia));
-
-                    options.setCapability("browserstack.mediaInjection", "true");
+                options.setCapability("browserstack.uploadMedia", uploadedMedia);
+                options.setCapability("browserstack.mediaInjection", true);
                 }
 
                 AndroidDriver driver = new AndroidDriver(
@@ -380,18 +379,19 @@ public class DriverFactory {
 
                 String key = ConfigManager.getBrowserStackKey();
 
-                String uploadedMedia = MediaContext.getUploadedMedia();
+                List<String> uploadedMedia = MediaContext.getUploadedMedia();
 
-                if (uploadedMedia != null) {
+            if (!uploadedMedia.isEmpty()) {
 
-                    logger.info("Injecting uploaded media into BrowserStack session");
+                logger.info("Injecting uploaded media into BrowserStack session");
+                logger.info("Uploaded media : {}", uploadedMedia);
 
-                    logger.info("Uploaded media : {}", uploadedMedia);
+                options.setCapability("browserstack.uploadMedia", uploadedMedia);
 
-                    options.setCapability("browserstack.uploadMedia", java.util.Arrays.asList(uploadedMedia));
+                options.setCapability("browserstack.mediaInjection", true);
+            }
 
-                    options.setCapability("browserstack.mediaInjection", "true");
-                }
+                
 
                 IOSDriver driver = new IOSDriver(
 
