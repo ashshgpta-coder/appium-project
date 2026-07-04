@@ -1,76 +1,86 @@
 package framework.media;
 
-public class MediaContext {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    private static final ThreadLocal<String>
-            uploadedMedia =
-            new ThreadLocal<>();
+public final class MediaContext {
 
-    private static final ThreadLocal<String>
-            displayFileName =
-            new ThreadLocal<>();
+    private static final ThreadLocal<List<String>> UPLOADED_MEDIA =
+            ThreadLocal.withInitial(ArrayList::new);
 
-    private static final ThreadLocal<UploadType>
-            uploadType =
-            new ThreadLocal<>();
+    private static final ThreadLocal<List<String>> DISPLAY_NAMES =
+            ThreadLocal.withInitial(ArrayList::new);
 
     private MediaContext() {
-        // Utility class
     }
 
-    // ==========================================
-    // Uploaded Media
-    // ==========================================
+    // ============================================================
+    // Uploaded BrowserStack media:// URLs
+    // ============================================================
 
-    public static void setUploadedMedia(
-            String mediaUrl) {
+    public static void setUploadedMedia(List<String> mediaUrls) {
 
-        uploadedMedia.set(mediaUrl);
+        UPLOADED_MEDIA.get().clear();
+
+        if (mediaUrls != null) {
+            UPLOADED_MEDIA.get().addAll(mediaUrls);
+        }
     }
 
-    public static String getUploadedMedia() {
+    public static List<String> getUploadedMedia() {
 
-        return uploadedMedia.get();
+        return Collections.unmodifiableList(
+                UPLOADED_MEDIA.get());
     }
 
-    // ==========================================
-    // Display File Name
-    // ==========================================
+    // ============================================================
+    // Original file names (for logging/reporting)
+    // ============================================================
 
-    public static void setDisplayFileName(
-            String fileName) {
+    public static void setDisplayFileName(String displayName) {
 
-        displayFileName.set(fileName);
+    DISPLAY_NAMES.get().clear();
+
+    if (displayName != null) {
+        DISPLAY_NAMES.get().add(displayName);
+    }
+}
+
+    public static void setDisplayNames(List<String> displayNames) {
+
+        DISPLAY_NAMES.get().clear();
+
+        if (displayNames != null) {
+            DISPLAY_NAMES.get().addAll(displayNames);
+        }
     }
 
     public static String getDisplayFileName() {
 
-        return displayFileName.get();
+    List<String> names = DISPLAY_NAMES.get();
+
+    if (names == null || names.isEmpty()) {
+        return null;
     }
 
-    // ==========================================
-    // Upload Type
-    // ==========================================
+    return names.get(0);
+}
 
-    public static void setUploadType(
-            UploadType type) {
+    public static List<String> getDisplayNames() {
 
-        uploadType.set(type);
+        return Collections.unmodifiableList(
+                DISPLAY_NAMES.get());
     }
 
-    public static UploadType getUploadType() {
-
-        return uploadType.get();
-    }
-
-    // ==========================================
-    // Cleanup
-    // ==========================================
+    // ============================================================
+    // Clear after every test
+    // ============================================================
 
     public static void clear() {
 
-        uploadedMedia.remove();
-        displayFileName.remove();
-        uploadType.remove();
+        UPLOADED_MEDIA.remove();
+
+        DISPLAY_NAMES.remove();
     }
 }

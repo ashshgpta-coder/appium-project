@@ -3,58 +3,42 @@ package framework.media;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class MediaPreparer {
+public final class MediaPreparer {
 
-    private static final Logger logger = LoggerFactory.getLogger(MediaPreparer.class);
+    private static final Logger logger =
+            LoggerFactory.getLogger(MediaPreparer.class);
 
     private MediaPreparer() {
         // Utility class
     }
 
-    // ==========================================
-    // Prepare File
-    // ==========================================
+    // ==========================================================
+    // Upload one or more media files to BrowserStack
+    // ==========================================================
 
-    public static void prepareFile(String relativeFilePath) {
+    public static void upload(String... relativeFilePaths) {
 
-        logger.info("Preparing FILE upload : {}", relativeFilePath);
+        if (relativeFilePaths == null || relativeFilePaths.length == 0) {
 
-        String uploadedMedia = BrowserStackMediaUploader.uploadMedia(relativeFilePath);
+            logger.info("No media supplied for upload");
 
-        MediaContext.setUploadedMedia(uploadedMedia);
+            MediaContext.clear();
+            return;
+        }
 
-        MediaContext.setDisplayFileName(extractFileName(relativeFilePath));
+        logger.info("Preparing {} media file(s)",
+                relativeFilePaths.length);
 
-        MediaContext.setUploadType(UploadType.FILE);
+        MediaUploadResult result =
+                BrowserStackMediaUploader.upload(relativeFilePaths);
 
-        logger.info("FILE upload prepared successfully");
-    }
+        MediaContext.setUploadedMedia(
+                result.getMediaUrls());
 
-    // ==========================================
-    // Prepare Image
-    // ==========================================
+        MediaContext.setDisplayNames(
+                result.getDisplayNames());
 
-    public static void prepareImage(String relativeFilePath) {
-
-        logger.info("Preparing IMAGE upload : {}", relativeFilePath);
-
-        String uploadedMedia = BrowserStackMediaUploader.uploadMedia(relativeFilePath);
-
-        MediaContext.setUploadedMedia(uploadedMedia);
-
-        MediaContext.setDisplayFileName(extractFileName(relativeFilePath));
-
-        MediaContext.setUploadType(UploadType.IMAGE);
-
-        logger.info("IMAGE upload prepared successfully");
-    }
-
-    // ==========================================
-    // Extract File Name
-    // ==========================================
-
-    private static String extractFileName(String relativeFilePath) {
-
-        return relativeFilePath.substring(relativeFilePath.lastIndexOf("/") + 1);
+        logger.info("{} media file(s) prepared successfully",
+                result.getMediaUrls().size());
     }
 }

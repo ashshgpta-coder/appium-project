@@ -22,14 +22,14 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
 
-//     @Override
-//     protected void prepareTestMedia() {
-//             MediaPreparer.prepareImage(
-//             DataReader.get("data/healthImage.json", "self.file"));
-        //     MediaPreparer.prepareFile(
-        //     DataReader.get("data/healthPdf.json", "selfEID.file"));
+       @Override
+       protected void prepareTestMedia() {
+                MediaPreparer.upload(
+                DataReader.get("data/healthImage.json", "self.file"), 
+                DataReader.get("data/healthPdf.json", "selfEID.file"),
+                DataReader.get("data/healthImage.json", "selfMulkiya.file"));
 
-// }
+        }
 
 
     @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
@@ -292,7 +292,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
                 "EmiratesPolicyLinked");
     }
 
-    @Test(groups = {"functionalE", "sprint2", "uploadFEmirates"},
+    @Test(groups = {"functionalEND", "sprint2", "uploadFEmirates"},
             description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkHealthFlowByUploadingFile() {
 
@@ -325,7 +325,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         
         ReportStep.infoWithScreenshot("Dashboard displayed",
                 "Upload-DashboardPage");
-
+        DebugUtil.pause();
         // Open the health policy journey.
         ReportStep.info("Opening the health policy journey");
         PolicyJourneyFlow.openHealthPolicyJourney(healthPolicyEmiratesIDPage, legalTermsPage);
@@ -350,6 +350,7 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
         
         ReportStep.infoWithScreenshot("Emirates Id ", "UploadEmiratesIDOCR");
 
+        
         // Upload a PDF from injected files.
         healthPolicyEmiratesIDPage.clickEmiratesUpload();
         PolicyJourneyFlow.selectFileFromInjectedFiles(

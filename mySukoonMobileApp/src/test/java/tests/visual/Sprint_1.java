@@ -15,7 +15,7 @@ import framework.model.BaselineType;
 
 public class Sprint_1 extends BaseVisualTest {
 
-        @Test(groups = { "visuals1" }, description = "Onboarding Screen Carousal One")
+        @Test(groups = { "visualsss" }, description = "Onboarding Screen Carousal One")
 
         public void carousalOne() throws Exception {
 
