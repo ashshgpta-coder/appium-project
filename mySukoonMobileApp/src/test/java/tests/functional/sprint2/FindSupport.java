@@ -27,7 +27,7 @@ public class FindSupport extends BaseTest {
        
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | Validate Find Support screen components - title, working hours, contact options, FAQs card")
+                        "sprint1","demorun" }, description = "Req: 268993 | Validate Find Support screen components - title, working hours, contact options, FAQs card")
         public void validateFindSupportScreenComponents() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -148,7 +148,7 @@ public class FindSupport extends BaseTest {
         }
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC2: Validate loader display for dynamic content")
         public void validateLoaderForDynamicContent() throws IOException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -201,7 +201,7 @@ public class FindSupport extends BaseTest {
         }
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC5: Validate contact option actions - Call UAE")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC5: Validate contact option actions - Call UAE")
         public void validateCallUAEOptionActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -264,7 +264,7 @@ public class FindSupport extends BaseTest {
         // ================================
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC6: Validate contact option actions - Call Outside UAE")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC6: Validate contact option actions - Call Outside UAE")
         public void validateCallOutsideUAEOptionActions() throws IOException, InterruptedException {
                 AppiumDriver driver = DriverManager.getDriver();
                 HomePage homePage = new HomePage(driver);
@@ -319,7 +319,7 @@ public class FindSupport extends BaseTest {
         }
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC7:Validate contact option actions - Chat")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC7:Validate contact option actions - Chat")
         public void validateChatandEmailActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -353,7 +353,7 @@ public class FindSupport extends BaseTest {
         // new @test
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC7-AC8: Validate contact option actions - Email")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC7-AC8: Validate contact option actions - Email")
         public void validateEmailActions() throws IOException, InterruptedException {
 
                 AppiumDriver driver = DriverManager.getDriver();
@@ -389,7 +389,7 @@ public class FindSupport extends BaseTest {
         }
 
         @Test(groups = { "functional",
-                        "sprint2","demorun" }, description = "Req: 268993 | AC9-AC10: Validate contact option actions - Website, Browse FAQs")
+                        "sprint1","demorun" }, description = "Req: 268993 | AC9-AC10: Validate contact option actions - Website, Browse FAQs")
         public void validateWebOptionActions() throws IOException, InterruptedException {
                 AppiumDriver driver = DriverManager.getDriver();
                 HomePage homePage = new HomePage(driver);
