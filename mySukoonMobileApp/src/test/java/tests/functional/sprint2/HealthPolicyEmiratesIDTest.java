@@ -22,17 +22,17 @@ public class HealthPolicyEmiratesIDTest extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
 
-       @Override
-       protected void prepareTestMedia() {
-                MediaPreparer.upload(
-                DataReader.get("data/healthImage.json", "self.file"), 
-                DataReader.get("data/healthPdf.json", "selfEID.file"),
-                DataReader.get("data/healthImage.json", "selfMulkiya.file"));
+       //@Override
+       //protected void prepareTestMedia() {
+        //       MediaPreparer.upload(
+        //     DataReader.get("data/healthImage.json", "self.file"), 
+        //        DataReader.get("data/healthPdf.json", "selfEID.file"),
+        //        DataReader.get("data/healthImage.json", "selfMulkiya.file"));
 
-        }
+        //}
 
 
-    @Test(groups = {"functional", "sprint2", "policy", "healthpolicy"},
+    @Test(groups = {"functional", "sprint222", "policy", "healthpolicy"},
             description = "Link Health Policy via Emirates ID (Manual) - Validate T&C Modal Display, Agree and Navigation ")
     public void testHealthPolicyLinkFlow() {
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);
