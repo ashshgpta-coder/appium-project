@@ -5,6 +5,7 @@ import framework.config.ConfigManager;
 import framework.utils.LoggerUtils;
 import org.apache.logging.log4j.Logger;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -39,6 +40,8 @@ public class BrowserStackLocalManager {
             logger.info("Starting BrowserStack Local tunnel...");
 
             browserStackLocal = new Local();
+
+            ensureLocalBinaryIsExecutable();
 
             Map<String, String> options = new HashMap<>();
 
@@ -96,6 +99,31 @@ public class BrowserStackLocalManager {
 
             throw new RuntimeException("Failed to start BrowserStack Local", e);
         }
+    }
+
+    private static void ensureLocalBinaryIsExecutable() {
+        File binary = new File(System.getProperty("user.home"), ".browserstack/BrowserStackLocal");
+
+        if (!binary.exists()) {
+            logger.info("BrowserStack Local binary not found at {}. The SDK will try its own default resolution.", binary.getAbsolutePath());
+            return;
+        }
+
+        if (binary.canExecute()) {
+            return;
+        }
+
+        logger.info("BrowserStack Local binary is not executable. Attempting to enable execute permission at {}.", binary.getAbsolutePath());
+
+        boolean updated = binary.setExecutable(true, false);
+
+        if (!updated && !binary.canExecute()) {
+            throw new RuntimeException(
+                    "BrowserStack Local binary is not executable: " + binary.getAbsolutePath()
+                            + ". Please run chmod +x on the file or reinstall BrowserStack Local.");
+        }
+
+        logger.info("BrowserStack Local binary is now executable.");
     }
 
     // ============================================

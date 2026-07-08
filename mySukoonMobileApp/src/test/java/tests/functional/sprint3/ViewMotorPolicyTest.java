@@ -40,9 +40,11 @@ public class ViewMotorPolicyTest extends BaseTest {
 
         ReportStep.info("Validate Dashboard page load and motor policy is linked");
         Assert.assertTrue(dashboardPage.isMotorLinkedDashboardDisplayed());
+        ReportStep.infoWithScreenshot("Motor Linked Dashboard page", "MotorLinked");
 
         dashboardPage.clickMotorLinkedDashboard();
         ReportStep.info("View Motor policy screen visible");
+        ReportStep.infoWithScreenshot("Motor Policy card page", "MotorPolicy");
 
 
         ReportStep.info("Validate policy card");
@@ -63,11 +65,9 @@ public class ViewMotorPolicyTest extends BaseTest {
             ReportStep.info("Scroll to claims and quick links sections");
         motorPolicyPage.scrollDownToClaimsAndQuickLinksSection();
 
-     
-
-
         Assert.assertTrue(motorPolicyPage.isQuickLinksSectionDisplayed());
         ReportStep.info(" quick links section displayed");
+        ReportStep.infoWithScreenshot("Quick link sections for Motor", "MotorQuickLinks");
 
         
 
@@ -84,12 +84,14 @@ public class ViewMotorPolicyTest extends BaseTest {
 
         RoadsideAssistancePage roadside = createPage(RoadsideAssistancePage::new);
         Assert.assertTrue(roadside.isRoadsideAssistanceTitleDisplayed());
+        ReportStep.infoWithScreenshot("Motor road side page", "MotorRoadAssistnce");
 
         ReportStep.info("Navigate back");
         roadside.clickCloseButton();
 
         ReportStep.info("Click Get Orange Card");
         motorPolicyPage.clickOrangeCard();
+        ReportStep.infoWithScreenshot("Motor Orange card page", "MotorOrangeCard");
 
         // GetOrangeCardPage orangeCardPage = createPage(GetOrangeCardPage::new);
         // Assert.assertTrue(orangeCardPage.isOrangeCardScreenDisplayed());

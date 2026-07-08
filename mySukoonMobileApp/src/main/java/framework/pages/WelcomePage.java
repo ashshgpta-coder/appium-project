@@ -74,6 +74,10 @@ public class WelcomePage extends BasePage {
 
     private final By iosSukoonCustomerButton = AppiumBy
             .xpath("//XCUIElementTypeButton[@name=\"customer-type-selection-buttons-sukoon-customer\"]");
+    
+    private final By androidNotACustomerButton = AppiumBy.accessibilityId("I am not yet a customer");
+    private final By iosNotACustomerButton = AppiumBy.accessibilityId("customer-type-selection-buttons-non-sukoon-customer");
+
 
     // Back Button
     private final By backButtonAndroid = AppiumBy.accessibilityId("Go back");
@@ -205,5 +209,9 @@ public class WelcomePage extends BasePage {
 
     public void clickIamSukoonCustomer() {
         click(androidSukoonCustomerButton, iosSukoonCustomerButton);
+    }
+
+      public void clickNotACustomer() {
+        click(androidNotACustomerButton, iosNotACustomerButton);
     }
 }

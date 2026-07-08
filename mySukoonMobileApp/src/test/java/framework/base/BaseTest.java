@@ -398,4 +398,12 @@ public class BaseTest {
 
     }
 
+    protected boolean isAndroid() {
+    return DriverManager.getDriver().getCapabilities().getPlatformName().name().equalsIgnoreCase("android");
+}
+
+protected boolean isIOS() {
+    return DriverManager.getDriver().getCapabilities().getPlatformName().name().equalsIgnoreCase("ios");
+}
+
 }

@@ -30,6 +30,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     // Sign In Screen Elements
     private final By androidSignInHeading = AppiumBy.androidUIAutomator("new UiSelector().text(\"Login\")");
+    private final By androidAllow = AppiumBy.accessibilityId("android:id/button1");
     private final By androidSukoonLogo = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"Layer_1\")");
     private final By androidBackButton = AppiumBy
             .androidUIAutomator("new UiSelector().className(\"android.widget.Button\").instance(0)");
@@ -50,6 +51,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
 
     private final By iosSignInHeading = AppiumBy.iOSClassChain("**/XCUIElementTypeOther[`name == \"Login\"`]");
     private final By iosSukoonLogo = AppiumBy.xpath("//XCUIElementTypeOther[@name='mySukoon Sign In']");
+    private final By iosAllow = AppiumBy.accessibilityId("Allow");
 
     private final By iosBackButton = AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeButton'");
     private final By iosEmailField = AppiumBy.accessibilityId("Email Address");
@@ -182,6 +184,14 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     public boolean isSignInHeadingDisplayed() {
 
         return isDisplayed(androidSignInHeading, iosSignInHeading);
+    }
+
+     public boolean isAllowDisplayed() {
+        return isDisplayed(androidAllow, iosAllow);
+    }
+
+     public void clickAllow() {
+        click(androidAllow, iosAllow);
     }
 
     // public boolean isSukoonLogoDisplayed() {

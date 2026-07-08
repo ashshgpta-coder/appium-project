@@ -25,6 +25,7 @@ public class DashboardPage extends BasePage {
     // ================================
     // ANDROID LOCATORS
     // ================================
+    
     private final By androidDashboardHomeTab = AppiumBy.accessibilityId("Home");
     private final By androidhealthPolicyBanner = AppiumBy.androidUIAutomator("new UiSelector().text(\"Link Health Policy\")");
     private final By androidmotorPolicyBanner = AppiumBy.androidUIAutomator("new UiSelector().text(\"Link Motor Policy\")");
@@ -43,7 +44,8 @@ public class DashboardPage extends BasePage {
     private final By androidUaeButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"roadside-assistance-bottom-sheet-uae-button\")");
     private final By androidOutsideUaeButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"roadside-assistance-bottom-sheet-outside-uae-button\")");
     private final By androidhealthOnboardingVideoCard = AppiumBy.accessibilityId("Health Onboarding Video");
-    private final By androidgetMotorQuoteButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"Get a Motor Quote\")");
+    //private final By androidgetMotorQuoteButton = AppiumBy.androidUIAutomator("new UiSelector().text(\"Get a Motor Quote\")");
+    private final By androidgetMotorQuoteButton = AppiumBy.accessibilityId("Get a Motor Quote");
     private final By androidLetGetStartedHeading = AppiumBy.androidUIAutomator("new UiSelector().text(\"LET'S GET STARTED\")");
     private final By androidGetMotorQuoteBackButton = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"motor-quote-intro-back-button\")");
     private final By androidLinkedHealthPolicy = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"health-policies-accordion-tile-0\")");
@@ -73,14 +75,14 @@ public class DashboardPage extends BasePage {
     private final By iosUaeButton = AppiumBy.accessibilityId("roadside-assistance-bottom-sheet-uae-button");
     private final By iosOutsideUaeButton = AppiumBy.accessibilityId("roadside-assistance-bottom-sheet-outside-uae-button");
     private final By ioshealthOnboardingVideoCard = AppiumBy.xpath("//XCUIElementTypeButton[@name=\"quick-link-card\" and @label=\"Health Onboarding Video\"]");
-    private final By iosgetMotorQuoteButton = AppiumBy.accessibilityId("quote-card");
+    private final By iosgetMotorQuoteButton = AppiumBy.accessibilityId("get-motor-quote-card");
     private final By iosLetGetStartedHeading = AppiumBy.accessibilityId("LET'S GET STARTED");
     private final By iosGetMotorQuoteBackButton = AppiumBy.accessibilityId("motor-quote-intro-back-button");
     private final By iosLinkedHealthPolicy = AppiumBy.accessibilityId("health-policies-accordion-tile-0");
     private final By iosLinkedPolicy_TC_BackButton = AppiumBy.accessibilityId("legal-terms-manager-bottom-sheet-close-button");
     private final By iosLinkedMotorPolicy = AppiumBy.accessibilityId("motor-policies-accordion-tile-0");
     private final By iosLinkedGoSaverPolicy = AppiumBy.accessibilityId("go-saver-policy-item");
-    private final By iosGetMotorQuoteTab = AppiumBy.accessibilityId("quote-card");
+    private final By iosGetMotorQuoteTab = AppiumBy.accessibilityId("get-motor-quote-card");
 
 
     public void waitForDashboardToLoad() {
@@ -207,6 +209,10 @@ public class DashboardPage extends BasePage {
 
     public void GetMotorQuoteBackButton() {
         click(androidGetMotorQuoteBackButton, iosGetMotorQuoteBackButton);
+    }
+
+    public boolean isMotorQuoteButtonDisplayed() {
+        return isDisplayed(androidgetMotorQuoteButton, iosgetMotorQuoteButton);
     }
 
     public void scrollToBottom() {

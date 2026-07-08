@@ -3,8 +3,10 @@ package framework.flows;
 import data.DataLoader;
 import framework.base.BaseTest;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
+import framework.pages.ViewHealthPolicyPage;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
+import framework.utils.DebugUtil;
 import io.appium.java_client.AppiumDriver;
 
 import java.util.Map;
@@ -49,18 +51,30 @@ public final class AuthFlow {
 
         SSOLoginRegisterForgotPasswordPage ssoPage =
                 new SSOLoginRegisterForgotPasswordPage(driver);
+        ViewHealthPolicyPage viewHealthPolicyPage =
+                new ViewHealthPolicyPage(driver);
+         
+
+        DebugUtil.pause(7);
+        
 
         ReportStep.info("Sign In page displayed");
 
         ssoPage.isLoginButtonDisplayed();
         ssoPage.clickLoginButton();
+        DebugUtil.pause(3);
         ssoPage.enterEmail(email);
         ReportStep.info("Email Id entered");
+        viewHealthPolicyPage.KeyboardBack();
         ssoPage.enterPassword(password);
         ssoPage.closeKeyboardIfVisible();
         ssoPage.clickLoginButton();
         ReportStep.info("Log in button clicked");
+         if(ssoPage.isAllowDisplayed()){
+            ssoPage.clickAllow();
+        }
         ssoPage.clickRemindMeLaterButton();
+       
 
         if (afterLoginAction != null) {
             afterLoginAction.run();

@@ -61,7 +61,7 @@ public class ViewHealthPolicyPage extends BasePage {
     // IOS LOCATORS
     // ================================
     private final By iosReadFullTCButton = AppiumBy.accessibilityId("legal-terms-read-full-button");
-    private final By iosTCAgreeButton = AppiumBy.accessibilityId("legal-terms-of-use-agree-button");
+    private final By iosTCAgreeButton = AppiumBy.accessibilityId("legal-terms-preview-agree-button");
     private final By iosHealthCardHeading = AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"HEALTH CARDS\"`][2]");
     private final By iosViewHealthPolicyScreenHeading = AppiumBy.accessibilityId("View Health Policy");
     private final By iosCardnumberTitle = AppiumBy.accessibilityId("animated-carousel-card-details-0-row1-item1-label");
@@ -80,7 +80,7 @@ public class ViewHealthPolicyPage extends BasePage {
     private final By iosManageHealthPolicyTab = AppiumBy.accessibilityId("health-policy-detail-manage-health-policy");
     private final By iosManageHealthPolicyTitle = AppiumBy.accessibilityId("MANAGE HEALTH POLICY");
     private final By iosManageHealthPolicyBackButton = AppiumBy.accessibilityId("manage-health-policy-header-left-button");
-    private final By iosHospitalQuickLink = AppiumBy.accessibilityId("health-policy-detail-hospitalsClinic-icon");
+    private final By iosHospitalQuickLink = AppiumBy.accessibilityId("health-policy-detail-hospitalsClinic-icon");// health-policy-detail-hospitalsClinic-icon
     private final By iosHospitalQuickContinueButton = AppiumBy.accessibilityId("network-locator-screen-network-disclaimer-network-disclaimer-continue-button");
     private final By iosLocationDeclineButton = AppiumBy.accessibilityId("Don't Allow");
     private final By iosHospitalQuickBackButton = AppiumBy.accessibilityId("primary-header-left-button");
