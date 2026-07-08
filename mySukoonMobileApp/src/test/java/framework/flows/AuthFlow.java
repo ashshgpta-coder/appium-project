@@ -5,6 +5,7 @@ import framework.base.BaseTest;
 import framework.pages.SSOLoginRegisterForgotPasswordPage;
 import framework.pages.WelcomePage;
 import framework.reports.ReportStep;
+import framework.utils.DebugUtil;
 import io.appium.java_client.AppiumDriver;
 
 import java.util.Map;
@@ -73,6 +74,7 @@ public final class AuthFlow {
         welcomePage.clickGetStarted();
         welcomePage.clickIamSukoonCustomer();
         welcomePage.clickSignInWithEmail();
+        DebugUtil.pause();
     }
 
     @SuppressWarnings("unchecked")
