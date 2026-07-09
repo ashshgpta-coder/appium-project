@@ -5,18 +5,25 @@ import org.testng.annotations.Test;
 import data.DataLoader;
 import framework.flows.AuthFlow;
 import framework.flows.PolicyJourneyFlow;
+import framework.media.MediaPreparer;
 import framework.pages.HealthPolicyEmiratesIDPage;
 import framework.pages.MotorPolicyPage;
 import framework.reports.ReportStep;
+import framework.utils.DataReader;
 import framework.utils.PageSourceValueUtils;
 import framework.base.BaseTest;
 import org.testng.Assert;
 
 public class HealthEIDImage extends BaseTest {
 
-
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
+
+    @Override
+       protected void prepareTestMedia() {
+            MediaPreparer.upload(
+            DataReader.get("data/healthImage.json", "self. File"),
+     }
 
      @Test(groups = {"functionalE", "sprint2", "uploadIEmirates","upload"},
             description = "Link Health Policy via Emirates ID (OCR Image) - Validate sucessful linking of Health Card Policy")
