@@ -8,6 +8,7 @@ import java.io.File;
 public class ExtentAttachmentUtil {
 
     public static void attachImage(
+
             ExtentTest test,
             String imagePath,
             String title) throws Exception {
@@ -20,11 +21,43 @@ public class ExtentAttachmentUtil {
             return;
         }
 
-        //String absolutePath = imageFile.getAbsolutePath();
-        //test.info(title, MediaEntityBuilder.createScreenCaptureFromPath(absolutePath, title).build());
-        String relativePath = "screenshots/" + new File(imagePath).getName();
-        test.info(title, MediaEntityBuilder.createScreenCaptureFromPath(relativePath, title).build());
+        test.info(
 
+                title,
+                MediaEntityBuilder
+                        .createScreenCaptureFromPath(
+                                getRelativeReportPath(imageFile))
+                        .build());
+    }
+
+    // =====================================
+    // CONVERT ABSOLUTE PATH TO REPORT PATH
+    // =====================================
+
+    private static String getRelativeReportPath(File imageFile) {
+
+        String platform =
+                System.getProperty("platform", "android").toLowerCase();
+
+        String reportRoot =
+                new File(
+                        System.getProperty("user.dir")
+                                + "/reports/"
+                                + platform)
+                        .getAbsolutePath();
+
+        String absolutePath =
+                imageFile.getAbsolutePath();
+
+        if (absolutePath.startsWith(reportRoot)) {
+
+            return absolutePath
+                    .substring(reportRoot.length() + 1)
+                    .replace("\\", "/");
+        }
+
+        // fallback
+        return imageFile.getName();
     }
 
     private ExtentAttachmentUtil() {

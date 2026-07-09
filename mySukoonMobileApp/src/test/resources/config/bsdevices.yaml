@@ -5,8 +5,13 @@ browserstack:
 
   app:
     sit:
+<<<<<<< HEAD
       android: "bs://170111f32dd80674ee171312904aeb9b43c6954c"
       ios: "bs://8612b0afd112fb6800b4ebe21bc1fa8d2bdf4b97"
+=======
+      android: "bs://3db4244e52816c50d1fe32096cb03dacfae8dc2f"
+      ios: "bs://c9017c94028eaaa6269492f9ebe21100ab2f2236"
+>>>>>>> develop
     uat:
       android: ""
       ios: ""

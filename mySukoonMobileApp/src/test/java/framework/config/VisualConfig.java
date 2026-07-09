@@ -2,19 +2,50 @@ package framework.config;
 
 public class VisualConfig {
 
-    public static final String VISUAL_ROOT = "src/test/resources/visual";
+    // =====================================
+    // ROOT DIRECTORIES
+    // =====================================
 
-    public static final String BASELINE_DIR = VISUAL_ROOT + "/baseline";
+    private static final String PLATFORM =
+            System.getProperty("platform", "android").toLowerCase();
 
-    public static final String ACTUAL_DIR = VISUAL_ROOT + "/actual";
+    private static final String REPORT_ROOT =
+            System.getProperty("user.dir")
+                    + "/reports/"
+                    + PLATFORM;
 
-    public static final String CROPPED_DIR = VISUAL_ROOT + "/cropped";
+    // =====================================
+    // GENERATED VISUAL ARTIFACTS
+    // =====================================
 
-    public static final String NORMALIZED_DIR = VISUAL_ROOT + "/normalized";
+    public static final String VISUAL_ROOT =
+            REPORT_ROOT + "/visual";
 
-    public static final String DIFF_DIR = VISUAL_ROOT + "/diff";
+    public static final String ACTUAL_DIR =
+            VISUAL_ROOT + "/actual";
 
-    public static final String NODE_SCRIPT_PATH = "visual/scripts/compare.js";
+    public static final String CROPPED_DIR =
+            VISUAL_ROOT + "/cropped";
+
+    public static final String NORMALIZED_DIR =
+            VISUAL_ROOT + "/normalized";
+
+    public static final String DIFF_DIR =
+            VISUAL_ROOT + "/diff";
+
+    // =====================================
+    // APPROVED BASELINES
+    // =====================================
+
+    public static final String BASELINE_DIR =
+            "src/test/resources/visual/baseline";
+
+    // =====================================
+    // NODE COMPARISON SCRIPT
+    // =====================================
+
+    public static final String NODE_SCRIPT_PATH =
+            "visual/scripts/compare.js";
 
     // =====================================
     // DEFAULT VISUAL MODE
@@ -60,7 +91,7 @@ public class VisualConfig {
 
     public static final int BASELINE_TOP_CROP_IOS = 100;
 
-    public static final int BASELINE_BOTTOM_CROP_IOS = 00;
+    public static final int BASELINE_BOTTOM_CROP_IOS = 0;
 
     private VisualConfig() {
     }

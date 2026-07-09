@@ -24,7 +24,7 @@ import framework.utils.UserDataUtils;
 
 public class UploadTest extends BaseTest {
  
-    @Override
+    /*@Override
     protected void prepareTestMedia() {
  
         MediaPreparer.prepareFile(
@@ -33,7 +33,7 @@ public class UploadTest extends BaseTest {
           //MediaPreparer.prepareImage(
           //"uploads/test.png");
           
-    }
+    }*/
  
     @Test(
             groups = { "upload1" },

@@ -1,18 +1,18 @@
 package framework.reports;
 
 import framework.base.BaseTest;
+import framework.service.ExtentAttachmentUtil;
 import framework.utils.LoggerUtils;
 import framework.utils.ScreenshotUtils;
 
 import io.appium.java_client.AppiumDriver;
 
-import java.io.File;
-
 import org.apache.logging.log4j.Logger;
 
 public class ReportStep {
 
-    private static final Logger logger = LoggerUtils.getLogger(ReportStep.class);
+    private static final Logger logger =
+            LoggerUtils.getLogger(ReportStep.class);
 
     // =====================================
     // INFO ONLY
@@ -31,25 +31,35 @@ public class ReportStep {
 
     public static void infoWithScreenshot(
 
-            String message, String screenshotName) {
+            String message,
+            String screenshotName) {
 
         try {
 
             logger.info(message);
 
-            AppiumDriver driver = BaseTest.getDriver();
+            AppiumDriver driver =
+                    BaseTest.getDriver();
 
-            String screenshotPath = ScreenshotUtils.captureScreenshot(
+            String screenshotPath =
+                    ScreenshotUtils.captureScreenshot(
 
-                    driver, screenshotName, true);
+                            driver,
+                            screenshotName,
+                            true);
 
-            //ExtentTestManager.getTest().info(message).addScreenCaptureFromPath(screenshotPath);
-            String relativePath = "screenshots/" + new File(screenshotPath).getName();
-            ExtentTestManager.getTest().info(message).addScreenCaptureFromPath(relativePath);
+            ExtentAttachmentUtil.attachImage(
+
+                    ExtentTestManager.getTest(),
+                    screenshotPath,
+                    message);
 
         } catch (Exception e) {
 
-            throw new RuntimeException("Failed to attach step screenshot", e);
+            throw new RuntimeException(
+
+                    "Failed to attach step screenshot",
+                    e);
         }
     }
 
