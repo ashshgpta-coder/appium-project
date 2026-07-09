@@ -22,7 +22,7 @@ public class HealthEIDImage extends BaseTest {
     @Override
        protected void prepareTestMedia() {
             MediaPreparer.upload(
-            DataReader.get("data/healthImage.json", "self. File"),
+            DataReader.get("data/healthImage.json", "self.file"));
      }
 
      @Test(groups = {"functionalE", "sprint2", "uploadIEmirates","upload"},

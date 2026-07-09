@@ -23,6 +23,12 @@ public class MotorPDF extends BaseTest {
     private HealthCardNumberPage healthCardNumberPage;
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
 
+      @Override
+       protected void prepareTestMedia() {
+            MediaPreparer.upload(
+            DataReader.get("data/healthPdf.json", "selfMulkiya.file"));
+     }
+
     @Test(groups = {"functionalE", "sprint2", "upload", "uploadFMotor"},
             description = "Link Motor Policy via Mulkiya (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkMotorFlowByUploadingFile() {

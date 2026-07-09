@@ -21,6 +21,12 @@ public class HealthEIDPDF extends BaseTest {
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
     private MotorPolicyPage legalTermsPage;
 
+      @Override
+       protected void prepareTestMedia() {
+            MediaPreparer.upload(
+            DataReader.get("data/healthPdf.json", "selfEID.file"));
+     }
+
     @Test(groups = {"functionalE", "sprint2", "uploadFEmirates","upload"},
             description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
     public void linkHealthFlowByUploadingFile() {

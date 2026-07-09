@@ -23,6 +23,12 @@ public class MotorImage extends BaseTest {
    // private HealthCardNumberPage healthCardNumberPage;
     private HealthPolicyEmiratesIDPage healthPolicyEmiratesIDPage;
 
+      @Override
+       protected void prepareTestMedia() {
+            MediaPreparer.upload(
+            DataReader.get("data/healthImage.json", "selfMulkiya.file"));
+     }
+
      @Test(groups = {"functionalE", "sprint2", "uploadIMotor","upload"},
             description = "Link Motor Policy via Mulkiya (OCR Image) - Validate sucessful linking of Health Card Policy")
     public void linkMotorFlowByUploadingImage() {
