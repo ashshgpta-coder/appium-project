@@ -200,7 +200,7 @@ public class NetworkCoverageTest extends BaseTest {
         assertAsterResultCounts(page, "Aster");
     }
 
-    @Test(groups = { "functional", "sprint3", "networkcoverage","fail" }, description = "Validate search by emirate, provider and clinics on Network Coverage screen")
+    @Test(groups = { "functional", "sprint3", "networkcoverage","fail" }, description = "Validate search by emirate, provider with clinics on Network Coverage screen")
     public void validateSearchByEmirateProviderAndClinics() {
         NetworkCoveragePage page = openNetworkCoverageScreen();
 
@@ -272,7 +272,7 @@ public class NetworkCoverageTest extends BaseTest {
        // Assert.assertTrue(page.isExtraContextAvailable(), "Non Contracted Physicians should open a new webpage or webview");
     }
 
-      @Test(groups = { "functional", "sprint3", "networkcoverage" }, description = "Validate Disclaimer screen")
+      @Test(groups = { "functional", "sprint3", "networkcoverage" }, description = "Validate Disclaimer screen on Network Coverage Screen")
     public void validateDisclaimerScreen() {
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
         dashboardPage = createPage(DashboardPage::new);
