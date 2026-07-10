@@ -87,7 +87,7 @@ public final class AuthFlow {
         welcomePage.clickGetStarted();
         welcomePage.clickIamSukoonCustomer();
         welcomePage.clickSignInWithEmail();
-        DebugUtil.pause();
+        
     }
 
     @SuppressWarnings("unchecked")

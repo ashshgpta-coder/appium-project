@@ -29,8 +29,8 @@ public class MotorImage extends BaseTest {
             DataReader.get("data/healthImage.json", "selfMulkiya.file"));
      }
 
-     @Test(groups = {"functionalE", "sprint2", "uploadIMotor","upload"},
-            description = "Link Motor Policy via Mulkiya (OCR Image) - Validate sucessful linking of Health Card Policy")
+     @Test(groups = {"functionalE", "sprint2", "uploadIMotor","uploadz"},
+            description = "Link Motor Policy via Mulkiya (OCR Image) - Validate sucessful linking of Motor Policy via Image")
     public void linkMotorFlowByUploadingImage() {
 
        legalTermsPage = createPage(MotorPolicyPage::new);

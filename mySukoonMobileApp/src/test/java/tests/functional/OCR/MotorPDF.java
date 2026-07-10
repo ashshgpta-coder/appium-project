@@ -29,8 +29,8 @@ public class MotorPDF extends BaseTest {
             DataReader.get("data/healthPdf.json", "selfMulkiya.file"));
      }
 
-    @Test(groups = {"functionalE", "sprint2", "upload", "uploadFMotor"},
-            description = "Link Motor Policy via Mulkiya (OCR File) - Validate sucessful linking of Health Card Policy")
+    @Test(groups = {"functionalE", "sprint2", "uploady", "uploadFMotor"},
+            description = "Link Motor Policy via Mulkiya (OCR File) - Validate sucessful linking of Motor Policy via PDF")
     public void linkMotorFlowByUploadingFile() {
 
         legalTermsPage = createPage(MotorPolicyPage::new);

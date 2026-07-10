@@ -54,7 +54,7 @@ public class HealthPolicyEmiratesIDPage extends BasePage {
     private final By androidMotorUpload = AppiumBy.accessibilityId("Scan document using OCR"); //new UiSelector().description("Scan document using OCR")
 
     private final By androidGalleryUpload = AppiumBy.accessibilityId("EmiratesIdScreen-document-picker-option-gallery");
-    private final By androidFileUpload = AppiumBy.accessibilityId("Files. PDFs, images & more"); //UI - new UiSelector().resourceId("EmiratesIdScreen-document-picker-option-files")
+    private final By androidFileUpload = AppiumBy.accessibilityId("Files. PDFs, images & more"); //Files. PDFs, images & more //UI - new UiSelector().resourceId("EmiratesIdScreen-document-picker-option-files")
     private final By androidHamburger = AppiumBy.accessibilityId("Show roots"); //UI - new UiSelector().description("Show roots")
     private final By androidDownloadsFolder = AppiumBy.androidUIAutomator("new UiSelector().text(\"Downloads\")"); // new UiSelector().text("Downloads")
     private final By androidSelectFile = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.RelativeLayout\").instance(0)");

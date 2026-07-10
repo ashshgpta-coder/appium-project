@@ -27,8 +27,8 @@ public class HealthEIDPDF extends BaseTest {
             DataReader.get("data/healthPdf.json", "selfEID.file"));
      }
 
-    @Test(groups = {"functionalE", "sprint2", "uploadFEmirates","upload"},
-            description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy")
+    @Test(groups = {"functionalE", "sprint2", "uploadFEmirates","uploady"},
+            description = "Link Health Policy via Emirates ID (OCR File) - Validate sucessful linking of Health Card Policy via PDF")
     public void linkHealthFlowByUploadingFile() {
 
         healthPolicyEmiratesIDPage = createPage(HealthPolicyEmiratesIDPage::new);

@@ -89,6 +89,8 @@ public final class PolicyJourneyFlow {
 
             healthPolicyPage.selectIosFileFromInjectedFiles();
         } else {
+            healthPolicyPage.clickFileUpload();
+            ReportStep.infoWithScreenshot("File selection", "file folder selection");
             healthPolicyPage.isAndroidHamburgerDisplayed();
             ReportStep.infoWithScreenshot("Hamburger menu", "HamburgerMenu");
             healthPolicyPage.clickAndroidHamburger();

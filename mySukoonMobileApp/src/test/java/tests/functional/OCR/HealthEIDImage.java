@@ -25,8 +25,8 @@ public class HealthEIDImage extends BaseTest {
             DataReader.get("data/healthImage.json", "self.file"));
      }
 
-     @Test(groups = {"functionalE", "sprint2", "uploadIEmirates","upload"},
-            description = "Link Health Policy via Emirates ID (OCR Image) - Validate sucessful linking of Health Card Policy")
+     @Test(groups = {"functionalE", "sprint2", "uploadIEmirates","uploadz"},
+            description = "Link Health Policy via Emirates ID (OCR Image) - Validate sucessful linking of Health Card Policy via Image")
     public void linkHealthFlowByUploadingImage() {
 
 
