@@ -47,7 +47,7 @@ public class BrowserStackLocalManager {
 
             options.put("key", ConfigManager.getBrowserStackKey());
 
-            options.put("forceLocal", "true");
+            //options.put("forceLocal", "true");
 
             options.put("verbose", "true");
 
@@ -57,10 +57,13 @@ public class BrowserStackLocalManager {
             options.put("forcelocal", "true");
 
             String localIdentifier = System.getProperty("browserstack.localIdentifier");
+            logger.info("BrowserStack Local Identifier : {}", localIdentifier);
             if (localIdentifier != null && !localIdentifier.isEmpty()) {
                 options.put("localIdentifier", localIdentifier);
             }
+            logger.info("BrowserStack Local options : {}", options);
             browserStackLocal.start(options);
+            logger.info("BrowserStack Local tunnel started.");
 
             // ============================================
             // WAIT UNTIL LOCAL IS FULLY RUNNING
