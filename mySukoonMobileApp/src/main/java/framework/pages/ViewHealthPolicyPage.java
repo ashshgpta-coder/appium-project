@@ -88,6 +88,8 @@ public class ViewHealthPolicyPage extends BasePage {
     private final By iosDoctorAccessQuickLinks = AppiumBy.accessibilityId("health-policy-detail-truDocApp-icon");
     private final By iosLocateABranchBackButton = AppiumBy.accessibilityId("primary-header-left-button");
     private final By iosGetMotorQuoteTab = AppiumBy.accessibilityId("health-policy-detail-quote-card");
+    private final By androidProfileButton = AppiumBy.accessibilityId("View profile");
+    private final By iosProfileButton = AppiumBy.accessibilityId("primary-header-right-button");
 
     public boolean isHealthCardHeadingDisplayed() {
         return isDisplayed(androidHealthCardHeading, iosHealthCardHeading);
@@ -115,6 +117,10 @@ public class ViewHealthPolicyPage extends BasePage {
 
     public boolean isManageHealthPolicyTitleDisplayed() {
         return isDisplayed(androidManageHealthPolicyTitle, iosManageHealthPolicyTitle);
+    }
+
+    public boolean isViewProfileDisplayed() {
+        return isDisplayed(androidProfileButton, iosProfileButton);
     }
 
     public void clickReadFullTCButton() {
@@ -207,6 +213,10 @@ public class ViewHealthPolicyPage extends BasePage {
 
     public void clickGetMotorQuoteTab() {
         click(androidGetMotorQuoteTab, iosGetMotorQuoteTab);
+    }
+
+    public void clickViewProfile() {
+        click(androidProfileButton, iosProfileButton);
     }
 
     public void clickLocationDeclineButton() {

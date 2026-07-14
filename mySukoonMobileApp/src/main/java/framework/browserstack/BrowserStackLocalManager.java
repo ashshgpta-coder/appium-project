@@ -37,6 +37,18 @@ public class BrowserStackLocalManager {
                 return;
             }
 
+            String localIdentifier = System.getProperty("browserstack.localIdentifier");
+            if (localIdentifier != null && !localIdentifier.isEmpty() && isBrowserStackLocalAlreadyRunning(localIdentifier)) {
+
+                logger.info("BrowserStack Local is already running for localIdentifier {}. Reusing the existing tunnel.", localIdentifier);
+
+                return;
+            }
+
+            if (localIdentifier == null || localIdentifier.isEmpty()) {
+                logger.info("No browserstack.localIdentifier provided. Starting a fresh BrowserStack Local tunnel for this run.");
+            }
+
             logger.info("Starting BrowserStack Local tunnel...");
 
             browserStackLocal = new Local();
@@ -56,7 +68,6 @@ public class BrowserStackLocalManager {
 
             options.put("forcelocal", "true");
 
-            String localIdentifier = System.getProperty("browserstack.localIdentifier");
             if (localIdentifier != null && !localIdentifier.isEmpty()) {
                 options.put("localIdentifier", localIdentifier);
             }
@@ -133,7 +144,6 @@ public class BrowserStackLocalManager {
     public static void stopLocal() {
 
         try {
-
             if (browserStackLocal != null && browserStackLocal.isRunning()) {
 
                 logger.info("Stopping BrowserStack Local tunnel...");
@@ -147,5 +157,15 @@ public class BrowserStackLocalManager {
 
             logger.error("Failed to stop BrowserStack Local", e);
         }
+    }
+
+    private static boolean isBrowserStackLocalAlreadyRunning(String localIdentifier) {
+        return ProcessHandle.allProcesses()
+                .map(ProcessHandle::info)
+                .map(info -> info.commandLine().orElse(""))
+                .map(String::toLowerCase)
+                .anyMatch(commandLine ->
+                        commandLine.contains("browserstacklocal")
+                                && commandLine.contains(localIdentifier.toLowerCase()));
     }
 }
