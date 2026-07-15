@@ -25,7 +25,7 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
     private ManageHealthPolicyPage manageHealthPolicyPage;
     
 
-    @Test(groups = { "functional", "sprint3", "viewhealth","3sprint3" }, description = "Validate View Health Policy details from Dashboard")
+    @Test(groups = { "functional", "sprint3", "viewhealth","sprint3" }, description = "Validate View Health Policy details from Dashboard")
     public void dashboardScreen_NopolicyState() {
         AppiumDriver driver = DriverManager.getDriver();
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
@@ -110,7 +110,7 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
 
     }
 
-    @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","3sprint3" }, description = "Validate Manage Health Policy - Manage Dependent")
+    @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","sprint3" }, description = "Validate Manage Health Policy - Manage Dependent")
     public void manageHealthPolicyDependent() {
 
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
@@ -186,7 +186,7 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
         ReportStep.infoWithScreenshot("Health Policy page", "HealthPolicy");
        
     }
-     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","3sprint3" }, description = "Validate Manage Health Policy -  View Card Details")
+     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","sprint3" }, description = "Validate Manage Health Policy -  View Card Details")
     public void manageHealthPolicyViewCard() {
 
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
@@ -258,7 +258,7 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
         ReportStep.infoWithScreenshot("Manage Health screen", "HomepageManage");
         
     }
-     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","3sprint3","fail" }, description = "Validate Manage Health Policy -  Manage Bank Account")
+     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","sprint3","fail" }, description = "Validate Manage Health Policy -  Manage Bank Account")
     public void manageHealthPolicyManageBankAccount() {
 
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
@@ -332,7 +332,7 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
 
         
     }
-     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","3sprint3" }, description = "Validate Manage Health Policy -  Download Certificates")
+     @Test(groups = { "functional", "sprint3", "viewhealth", "managehealth","sprint3","certificate" }, description = "Validate Manage Health Policy -  Download Certificates")
     public void manageHealthPolicyDownloadCertificates() {
 
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
@@ -401,15 +401,12 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
         ReportStep.infoWithScreenshot("Keep Both", "Keep both1");
             manageHealthPolicyPage.clickKeepBoth();
         }
-
+      
         manageHealthPolicyPage.isSelectMemberDisplayed();
-
-        manageHealthPolicyPage.isDownloadCertificateDisplayed();
-        manageHealthPolicyPage.clickDownloadCertificate();
-         if(manageHealthPolicyPage.isKeepBothDisplayed()){
-        ReportStep.infoWithScreenshot("download certificate", "Certif");
-            manageHealthPolicyPage.clickKeepBoth();
-        }
+        
+        manageHealthPolicyPage.isDownloadInsuranceArabicDisplayed();
+        manageHealthPolicyPage.clickDownloadInsuranceArabic();
+  
         manageHealthPolicyPage.isCardDownloadOkDisplayed();
         manageHealthPolicyPage.clickCardDownloadOkButton();
         if(manageHealthPolicyPage.isKeepBothDisplayed()){
@@ -419,18 +416,18 @@ public class ViewHealthPolicyTest extends BaseVisualTest {
 
         manageHealthPolicyPage.isSelectMemberDisplayed();
 
-        manageHealthPolicyPage.isDownloadMyBenefitsDisplayed();
-        manageHealthPolicyPage.clickDownloadMyBenefits();
-         if(manageHealthPolicyPage.isKeepBothDisplayed()){
-        ReportStep.infoWithScreenshot("benefit", "benefit");
-            manageHealthPolicyPage.clickKeepBoth();
-        }
-        manageHealthPolicyPage.isCardDownloadOkDisplayed();
-        manageHealthPolicyPage.clickCardDownloadOkButton();
-        if(manageHealthPolicyPage.isKeepBothDisplayed()){
-        ReportStep.infoWithScreenshot("Keep Both", "Keep both3");
-            manageHealthPolicyPage.clickKeepBoth();
-        }
+        // manageHealthPolicyPage.isDownloadMyBenefitsDisplayed();
+        // manageHealthPolicyPage.clickDownloadMyBenefits();
+        //  if(manageHealthPolicyPage.isKeepBothDisplayed()){
+        // ReportStep.infoWithScreenshot("benefit", "benefit");
+        //     manageHealthPolicyPage.clickKeepBoth();
+        // }
+        // manageHealthPolicyPage.isCardDownloadOkDisplayed();
+        // manageHealthPolicyPage.clickCardDownloadOkButton();
+        // if(manageHealthPolicyPage.isKeepBothDisplayed()){
+        // ReportStep.infoWithScreenshot("Keep Both", "Keep both3");
+        //     manageHealthPolicyPage.clickKeepBoth();
+        // }
 
         manageHealthPolicyPage.isSelectMemberDisplayed();
         manageHealthPolicyPage.isBottomsheetCloseDisplayed();

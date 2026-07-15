@@ -81,14 +81,14 @@ public class ProfilePage extends BasePage {
     private final By iosNotificationClose = AppiumBy.accessibilityId("notifications-off-modal-close-button");
 
     private final By androidPicSelect = AppiumBy.accessibilityId("Change profile photo");
-    private final By iosPicSelect = AppiumBy.accessibilityId("Choose an option");
+    private final By iosPicSelect = AppiumBy.accessibilityId("policy-profile-avatar");
 
     private final By androidPicChoose = AppiumBy.accessibilityId("Choose an option");
-    private final By iosPicChoose = AppiumBy.accessibilityId("Choose an option");
+    private final By iosPicChoose = AppiumBy.accessibilityId("Profile Picture"); //Profile Picture // Choose an option
 
 
     private final By androidPicCancel = AppiumBy.accessibilityId("Cancel");
-    private final By iosPicCancel = AppiumBy.accessibilityId("policy-profile-photo-picker-sheet-cancel");
+    private final By iosPicCancel = AppiumBy.accessibilityId("delete-profile-picture-bottom-sheet-close-button"); // delete-profile-picture-bottom-sheet-close-button // policy-profile-photo-picker-sheet-cancel
 
     private final By androidTCBack = AppiumBy.accessibilityId("Go back to the previous screen");
     private final By iosTCBack = AppiumBy.accessibilityId("policy-terms-screen-header-left-button");

@@ -99,7 +99,7 @@ public class WelcomePage extends BasePage {
 
     // Sign In with Email Button
     private final By signInEmailButtonAndroid = AppiumBy.accessibilityId("Sign in using email");
-    private final By signInEmailButtonIos = AppiumBy.accessibilityId("sign-in-email-button");
+    private final By signInEmailButtonIos = AppiumBy.accessibilityId("sign-in-email-button"); //sign-in-email-button
 
     // Sign In with UAE Pass Button
     private final By signInUaePassButtonAndroid = AppiumBy.accessibilityId("Sign in using UAE Pass");
