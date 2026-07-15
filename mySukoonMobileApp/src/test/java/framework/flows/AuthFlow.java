@@ -55,7 +55,7 @@ public final class AuthFlow {
                 new ViewHealthPolicyPage(driver);
          
 
-        DebugUtil.pause(7);
+        DebugUtil.pause(5);
         
 
         ReportStep.info("Sign In page displayed");

@@ -18,6 +18,8 @@ import java.util.Map;
 
 public class DashboardPage extends BasePage {
 
+    private static final int MAX_SCROLL_ATTEMPTS = 6;
+
     public DashboardPage(AppiumDriver driver) {
         super(driver);
     }
@@ -53,6 +55,9 @@ public class DashboardPage extends BasePage {
     private final By androidLinkedMotorPolicy = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"motor-policies-accordion-tile-0\")");
     private final By androidLinkedGoSaverPolicy = AppiumBy.androidUIAutomator("new UiSelector().resourceId(\"go-saver-policy-item\")");
     private final By androidGetMotorQuoteTab = AppiumBy.accessibilityId("Get a Motor Quote");
+    private final By androidSupportTab = AppiumBy.accessibilityId("Support");
+    private final By androidLogoutButton = AppiumBy.accessibilityId("LOGOUT");
+    private final By iosLogoutButton = AppiumBy.accessibilityId("logout-button");
 
     // ================================
     // IOS LOCATORS
@@ -83,6 +88,7 @@ public class DashboardPage extends BasePage {
     private final By iosLinkedMotorPolicy = AppiumBy.accessibilityId("motor-policies-accordion-tile-0");
     private final By iosLinkedGoSaverPolicy = AppiumBy.accessibilityId("go-saver-policy-item");
     private final By iosGetMotorQuoteTab = AppiumBy.accessibilityId("get-motor-quote-card");
+    private final By iosSupportTab = AppiumBy.accessibilityId("Support");
 
 
     public void waitForDashboardToLoad() {
@@ -135,6 +141,14 @@ public class DashboardPage extends BasePage {
 
     public boolean isGoSaverPolicyLinked() {
         return isDisplayed(androidLinkedGoSaverPolicy, iosLinkedGoSaverPolicy);
+    }
+
+       public boolean isLogoutButtonDisplayed() {
+        return isDisplayed(androidLogoutButton, iosLogoutButton);
+    }
+
+     public void clickLogoutButton() {
+        click(androidLogoutButton, iosLogoutButton);
     }
 
     public void clickhealthPolicyBanner() {
@@ -209,6 +223,10 @@ public class DashboardPage extends BasePage {
 
     public void GetMotorQuoteBackButton() {
         click(androidGetMotorQuoteBackButton, iosGetMotorQuoteBackButton);
+    }
+
+    public void clickSupportTab() {
+        click(androidSupportTab, iosSupportTab);
     }
 
     public boolean isMotorQuoteButtonDisplayed() {
@@ -295,4 +313,22 @@ public class DashboardPage extends BasePage {
     public void clickLocationDeclineButton() {
         // No-op placeholder for compatibility with older dashboard flows.
     }
+
+    public void scrollToFooterOfDashboard() {
+        for (int i = 0; i < MAX_SCROLL_ATTEMPTS; i++) {
+            if (isLogoutButtonDisplayed()) {
+                return;
+            }
+
+            if (isIOS()) {
+                scrollDownIOS();
+            } else {
+                scrollDown();
+            }
+        }
+    }
+    private void scrollDownIOS() {
+        scrollDown();
+    }
+
 }

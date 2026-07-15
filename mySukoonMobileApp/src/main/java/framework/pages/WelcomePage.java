@@ -29,8 +29,7 @@ public class WelcomePage extends BasePage {
     private By iosSukoonLogo = AppiumBy.xpath("//XCUIElementTypeImage[@name=\"OnboardingCarouselScreen-Logo\"]");
     private By iosSukoonLogoWelcomeScreen = AppiumBy.xpath("//XCUIElementTypeOther[@name=\"primary-header\"]");
 
-    private By iosGetStartedButton = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"OnboardingCarouselScreen-GetStartedButton\"]");
+    private By iosGetStartedButton = AppiumBy.accessibilityId("OnboardingCarouselScreen-GetStartedButton");
     private By iosScreenTitle = AppiumBy.xpath("//XCUIElementTypeOther[@name=\"OnboardingCarouselScreen-Carousel\"]");
 
     // ================================
@@ -72,8 +71,8 @@ public class WelcomePage extends BasePage {
     // IamSukoonCustmerPage
     private final By androidSukoonCustomerButton = AppiumBy.accessibilityId("I am a Sukoon customer");
 
-    private final By iosSukoonCustomerButton = AppiumBy
-            .xpath("//XCUIElementTypeButton[@name=\"customer-type-selection-buttons-sukoon-customer\"]");
+    private final By iosSukoonCustomerButton = AppiumBy.accessibilityId("customer-type-selection-buttons-sukoon-customer");
+            
     
     private final By androidNotACustomerButton = AppiumBy.accessibilityId("I am not yet a customer");
     private final By iosNotACustomerButton = AppiumBy.accessibilityId("customer-type-selection-buttons-non-sukoon-customer");
@@ -100,7 +99,7 @@ public class WelcomePage extends BasePage {
 
     // Sign In with Email Button
     private final By signInEmailButtonAndroid = AppiumBy.accessibilityId("Sign in using email");
-    private final By signInEmailButtonIos = AppiumBy.accessibilityId("sign-in-email-button");
+    private final By signInEmailButtonIos = AppiumBy.accessibilityId("sign-in-email-button"); //sign-in-email-button
 
     // Sign In with UAE Pass Button
     private final By signInUaePassButtonAndroid = AppiumBy.accessibilityId("Sign in using UAE Pass");

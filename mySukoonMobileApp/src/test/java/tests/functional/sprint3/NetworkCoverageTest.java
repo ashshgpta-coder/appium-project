@@ -272,6 +272,27 @@ public class NetworkCoverageTest extends BaseTest {
        // Assert.assertTrue(page.isExtraContextAvailable(), "Non Contracted Physicians should open a new webpage or webview");
     }
 
+    @Test(groups = { "functional", "sprint3", "networkcoverage" }, description = "Validate Clinic Pop up screen on Network Coverage screen")
+    public void validatePopUpWithClinics() {
+        NetworkCoveragePage page = openNetworkCoverageScreen();
+
+        page.selectEmirate("Dubai");
+        ReportStep.infoWithScreenshot("Emirate selected before category search", "NetworkCoverage_EmirateSelectedForCategorySearch");
+
+        page.clickClinicsRow();
+
+        page.isClinicDisclaimerContinueDisplayed();
+        ReportStep.infoWithScreenshot("Clinics tapped", "NetworkCoverage_ClinicsTapped");
+        page.clickDisclaimerClose();
+        ReportStep.infoWithScreenshot("Clinics tapped", "NetworkCoverage_ClinicsTapped");
+        page.clickClinicsRow();
+        page.isClinicDisclaimerContinueDisplayed();
+        page.clickClinicDisclaimerContinue();
+        DebugUtil.pause(15);
+
+
+    }
+
       @Test(groups = { "functional", "sprint3", "networkcoverage" }, description = "Validate Disclaimer screen on Network Coverage Screen")
     public void validateDisclaimerScreen() {
         ssoPage = createPage(SSOLoginRegisterForgotPasswordPage::new);
