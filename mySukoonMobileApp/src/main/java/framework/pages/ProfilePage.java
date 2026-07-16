@@ -127,7 +127,7 @@ public class ProfilePage extends BasePage {
     private final By iosBiometricsDisableSuccessfull= AppiumBy.accessibilityId("biometrics-setup-sheet-main-cta");
 
     private final By androidFeedbackDropdown = AppiumBy.androidUIAutomator("new UiSelector().className(\"android.view.ViewGroup\").instance(11)");
-    private final By iosFeedbackDropdown= AppiumBy.accessibilityId("feedback-type-dropdown");  
+    private final By iosFeedbackDropdown= AppiumBy.accessibilityId("feedback-type-dropdown-input");   //feedback-type-dropdown-input
 
     private final By androidFeedbackMessage = AppiumBy.accessibilityId("Message text input");
     private final By iosFeedbackMessage= AppiumBy.accessibilityId("feedback-message-input");
@@ -292,6 +292,7 @@ public class ProfilePage extends BasePage {
 
     public void enterFeedback(String message) {
         type(androidFeedbackMessage, iosFeedbackMessage, message);
+        closeKeyboardIfVisible();
     }
 
     public boolean isFeedbackSubmitDisplayed() {

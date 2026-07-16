@@ -20,44 +20,20 @@ public class HelpAndSupportPage extends BasePage {
         super(driver);
     }
 
+    private By locator(By androidLocator, By iosLocator) {
+        return getLocator(androidLocator, iosLocator);
+    }
+
     // ================================
     // SHARED LOCATORS
     // ================================
-    private final By androidSupportHeader = AppiumBy.accessibilityId("support-tab-header");
-    private final By iosSupportHeader = AppiumBy.accessibilityId("support-tab-header");
-
-    private final By androidSupportHeaderTitle = AppiumBy.androidUIAutomator(
-            "new UiSelector().resourceId(\"support-tab-header-title\")");
-    private final By iosSupportHeaderTitle = AppiumBy.accessibilityId("support-tab-header-title");
-
-    private final By androidSupportSectionTitle = AppiumBy.androidUIAutomator(
-            "new UiSelector().resourceId(\"support-section-title\")");
-    private final By iosSupportSectionTitle = AppiumBy.accessibilityId("support-section-title");
-
-    private final By androidGeneralCard = AppiumBy.accessibilityId("support-general-card");
-    private final By iosGeneralCard = AppiumBy.accessibilityId("support-general-card");
-
-    private final By androidGeneralPhone0 = AppiumBy.accessibilityId("support-general-phone-0");
-    private final By iosGeneralPhone0 = AppiumBy.accessibilityId("support-general-phone-0");
-
-    private final By androidGeneralPhone1 = AppiumBy.accessibilityId("support-general-phone-1");
-    private final By iosGeneralPhone1 = AppiumBy.accessibilityId("support-general-phone-1");
-
-    private final By androidGeneralEmail = AppiumBy.accessibilityId("support-general-email");
-    private final By iosGeneralEmail = AppiumBy.accessibilityId("support-general-email");
+  
 
     private final By androidHealthTab = AppiumBy.accessibilityId("support-tab-health");
     private final By iosHealthTab = AppiumBy.accessibilityId("support-tab-health");
 
     private final By androidMotorTab = AppiumBy.accessibilityId("support-tab-motor");
     private final By iosMotorTab = AppiumBy.accessibilityId("support-tab-motor");
-
-    private final By androidHelpFab = AppiumBy.accessibilityId("help-fab");
-    private final By iosHelpFab = AppiumBy.accessibilityId("help-fab");
-
-    private final By androidSupportScroll = AppiumBy.androidUIAutomator(
-            "new UiSelector().resourceId(\"support-tab-scroll\")");
-    private final By iosSupportScroll = AppiumBy.accessibilityId("support-tab-scroll");
 
     private final By androidNotificationsButton = AppiumBy.accessibilityId("support-tab-notifications");
     private final By iosNotificationsButton = AppiumBy.accessibilityId("support-tab-notifications");
@@ -66,290 +42,341 @@ public class HelpAndSupportPage extends BasePage {
     // HEALTH TAB LOCATORS
     // ================================
     private final By androidHealthPreAuthorization = AppiumBy.accessibilityId("Pre-Authorization");
-    private final By iosHealthPreAuthorization = AppiumBy.accessibilityId("Pre-Authorization");
+    private final By iosHealthPreAuthorization = AppiumBy.accessibilityId("support-category-0");
+    private final By iosHealthPreAuthorizationBottomSheet = AppiumBy.accessibilityId("Pre-Authorization");
 
     private final By androidHealthClaimReimbursement = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");
-    private final By iosHealthClaimReimbursement = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");
+    private final By iosHealthClaimReimbursement = AppiumBy.accessibilityId("support-category-1");
+    private final By iosHealthClaimReimbursementBottomSheet = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");
 
     private final By androidHealthComplaint = AppiumBy.accessibilityId("Complaint");
-    private final By iosHealthComplaint = AppiumBy.accessibilityId("Complaint");
+    private final By iosHealthComplaint = AppiumBy.accessibilityId("support-category-2");
+    private final By iosHealthComplaintBottomSheet = AppiumBy.accessibilityId("Complaint");
 
     private final By androidHealthGlobalEmergency = AppiumBy.accessibilityId("Global Emergency Services");
-    private final By iosHealthGlobalEmergency = AppiumBy.accessibilityId("Global Emergency Services");
+    private final By iosHealthGlobalEmergency = AppiumBy.accessibilityId("support-category-3");
+    private final By iosHealthGlobalEmergencyBottomSheet = AppiumBy.accessibilityId("Global Emergency Services");
 
     private final By androidHealthInternationalDirectBilling = AppiumBy.accessibilityId("International Direct Billing");
-    private final By iosHealthInternationalDirectBilling = AppiumBy.accessibilityId("International Direct Billing");
+    private final By iosHealthInternationalDirectBilling = AppiumBy.accessibilityId("support-category-4");
+    private final By iosHealthInternationalDirectBillingBottomSheet = AppiumBy.accessibilityId("International Direct Billing");
 
     private final By androidHealthEmployeeAssistant = AppiumBy.accessibilityId("Employee Assistant Program (EAP)");
-    private final By iosHealthEmployeeAssistant = AppiumBy.accessibilityId("Employee Assistant Program (EAP)");
+    private final By iosHealthEmployeeAssistant = AppiumBy.accessibilityId("support-category-5");
+    private final By iosHealthEmployeeAssistantBottomSheet = AppiumBy.accessibilityId("Employee Assistant Program (EAP)");
 
     private final By androidHealthTelehealth = AppiumBy.accessibilityId("Telehealth Consultation");
-    private final By iosHealthTelehealth = AppiumBy.accessibilityId("Telehealth Consultation");
+    private final By iosHealthTelehealth = AppiumBy.accessibilityId("support-category-6");
+    private final By iosHealthTelehealthBottomSheet = AppiumBy.accessibilityId("Telehealth Consultation");
 
     private final By androidHealthWebsite = AppiumBy.accessibilityId("Website");
-    private final By iosHealthWebsite = AppiumBy.accessibilityId("Website");
+    private final By iosHealthWebsite = AppiumBy.accessibilityId("support-row-website");
+    private final By iosHealthWebsiteBottomSheet = AppiumBy.accessibilityId("Corporate Website");
+
 
     private final By androidHealthGlossary = AppiumBy.accessibilityId("Glossary");
-    private final By iosHealthGlossary = AppiumBy.accessibilityId("Glossary");
+    private final By iosHealthGlossary = AppiumBy.accessibilityId("support-row-glossary");
+    private final By iosHealthGlossaryBottomSheet = AppiumBy.accessibilityId("FAQS");
 
     private final By androidHealthFaq = AppiumBy.accessibilityId("FAQ");
-    private final By iosHealthFaq = AppiumBy.accessibilityId("FAQ");
+    private final By iosHealthFaq = AppiumBy.accessibilityId("support-row-faq");
+    private final By iosHealthFaqBottomosheet = AppiumBy.accessibilityId("FAQS");
 
     // ================================
     // MOTOR TAB LOCATORS
     // ================================
     private final By androidMotorClaimIntimation = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");
-    private final By iosMotorClaimIntimation = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");
+    private final By iosMotorClaimIntimation = AppiumBy.accessibilityId("support-category-0");
+    private final By iosMotorClaimIntimationBottomosheet = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");
 
     private final By androidMotorRoadsideAssistance = AppiumBy.accessibilityId("Roadside Assistance (24/7)");
-    private final By iosMotorRoadsideAssistance = AppiumBy.accessibilityId("Roadside Assistance (24/7)");
+    private final By iosMotorRoadsideAssistance = AppiumBy.accessibilityId("support-category-1");
+    private final By iosMotorRoadsideAssistanceBottomosheet = AppiumBy.accessibilityId("Roadside Assistance (24/7)");
 
     private final By androidMotorComplaint = AppiumBy.accessibilityId("Complaint");
-    private final By iosMotorComplaint = AppiumBy.accessibilityId("Complaint");
+    private final By iosMotorComplaint = AppiumBy.accessibilityId("support-category-2");
+    private final By iosMotorComplaintBottomosheet = AppiumBy.accessibilityId("Complaint");
 
     private final By androidMotorPolicyCancellation = AppiumBy.accessibilityId("Policy Cancellation");
-    private final By iosMotorPolicyCancellation = AppiumBy.accessibilityId("Policy Cancellation");
+    private final By iosMotorPolicyCancellation = AppiumBy.accessibilityId("support-category-3");
+    private final By iosMotorPolicyCancellationBottomosheet = AppiumBy.accessibilityId("Policy Cancellation");
 
     private final By androidMotorNoClaimLetter = AppiumBy.accessibilityId("No Claim Letter");
-    private final By iosMotorNoClaimLetter = AppiumBy.accessibilityId("No Claim Letter");
+    private final By iosMotorNoClaimLetter = AppiumBy.accessibilityId("support-category-4");
+    private final By iosMotorNoClaimLetterBottomosheet = AppiumBy.accessibilityId("No Claim Letter");
 
     private final By androidMotorGarageDetails = AppiumBy.accessibilityId("Garage Details");
-    private final By iosMotorGarageDetails = AppiumBy.accessibilityId("Garage Details");
+    private final By iosMotorGarageDetails = AppiumBy.accessibilityId("support-category-5");
+    private final By iosMotorGarageDetailsBottomosheet = AppiumBy.accessibilityId("Garage Details");
 
     private final By androidMotorWebsite = AppiumBy.accessibilityId("Website");
-    private final By iosMotorWebsite = AppiumBy.accessibilityId("Website");
+    private final By iosMotorWebsite = AppiumBy.accessibilityId("support-row-website");
+    private final By iosMotorWebsiteBottomosheet = AppiumBy.accessibilityId("Corporate Website");
 
     private final By androidMotorGlossary = AppiumBy.accessibilityId("Glossary");
-    private final By iosMotorGlossary = AppiumBy.accessibilityId("Glossary");
+    private final By iosMotorGlossary = AppiumBy.accessibilityId("support-row-glossary");
+    private final By iosMotorGlossaryBottomosheet = AppiumBy.accessibilityId("Glossary");
+
+    // ================================
+    // CONTACT BOTTOM SHEET
+    // ================================
+    private final By androidSupportContactBottomSheetTitle = AppiumBy.id("support-contact-bottom-sheet-title");
+    //private final By iosSupportContactBottomSheetTitle = AppiumBy.accessibilityId("support-contact-bottom-sheet-title");
+
+    private final By androidSupportContactBottomSheetCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
+    private final By iosSupportContactBottomSheetCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
 
     // ================================
     // SCREEN VALIDATIONS
     // ================================
-    public boolean isHelpAndSupportHeaderDisplayed() {
-        return isDisplayed(androidSupportHeader, iosSupportHeader)
-                && isDisplayed(androidSupportHeaderTitle, iosSupportHeaderTitle);
+   
+
+   
+
+    // public boolean isHealthPreAuthorizationDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthPreAuthorizationBottomSheet));
+    // }
+
+    // public boolean isHealthClaimReimbursementDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthClaimReimbursementBottomSheet));
+    // }
+
+    // public boolean isHealthComplaintDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthComplaintBottomSheet));
+    // }
+
+    // public boolean isHealthGlobalEmergencyDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthGlobalEmergencyBottomSheet));
+    // }
+
+    // public boolean isHealthInternationalDirectBillingDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthInternationalDirectBillingBottomSheet));
+    // }
+
+    // public boolean isHealthEmployeeAssistantDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthEmployeeAssistantBottomSheet));
+    // }
+
+    // public boolean isHealthTelehealthDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthTelehealthBottomSheet));
+    // }
+
+    // public boolean isHealthWebsiteDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthWebsiteBottomSheet));
+    // }
+
+    // public boolean isHealthGlossaryDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthGlossaryBottomSheet));
+    // }
+
+    // public boolean isHealthFaqDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthFaqBottomosheet));
+    // }
+
+    // public boolean isMotorClaimIntimationDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorClaimIntimationBottomosheet));
+    // }
+
+    // public boolean isMotorRoadsideAssistanceDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorRoadsideAssistanceBottomosheet));
+    // }
+
+    // public boolean isMotorComplaintDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorComplaintBottomosheet));
+    // }
+
+    // public boolean isMotorPolicyCancellationDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorPolicyCancellationBottomosheet));
+    // }
+
+    // public boolean isMotorNoClaimLetterDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorNoClaimLetterBottomosheet));
+    // }
+
+    // public boolean isMotorGarageDetailsDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGarageDetailsBottomosheet));
+    // }
+
+    // public boolean isMotorWebsiteDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorWebsiteBottomosheet));
+    // }
+
+    // public boolean isMotorGlossaryDisplayed() {
+    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGlossaryBottomosheet));
+    // }
+
+    
+
+    public boolean isPreAuthorizationVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthPreAuthorizationBottomSheet));
     }
 
-    public boolean isSupportSectionTitleDisplayed() {
-        return isDisplayed(androidSupportSectionTitle, iosSupportSectionTitle);
+    public boolean isClaimReimbursementVisible() {
+         return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthClaimReimbursementBottomSheet));
     }
 
-    public boolean isGeneralCardDisplayed() {
-        return isDisplayed(androidGeneralCard, iosGeneralCard);
+    public boolean isComplaintVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthComplaintBottomSheet));
     }
 
-    public boolean isGeneralPhone0Displayed() {
-        return isDisplayed(androidGeneralPhone0, iosGeneralPhone0);
+    public boolean isGlobalEmergencyVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthGlobalEmergencyBottomSheet));
     }
 
-    public boolean isGeneralPhone1Displayed() {
-        return isDisplayed(androidGeneralPhone1, iosGeneralPhone1);
+    public boolean isInternationalDirectBillingVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthInternationalDirectBillingBottomSheet));
     }
 
-    public boolean isGeneralEmailDisplayed() {
-        return isDisplayed(androidGeneralEmail, iosGeneralEmail);
+    public boolean isEmployeeAssistantVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthEmployeeAssistantBottomSheet));
     }
 
-    public boolean isHealthTabDisplayed() {
-        return isDisplayed(androidHealthTab, iosHealthTab);
+    public boolean isTelehealthVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthTelehealthBottomSheet));
     }
 
-    public boolean isMotorTabDisplayed() {
-        return isDisplayed(androidMotorTab, iosMotorTab);
+    public boolean isCorporateWebsiteVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthWebsiteBottomSheet));
     }
 
-    public boolean isHelpFabDisplayed() {
-        return isDisplayed(androidHelpFab, iosHelpFab);
+    public boolean isFaqVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthFaqBottomosheet));
     }
 
-    public boolean isNotificationsButtonDisplayed() {
-        return isDisplayed(androidNotificationsButton, iosNotificationsButton);
+    public boolean isClaimIntimationVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorClaimIntimationBottomosheet));
     }
 
-    public boolean isHealthPreAuthorizationDisplayed() {
-        return isDisplayed(androidHealthPreAuthorization, iosHealthPreAuthorization);
+    public boolean isRoadsideAssistanceVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorRoadsideAssistanceBottomosheet));
     }
 
-    public boolean isHealthClaimReimbursementDisplayed() {
-        return isDisplayed(androidHealthClaimReimbursement, iosHealthClaimReimbursement);
+    public boolean isPolicyCancellationVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorPolicyCancellationBottomosheet));
     }
 
-    public boolean isHealthComplaintDisplayed() {
-        return isDisplayed(androidHealthComplaint, iosHealthComplaint);
+    public boolean isNoClaimLetterVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorNoClaimLetterBottomosheet));
     }
 
-    public boolean isHealthGlobalEmergencyDisplayed() {
-        return isDisplayed(androidHealthGlobalEmergency, iosHealthGlobalEmergency);
+    public boolean isGarageDetailsVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGarageDetailsBottomosheet));
     }
 
-    public boolean isHealthInternationalDirectBillingDisplayed() {
-        return isDisplayed(androidHealthInternationalDirectBilling, iosHealthInternationalDirectBilling);
+    public boolean isGlossaryVisible() {
+        return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGlossaryBottomosheet));
     }
 
-    public boolean isHealthEmployeeAssistantDisplayed() {
-        return isDisplayed(androidHealthEmployeeAssistant, iosHealthEmployeeAssistant);
-    }
-
-    public boolean isHealthTelehealthDisplayed() {
-        return isDisplayed(androidHealthTelehealth, iosHealthTelehealth);
-    }
-
-    public boolean isHealthWebsiteDisplayed() {
-        return isDisplayed(androidHealthWebsite, iosHealthWebsite);
-    }
-
-    public boolean isHealthGlossaryDisplayed() {
-        return isDisplayed(androidHealthGlossary, iosHealthGlossary);
-    }
-
-    public boolean isHealthFaqDisplayed() {
-        return isDisplayed(androidHealthFaq, iosHealthFaq);
-    }
-
-    public boolean isMotorClaimIntimationDisplayed() {
-        return isDisplayed(androidMotorClaimIntimation, iosMotorClaimIntimation);
-    }
-
-    public boolean isMotorRoadsideAssistanceDisplayed() {
-        return isDisplayed(androidMotorRoadsideAssistance, iosMotorRoadsideAssistance);
-    }
-
-    public boolean isMotorComplaintDisplayed() {
-        return isDisplayed(androidMotorComplaint, iosMotorComplaint);
-    }
-
-    public boolean isMotorPolicyCancellationDisplayed() {
-        return isDisplayed(androidMotorPolicyCancellation, iosMotorPolicyCancellation);
-    }
-
-    public boolean isMotorNoClaimLetterDisplayed() {
-        return isDisplayed(androidMotorNoClaimLetter, iosMotorNoClaimLetter);
-    }
-
-    public boolean isMotorGarageDetailsDisplayed() {
-        return isDisplayed(androidMotorGarageDetails, iosMotorGarageDetails);
-    }
-
-    public boolean isMotorWebsiteDisplayed() {
-        return isDisplayed(androidMotorWebsite, iosMotorWebsite);
-    }
-
-    public boolean isMotorGlossaryDisplayed() {
-        return isDisplayed(androidMotorGlossary, iosMotorGlossary);
+    public boolean isSupportContactBottomSheetCloseButtonDisplayed() {
+        return isVisible(locator(androidSupportContactBottomSheetCloseButton, iosSupportContactBottomSheetCloseButton));
     }
 
     // ================================
     // TAB ACTIONS
     // ================================
     public void clickHealthTab() {
-        click(androidHealthTab, iosHealthTab);
+        isVisibleAndClick(locator(androidHealthTab, iosHealthTab));
         selectedTab = SelectedTab.HEALTH;
     }
 
     public void clickMotorTab() {
-        click(androidMotorTab, iosMotorTab);
+        isVisibleAndClick(locator(androidMotorTab, iosMotorTab));
         selectedTab = SelectedTab.MOTOR;
     }
 
     // ================================
     // GENERAL ACTIONS
     // ================================
-    public void clickGeneralPhone0() {
-        click(androidGeneralPhone0, iosGeneralPhone0);
-    }
-
-    public void clickGeneralPhone1() {
-        click(androidGeneralPhone1, iosGeneralPhone1);
-    }
-
-    public void clickGeneralEmail() {
-        click(androidGeneralEmail, iosGeneralEmail);
-    }
-
-    public void clickHelpFab() {
-        click(androidHelpFab, iosHelpFab);
-    }
+   
 
     public void clickNotificationsButton() {
-        click(androidNotificationsButton, iosNotificationsButton);
+        isVisibleAndClick(locator(androidNotificationsButton, iosNotificationsButton));
     }
 
     // ================================
     // HEALTH ACTIONS
     // ================================
     public void clickHealthPreAuthorization() {
-        click(androidHealthPreAuthorization, iosHealthPreAuthorization);
+        isVisibleAndClick(locator(androidHealthPreAuthorization, iosHealthPreAuthorization));
     }
 
     public void clickHealthClaimReimbursement() {
-        click(androidHealthClaimReimbursement, iosHealthClaimReimbursement);
+        isVisibleAndClick(locator(androidHealthClaimReimbursement, iosHealthClaimReimbursement));
     }
 
     public void clickHealthComplaint() {
-        click(androidHealthComplaint, iosHealthComplaint);
+        isVisibleAndClick(locator(androidHealthComplaint, iosHealthComplaint));
     }
 
     public void clickHealthGlobalEmergency() {
-        click(androidHealthGlobalEmergency, iosHealthGlobalEmergency);
+        isVisibleAndClick(locator(androidHealthGlobalEmergency, iosHealthGlobalEmergency));
     }
 
     public void clickHealthInternationalDirectBilling() {
-        click(androidHealthInternationalDirectBilling, iosHealthInternationalDirectBilling);
+        isVisibleAndClick(locator(androidHealthInternationalDirectBilling, iosHealthInternationalDirectBilling));
     }
 
     public void clickHealthEmployeeAssistant() {
-        click(androidHealthEmployeeAssistant, iosHealthEmployeeAssistant);
+        isVisibleAndClick(locator(androidHealthEmployeeAssistant, iosHealthEmployeeAssistant));
     }
 
     public void clickHealthTelehealth() {
-        click(androidHealthTelehealth, iosHealthTelehealth);
+        isVisibleAndClick(locator(androidHealthTelehealth, iosHealthTelehealth));
     }
 
     public void clickHealthWebsite() {
-        click(androidHealthWebsite, iosHealthWebsite);
+        isVisibleAndClick(locator(androidHealthWebsite, iosHealthWebsite));
     }
 
     public void clickHealthGlossary() {
-        click(androidHealthGlossary, iosHealthGlossary);
+        isVisibleAndClick(locator(androidHealthGlossary, iosHealthGlossary));
     }
 
     public void clickHealthFaq() {
-        click(androidHealthFaq, iosHealthFaq);
+        isVisibleAndClick(locator(androidHealthFaq, iosHealthFaq));
     }
 
     // ================================
     // MOTOR ACTIONS
     // ================================
     public void clickMotorClaimIntimation() {
-        click(androidMotorClaimIntimation, iosMotorClaimIntimation);
+        isVisibleAndClick(locator(androidMotorClaimIntimation, iosMotorClaimIntimation));
     }
 
     public void clickMotorRoadsideAssistance() {
-        click(androidMotorRoadsideAssistance, iosMotorRoadsideAssistance);
+        isVisibleAndClick(locator(androidMotorRoadsideAssistance, iosMotorRoadsideAssistance));
     }
 
     public void clickMotorComplaint() {
-        click(androidMotorComplaint, iosMotorComplaint);
+        isVisibleAndClick(locator(androidMotorComplaint, iosMotorComplaint));
     }
 
     public void clickMotorPolicyCancellation() {
-        click(androidMotorPolicyCancellation, iosMotorPolicyCancellation);
+        isVisibleAndClick(locator(androidMotorPolicyCancellation, iosMotorPolicyCancellation));
     }
 
     public void clickMotorNoClaimLetter() {
-        click(androidMotorNoClaimLetter, iosMotorNoClaimLetter);
+        isVisibleAndClick(locator(androidMotorNoClaimLetter, iosMotorNoClaimLetter));
     }
 
     public void clickMotorGarageDetails() {
-        click(androidMotorGarageDetails, iosMotorGarageDetails);
+        isVisibleAndClick(locator(androidMotorGarageDetails, iosMotorGarageDetails));
     }
 
     public void clickMotorWebsite() {
-        click(androidMotorWebsite, iosMotorWebsite);
+        isVisibleAndClick(locator(androidMotorWebsite, iosMotorWebsite));
     }
 
     public void clickMotorGlossary() {
-        click(androidMotorGlossary, iosMotorGlossary);
+        isVisibleAndClick(locator(androidMotorGlossary, iosMotorGlossary));
+    }
+
+    public void clickSupportContactBottomSheetCloseButton() {
+        isVisibleAndClick(locator(androidSupportContactBottomSheetCloseButton, iosSupportContactBottomSheetCloseButton));
+    }
+
+    public void closeBottomSheet() {
+        clickSupportContactBottomSheetCloseButton();
     }
 
     // ================================
@@ -371,10 +398,10 @@ public class HelpAndSupportPage extends BasePage {
 
     private boolean isBottomVisible() {
         if (selectedTab == SelectedTab.MOTOR) {
-            return isMotorGlossaryDisplayed();
+            return isVisible(locator(androidMotorGlossary, iosMotorGlossary));
         }
 
-        return isHealthFaqDisplayed();
+        return isVisible(locator(androidHealthFaq, iosHealthFaq));
     }
 
     private void scrollDownIOS() {

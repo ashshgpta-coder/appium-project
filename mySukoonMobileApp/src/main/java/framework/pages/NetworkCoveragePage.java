@@ -61,8 +61,8 @@ public class NetworkCoveragePage extends BasePage {
     private final By iosAllow = AppiumBy.accessibilityId("Allow");
     private final By iosAllowWhileUsingApp = AppiumBy.accessibilityId("Allow While Using App");
     private final By iosSearchError = AppiumBy.accessibilityId("toast-message"); // Enter valid Search Provider // chain - // **/XCUIElementTypeStaticText[`name == "Enter valid Search Provider"`] // toast-container // **/XCUIElementTypeOther[`name == "toast-container"`]
-    private final By iosClinicDisclaimerContinue = AppiumBy.accessibilityId("network-locator-screen-login-disclaimer-login-disclaimer-accept-button");
-    private final By iosClinicDisclaimerClose = AppiumBy.accessibilityId("network-locator-screen-login-disclaimer-login-disclaimer-close-button");
+    private final By iosClinicDisclaimerContinue = AppiumBy.accessibilityId("network-locator-screen-login-disclaimer-login-disclaimer-accept-button"); // network-locator-screen-login-disclaimer-login-disclaimer-accept-button
+    private final By iosClinicDisclaimerClose = AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"bottomSheetModal.closeButtonLabel\"`]"); // **/XCUIElementTypeButton[`label == "bottomSheetModal.closeButtonLabel"`]
     private final By iosHeader = AppiumBy.accessibilityId("primary-header");
     private final By iosTitle = AppiumBy.accessibilityId("primary-header-title");
     private final By iosBackButton = AppiumBy.accessibilityId("primary-header-left-button");

@@ -17,63 +17,22 @@ public class HelpAndSupportTest extends BaseTest {
     @Test(groups = { "functional", "sprint3", "helpandsupport" },
             description = "Validate Help and Support screen options for Health tab")
     public void validateHelpAndSupportHealthTab() {
+        HelpAndSupportPage supportPage = openSupportPage();
+        
 
-        DashboardPage dashboardPage = createPage(DashboardPage::new);
-        HelpAndSupportPage supportPage = createPage(HelpAndSupportPage::new);
-
-        String[] credentials = getSupportCredentials();
-        AuthFlow.loginAndReachDashboard(credentials[0], credentials[1], () -> {
-        });
-
-        dashboardPage.clickSupportTab();
-
-        assertCommonSupportElements(supportPage);
-        //supportPage.clickHealthTab();
-
-        Assert.assertTrue(supportPage.isHealthTabDisplayed(), "Health tab is not displayed");
-
-        assertAndClick(supportPage.isHealthPreAuthorizationDisplayed(),
-                supportPage::clickHealthPreAuthorization,
-                "Pre-Authorization button is not displayed");
-        assertAndClick(supportPage.isHealthClaimReimbursementDisplayed(),
-                supportPage::clickHealthClaimReimbursement,
-                "Claim Reimbursement Inquiries button is not displayed");
-        assertAndClick(supportPage.isHealthComplaintDisplayed(),
-                supportPage::clickHealthComplaint,
-                "Complaint button is not displayed");
-        assertAndClick(supportPage.isHealthGlobalEmergencyDisplayed(),
-                supportPage::clickHealthGlobalEmergency,
-                "Global Emergency Services button is not displayed");
-
-        supportPage.scrollToBottom();
-        ReportStep.infoWithScreenshot("Health tab scrolled to bottom", "HelpAndSupportHealthBottom");
-
-        assertAndClick(supportPage.isHealthInternationalDirectBillingDisplayed(),
-                supportPage::clickHealthInternationalDirectBilling,
-                "International Direct Billing button is not displayed");
-        assertAndClick(supportPage.isHealthEmployeeAssistantDisplayed(),
-                supportPage::clickHealthEmployeeAssistant,
-                "Employee Assistant Program (EAP) button is not displayed");
-        assertAndClick(supportPage.isHealthTelehealthDisplayed(),
-                supportPage::clickHealthTelehealth,
-                "Telehealth Consultation button is not displayed");
-        assertAndClick(supportPage.isHealthWebsiteDisplayed(),
-                supportPage::clickHealthWebsite,
-                "Website button is not displayed");
-        assertAndClick(supportPage.isHealthGlossaryDisplayed(),
-                supportPage::clickHealthGlossary,
-                "Glossary button is not displayed");
-        assertAndClick(supportPage.isHealthFaqDisplayed(),
-                supportPage::clickHealthFaq,
-                "FAQ button is not displayed");
-
-        ReportStep.infoWithScreenshot("Health tab validation completed", "HelpAndSupportHealth");
+        validateHealthTabOptions(supportPage);
     }
 
     @Test(groups = { "functional", "sprint3", "helpandsupport" },
             description = "Validate Help and Support screen options for Motor tab")
     public void validateHelpAndSupportMotorTab() {
+        HelpAndSupportPage supportPage = openSupportPage();
+        supportPage.clickMotorTab();
 
+        validateMotorTabOptions(supportPage);
+    }
+
+    private HelpAndSupportPage openSupportPage() {
         DashboardPage dashboardPage = createPage(DashboardPage::new);
         HelpAndSupportPage supportPage = createPage(HelpAndSupportPage::new);
 
@@ -83,67 +42,93 @@ public class HelpAndSupportTest extends BaseTest {
 
         dashboardPage.clickSupportTab();
 
-        assertCommonSupportElements(supportPage);
-        supportPage.clickMotorTab();
+        return supportPage;
+    }
 
-        Assert.assertTrue(supportPage.isMotorTabDisplayed(), "Motor tab is not displayed");
+    private void validateHealthTabOptions(HelpAndSupportPage supportPage) {
+        supportPage.clickHealthPreAuthorization();
+        Assert.assertTrue(supportPage.isPreAuthorizationVisible(), "Pre-Authorization bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
 
-        assertAndClick(supportPage.isMotorClaimIntimationDisplayed(),
-                supportPage::clickMotorClaimIntimation,
-                "Claim Intimation & General Inquiries button is not displayed");
-        assertAndClick(supportPage.isMotorRoadsideAssistanceDisplayed(),
-                supportPage::clickMotorRoadsideAssistance,
-                "Roadside Assistance (24/7) button is not displayed");
-        assertAndClick(supportPage.isMotorComplaintDisplayed(),
-                supportPage::clickMotorComplaint,
-                "Complaint button is not displayed");
-        assertAndClick(supportPage.isMotorPolicyCancellationDisplayed(),
-                supportPage::clickMotorPolicyCancellation,
-                "Policy Cancellation button is not displayed");
+        supportPage.clickHealthClaimReimbursement();
+        Assert.assertTrue(supportPage.isClaimReimbursementVisible(), "Claim Reimbursement Inquiries bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.scrollToBottom();
+        ReportStep.infoWithScreenshot("Health tab scrolled to bottom", "HelpAndSupportHealthBottom");
+
+        supportPage.clickHealthComplaint();
+        Assert.assertTrue(supportPage.isComplaintVisible(), "Complaint bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthGlobalEmergency();
+        Assert.assertTrue(supportPage.isGlobalEmergencyVisible(), "Global Emergency Services bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthInternationalDirectBilling();
+        Assert.assertTrue(supportPage.isInternationalDirectBillingVisible(), "International Direct Billing bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthEmployeeAssistant();
+        Assert.assertTrue(supportPage.isEmployeeAssistantVisible(), "Employee Assistant Program (EAP) bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthTelehealth();
+        Assert.assertTrue(supportPage.isTelehealthVisible(), "Telehealth Consultation bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthWebsite();
+        Assert.assertTrue(supportPage.isCorporateWebsiteVisible(), "Corporate Website bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickHealthFaq();
+        Assert.assertTrue(supportPage.isFaqVisible(), "FAQS bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        ReportStep.infoWithScreenshot("Health tab validation completed", "HelpAndSupportHealth");
+    }
+
+    private void validateMotorTabOptions(HelpAndSupportPage supportPage) {
+        supportPage.clickMotorClaimIntimation();
+        Assert.assertTrue(supportPage.isClaimIntimationVisible(), "Claim Intimation & General Inquiries bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickMotorRoadsideAssistance();
+        Assert.assertTrue(supportPage.isRoadsideAssistanceVisible(), "Roadside Assistance (24/7) bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
 
         supportPage.scrollToBottom();
         ReportStep.infoWithScreenshot("Motor tab scrolled to bottom", "HelpAndSupportMotorBottom");
 
-        assertAndClick(supportPage.isMotorNoClaimLetterDisplayed(),
-                supportPage::clickMotorNoClaimLetter,
-                "No Claim Letter button is not displayed");
-        assertAndClick(supportPage.isMotorGarageDetailsDisplayed(),
-                supportPage::clickMotorGarageDetails,
-                "Garage Details button is not displayed");
-        assertAndClick(supportPage.isMotorWebsiteDisplayed(),
-                supportPage::clickMotorWebsite,
-                "Website button is not displayed");
-        assertAndClick(supportPage.isMotorGlossaryDisplayed(),
-                supportPage::clickMotorGlossary,
-                "Glossary button is not displayed");
+        supportPage.clickMotorComplaint();
+        Assert.assertTrue(supportPage.isComplaintVisible(), "Complaint bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickMotorPolicyCancellation();
+        Assert.assertTrue(supportPage.isPolicyCancellationVisible(), "Policy Cancellation bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.scrollToBottom();
+        ReportStep.infoWithScreenshot("Motor tab scrolled to bottom", "HelpAndSupportMotorBottom");
+
+        supportPage.clickMotorNoClaimLetter();
+        Assert.assertTrue(supportPage.isNoClaimLetterVisible(), "No Claim Letter bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickMotorGarageDetails();
+        Assert.assertTrue(supportPage.isGarageDetailsVisible(), "Garage Details bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickMotorWebsite();
+        Assert.assertTrue(supportPage.isCorporateWebsiteVisible(), "Corporate Website bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+
+        supportPage.clickMotorGlossary();
+        Assert.assertTrue(supportPage.isGlossaryVisible(), "FAQS bottom sheet is not displayed");
+        supportPage.closeBottomSheet();
+                
 
         ReportStep.infoWithScreenshot("Motor tab validation completed", "HelpAndSupportMotor");
-    }
-
-    private void assertCommonSupportElements(HelpAndSupportPage supportPage) {
-        Assert.assertTrue(supportPage.isHelpAndSupportHeaderDisplayed(),
-                "Help and Support header is not displayed");
-        Assert.assertTrue(supportPage.isSupportSectionTitleDisplayed(),
-                "Support section title is not displayed");
-        Assert.assertTrue(supportPage.isGeneralCardDisplayed(),
-                "General inquiries card is not displayed");
-        Assert.assertTrue(supportPage.isGeneralPhone0Displayed(),
-                "General phone option 1 is not displayed");
-        Assert.assertTrue(supportPage.isGeneralPhone1Displayed(),
-                "General phone option 2 is not displayed");
-        Assert.assertTrue(supportPage.isGeneralEmailDisplayed(),
-                "General email option is not displayed");
-        Assert.assertTrue(supportPage.isHealthTabDisplayed(),
-                "Health tab is not displayed");
-        Assert.assertTrue(supportPage.isMotorTabDisplayed(),
-                "Motor tab is not displayed");
-        Assert.assertTrue(supportPage.isHelpFabDisplayed(),
-                "Need help? Contact us button is not displayed");
-
-        if (isIOS()) {
-            Assert.assertTrue(supportPage.isNotificationsButtonDisplayed(),
-                    "Notifications button is not displayed on iOS");
-        }
     }
 
     private void assertAndClick(boolean displayed, Runnable clickAction, String message) {

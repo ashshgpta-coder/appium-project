@@ -69,12 +69,12 @@ public class WelcomePage extends BasePage {
     // ================================
 
     // IamSukoonCustmerPage
-    private final By androidSukoonCustomerButton = AppiumBy.accessibilityId("I am a Sukoon customer");
+    private final By androidSukoonCustomerButton = AppiumBy.accessibilityId("I AM A SUKOON CUSTOMER");
 
     private final By iosSukoonCustomerButton = AppiumBy.accessibilityId("customer-type-selection-buttons-sukoon-customer");
             
     
-    private final By androidNotACustomerButton = AppiumBy.accessibilityId("I am not yet a customer");
+    private final By androidNotACustomerButton = AppiumBy.accessibilityId("I AM NOT YET A CUSTOMER");
     private final By iosNotACustomerButton = AppiumBy.accessibilityId("customer-type-selection-buttons-non-sukoon-customer");
 
 

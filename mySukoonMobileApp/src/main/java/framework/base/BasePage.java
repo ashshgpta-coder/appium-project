@@ -3,6 +3,8 @@ package framework.base;
 import framework.utils.WaitUtils;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.HasOnScreenKeyboard;
+import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.NoSuchElementException;
@@ -114,6 +116,18 @@ public class BasePage {
         waitForClickable(androidBy, iosBy).click();
     }
 
+    protected void click(By locator) {
+        waitUtils.click(locator);
+    }
+
+    protected boolean isVisible(By locator) {
+        return waitUtils.isVisible(locator);
+    }
+
+    protected void isVisibleAndClick(By locator) {
+        waitUtils.isVisibleAndClick(locator);
+    }
+
     protected void type(By androidBy, By iosBy, String text) {
         WebElement element = waitForClickable(androidBy, iosBy);
         element.click();
@@ -205,23 +219,56 @@ public void navigateBack() {
     // ================================
     // KEYBOARD HELPERS
     // ================================
-    protected void closeKeyboardIfVisible() {
+    public void closeKeyboardIfVisible() {
+        if (!isKeyboardVisible()) {
+            return;
+        }
+
+        boolean dismissed = false;
+
+        if (isIOS()) {
+            dismissed = tryKeyboardDismiss("iOS hideKeyboard()", () -> ((IOSDriver) driver).hideKeyboard());
+            if (!dismissed) dismissed = tryKeyboardDismiss("iOS tap outside", () -> {
+                Dimension size = driver.manage().window().getSize();
+                tapAt(Math.max(10, size.getWidth() / 2), Math.max(10, size.getHeight() / 4));
+            });
+        } else {
+            dismissed = tryKeyboardDismiss("Android navigate back", () -> driver.navigate().back());
+            if (!dismissed) dismissed = tryKeyboardDismiss("Android tap outside", () -> {
+                Dimension size = driver.manage().window().getSize();
+                tapAt(Math.max(10, size.getWidth() / 2), Math.max(10, size.getHeight() / 4));
+            });
+        }
+
+        if (isKeyboardVisible()) {
+            throw new IllegalStateException("Keyboard is still visible after all dismissal attempts");
+        }
+    }
+
+    private boolean isKeyboardVisible() {
         try {
-            if (isIOS()) {
-                try {
-                    driver.executeScript("mobile: dismissKeyboard", new HashMap<String, Object>());
-                } catch (Exception dismissFailure) {
-                    try {
-                        driver.findElement(AppiumBy.accessibilityId("Return")).click();
-                    } catch (Exception returnKeyFailure) {
-                        driver.navigate().back();
-                    }
-                }
-            } else {
-                driver.navigate().back();
+            if (driver instanceof HasOnScreenKeyboard keyboardDriver) {
+                return keyboardDriver.isKeyboardShown();
             }
-        } catch (Exception ignored) {
-            // Keyboard may already be closed.
+        } catch (Exception e) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean tryKeyboardDismiss(String step, Runnable action) {
+        if (!isKeyboardVisible()) {
+            return true;
+        }
+
+        try {
+            System.out.println("Keyboard dismiss attempt: " + step);
+            action.run();
+            return !isKeyboardVisible();
+        } catch (Exception e) {
+            System.out.println("Keyboard dismiss failed at step: " + step);
+            return false;
         }
     }
 

@@ -6,6 +6,7 @@ import framework.driver.DriverManager;
 import framework.reports.ExtentTestManager;
 import framework.utils.LoggerUtils;
 import framework.utils.TestNameBuilder;
+import framework.utils.WaitUtils;
 import framework.validator.ConfigValidator;
 import framework.browserstack.BrowserStackLocalManager;
 import framework.config.YamlLoader;
@@ -14,6 +15,7 @@ import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.AfterSuite;
 
 import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.By;
 
 import org.apache.logging.log4j.Logger;
 import org.testng.ITestResult;
@@ -373,6 +375,45 @@ public class BaseTest {
     protected <T> T createPage(Function<AppiumDriver, T> pageFactory) {
 
         return pageFactory.apply(getDriver());
+    }
+
+    private WaitUtils waitUtils() {
+        AppiumDriver driver = getDriver();
+        if (driver == null) {
+            throw new IllegalStateException("Driver is not available. Make sure the test setup completed first.");
+        }
+        return new WaitUtils(driver);
+    }
+
+    // ============================================
+    // FAST LOCATOR HELPERS
+    // ============================================
+
+    protected void click(By locator) {
+        waitUtils().click(locator);
+    }
+
+    protected boolean isVisible(By locator) {
+        return waitUtils().isVisible(locator);
+    }
+
+    protected void isVisibleAndClick(By locator) {
+        waitUtils().isVisibleAndClick(locator);
+    }
+
+    // ============================================
+    // KEYBOARD HELPER
+    // ============================================
+
+    public void closeKeyboardIfVisible() {
+
+        AppiumDriver driver = getDriver();
+
+        if (driver == null) {
+            return;
+        }
+
+        new BasePage(driver).closeKeyboardIfVisible();
     }
 
     // ============================================

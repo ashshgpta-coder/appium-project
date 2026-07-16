@@ -513,7 +513,7 @@ public class ProfileTest extends BaseTest {
          ReportStep.infoWithScreenshot("Profile screen", "ProfileScreenbiometrics");
     }
 
-     @Test(groups = { "functional", "sprint3", "profile" },
+     @Test(groups = { "functional", "sprint3", "profile","feedback" },
             description = "Validate General Feedback from profile screen for Health Policy")
     public void validateFeedbackHealthPolicy() {
         
@@ -554,7 +554,7 @@ public class ProfileTest extends BaseTest {
         ReportStep.infoWithScreenshot("Feedback Screen", "Feedscreen");
         profilePage.clickFeedbackGeneral();
         profilePage.enterFeedback("general feedback sent");
-        healthPolicyPage.KeyboardBack();
+        //closeKeyboardIfVisible();
         ReportStep.infoWithScreenshot("Feedback form filled", "formfilled");
         profilePage.clickFeedbackSubmit();
         DebugUtil.pause(10);
@@ -568,7 +568,7 @@ public class ProfileTest extends BaseTest {
         
     }
 
-     @Test(groups = { "functional", "sprint3", "profile" },
+     @Test(groups = { "functional", "sprint3", "profile","feedback" },
             description = "Validate Complaint Feedback from profile screen for Motor Policy")
     public void validateFeedbackComplaintMotorPolicy() {
         

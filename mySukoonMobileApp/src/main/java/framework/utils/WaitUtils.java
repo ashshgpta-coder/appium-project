@@ -4,90 +4,124 @@ import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.function.Function;
 
 public class WaitUtils {
 
-    private static final int DEFAULT_TIMEOUT_SECONDS = 25;
-    private static final int FLUENT_TIMEOUT_SECONDS = 30;
+    private static final int DEFAULT_TIMEOUT_SECONDS = 20;
+    private static final int FLUENT_TIMEOUT_SECONDS = 20;
     private static final int POLLING_INTERVAL_SECONDS = 2;
 
     private final AppiumDriver driver;
-    private final WebDriverWait wait;
 
     public WaitUtils(AppiumDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS)
-        );
+    }
+
+    private FluentWait<AppiumDriver> fluentWait() {
+        return new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(DEFAULT_TIMEOUT_SECONDS))
+                .pollingEvery(Duration.ofSeconds(POLLING_INTERVAL_SECONDS))
+                .ignoring(NoSuchElementException.class)
+                .ignoring(StaleElementReferenceException.class);
     }
 
     // ================================
     // VISIBILITY
     // ================================
     public WebElement waitForVisibility(By locator) {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(locator)
-        );
+        return fluentWait().until(d -> {
+            WebElement element = d.findElement(locator);
+            return element.isDisplayed() ? element : null;
+        });
     }
 
     // ================================
     // CLICKABLE
     // ================================
     public WebElement waitForClickable(By locator) {
-        return wait.until(
-                ExpectedConditions.elementToBeClickable(locator)
-        );
+        return fluentWait().until(d -> {
+            WebElement element = d.findElement(locator);
+            return element.isDisplayed() && element.isEnabled() ? element : null;
+        });
     }
 
     // ================================
     // PRESENCE
     // ================================
     public WebElement waitForPresence(By locator) {
-        return wait.until(
-                ExpectedConditions.presenceOfElementLocated(locator)
-        );
+        return fluentWait().until(d -> d.findElement(locator));
+    }
+
+    public void click(By locator) {
+        waitForClickable(locator).click();
+    }
+
+    public boolean isVisible(By locator) {
+        try {
+            return waitForVisibility(locator).isDisplayed();
+        } catch (NoSuchElementException | StaleElementReferenceException | TimeoutException e) {
+            return false;
+        }
+    }
+
+    public void isVisibleAndClick(By locator) {
+        waitForVisibility(locator).click();
     }
 
     // ================================
     // INVISIBILITY
     // ================================
     public boolean waitForInvisibility(By locator) {
-        return wait.until(
-                ExpectedConditions.invisibilityOfElementLocated(locator)
-        );
+        return fluentWait().until(d -> {
+            try {
+                return !d.findElement(locator).isDisplayed();
+            } catch (NoSuchElementException e) {
+                return true;
+            }
+        });
     }
 
     // ================================
     // TEXT
     // ================================
     public boolean waitForText(By locator, String text) {
-        return wait.until(
-                ExpectedConditions.textToBePresentInElementLocated(locator, text)
-        );
+        return fluentWait().until(d -> {
+            try {
+                WebElement element = d.findElement(locator);
+                String value = element.getText();
+                return value != null && value.contains(text);
+            } catch (NoSuchElementException e) {
+                return false;
+            }
+        });
     }
 
     // ================================
     // ATTRIBUTE
     // ================================
     public boolean waitForAttribute(By locator, String attribute, String value) {
-        return wait.until(
-                ExpectedConditions.attributeToBe(locator, attribute, value)
-        );
+        return fluentWait().until(d -> {
+            try {
+                WebElement element = d.findElement(locator);
+                String actual = element.getAttribute(attribute);
+                return value == null ? actual == null : value.equals(actual);
+            } catch (NoSuchElementException e) {
+                return false;
+            }
+        });
     }
 
     // ================================
     // PAGE SOURCE CONTAINS
     // ================================
     public boolean waitForPageSourceContains(String text) {
-        return wait.until(driver ->
+        return fluentWait().until(driver ->
                 driver.getPageSource().contains(text)
         );
     }
@@ -96,7 +130,7 @@ public class WaitUtils {
     // PAGE SOURCE NOT CONTAINS
     // ================================
     public boolean waitForPageSourceNotContains(String text) {
-        return wait.until(driver ->
+        return fluentWait().until(driver ->
                 !driver.getPageSource().contains(text)
         );
     }
@@ -105,12 +139,7 @@ public class WaitUtils {
 // GENERIC WAIT
 // ================================
 public <T> T waitUntil(Function<? super AppiumDriver, T> condition) {
-    return new FluentWait<>(driver)
-            .withTimeout(Duration.ofSeconds(30))
-            .pollingEvery(Duration.ofSeconds(2))
-            .ignoring(NoSuchElementException.class)
-            .ignoring(StaleElementReferenceException.class)
-            .until(driver -> condition.apply(driver));
+    return fluentWait().until(condition::apply);
 }
 
 
@@ -118,14 +147,12 @@ public <T> T waitUntil(Function<? super AppiumDriver, T> condition) {
     // FLUENT WAIT
     // ================================
     public WebElement fluentWait(By locator) {
-        FluentWait<AppiumDriver> fluentWait =
-                new FluentWait<>(driver)
-                        .withTimeout(Duration.ofSeconds(FLUENT_TIMEOUT_SECONDS))
-                        .pollingEvery(Duration.ofSeconds(POLLING_INTERVAL_SECONDS))
-                        .ignoring(NoSuchElementException.class)
-                        .ignoring(StaleElementReferenceException.class);
-
-        return fluentWait.until(d -> d.findElement(locator));
+        return new FluentWait<>(driver)
+                .withTimeout(Duration.ofSeconds(FLUENT_TIMEOUT_SECONDS))
+                .pollingEvery(Duration.ofSeconds(POLLING_INTERVAL_SECONDS))
+                .ignoring(NoSuchElementException.class)
+                .ignoring(StaleElementReferenceException.class)
+                .until(d -> d.findElement(locator));
     }
 
     // ================================
