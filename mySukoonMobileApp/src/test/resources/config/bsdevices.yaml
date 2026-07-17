@@ -22,7 +22,7 @@ browserstack:
         deviceName: "Samsung Galaxy S25 Ultra"
         platformVersion: "15.0"
         platformName: "android"
-    android:
+    
       samsungs21:
         deviceName: "Samsung Galaxy S21"
         platformVersion: "11.0"
