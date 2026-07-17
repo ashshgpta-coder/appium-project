@@ -24,6 +24,10 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
         super(driver);
     }
 
+        private By locator(By androidLocator, By iosLocator) {
+        return getLocator(androidLocator, iosLocator);
+    }
+
     // ================================
     // ANDROID LOCATORS - SIGN IN SCREEN
     // ================================
@@ -276,7 +280,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     }
 
     public void clickLoginButton() {
-        click(androidLoginButton, iosLoginButton);
+        isVisibleAndClick(locator(androidLoginButton, iosLoginButton));
     }
 
     public void clickRegisterNowLink() {
@@ -611,7 +615,7 @@ public class SSOLoginRegisterForgotPasswordPage extends BasePage {
     }
 
      public void clickRemindMeLaterButton() {
-        click(androidRemindMeLaterButton, iosRemindMeLaterButton);
+        isVisibleAndClick(locator(androidRemindMeLaterButton, iosRemindMeLaterButton));
     }
 
     public void clickBiometricCloseButton() {

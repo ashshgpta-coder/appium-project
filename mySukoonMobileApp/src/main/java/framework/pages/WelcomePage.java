@@ -10,6 +10,9 @@ public class WelcomePage extends BasePage {
     public WelcomePage(AppiumDriver driver) {
         super(driver);
     }
+     private By locator(By androidLocator, By iosLocator) {
+        return getLocator(androidLocator, iosLocator);
+    }
 
     // ================================
     // ANDROID LOCATORS
@@ -57,7 +60,7 @@ public class WelcomePage extends BasePage {
     // ================================
 
     public void clickGetStarted() {
-        click(androidGetStartedButton, iosGetStartedButton);
+        isVisibleAndClick(locator(androidGetStartedButton, iosGetStartedButton));
     }
 
     public String getWelcomeTitle() {
@@ -120,7 +123,7 @@ public class WelcomePage extends BasePage {
 
     // Click Sign In with Email button
     public void clickSignInWithEmail() {
-        click(signInEmailButtonAndroid, signInEmailButtonIos);
+        isVisibleAndClick(locator(signInEmailButtonAndroid, signInEmailButtonIos));
     }
 
     // Click Sign In with UAE Pass button
@@ -207,7 +210,7 @@ public class WelcomePage extends BasePage {
     // }
 
     public void clickIamSukoonCustomer() {
-        click(androidSukoonCustomerButton, iosSukoonCustomerButton);
+        isVisibleAndClick(locator(androidSukoonCustomerButton, iosSukoonCustomerButton));
     }
 
       public void clickNotACustomer() {

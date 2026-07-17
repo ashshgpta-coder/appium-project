@@ -53,16 +53,9 @@ public final class AuthFlow {
                 new SSOLoginRegisterForgotPasswordPage(driver);
         ViewHealthPolicyPage viewHealthPolicyPage =
                 new ViewHealthPolicyPage(driver);
-         
-
-        DebugUtil.pause(5);
-        
 
         ReportStep.info("Sign In page displayed");
-
-        ssoPage.isLoginButtonDisplayed();
         ssoPage.clickLoginButton();
-        DebugUtil.pause(3);
         ssoPage.enterEmail(email);
         ReportStep.info("Email Id entered");
         viewHealthPolicyPage.KeyboardBack();

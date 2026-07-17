@@ -1,13 +1,20 @@
 package framework.pages;
 
 import framework.base.BasePage;
+import framework.reports.ExtentTestManager;
+import framework.utils.ScreenshotUtils;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import com.aventstack.extentreports.MediaEntityBuilder;
 import org.openqa.selenium.By;
+
+import java.io.File;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class HelpAndSupportPage extends BasePage {
 
-    private static final int MAX_SCROLL_ATTEMPTS = 8;
+    private static final int MAX_SCROLL_ATTEMPTS = 3;
+    private static final AtomicInteger CLOSE_BOTTOM_SHEET_SCREENSHOT_COUNTER = new AtomicInteger(1);
 
     private enum SelectedTab {
         HEALTH,
@@ -32,7 +39,7 @@ public class HelpAndSupportPage extends BasePage {
     private final By androidHealthTab = AppiumBy.accessibilityId("support-tab-health");
     private final By iosHealthTab = AppiumBy.accessibilityId("support-tab-health");
 
-    private final By androidMotorTab = AppiumBy.accessibilityId("support-tab-motor");
+    private final By androidMotorTab = AppiumBy.accessibilityId("Motor");
     private final By iosMotorTab = AppiumBy.accessibilityId("support-tab-motor");
 
     private final By androidNotificationsButton = AppiumBy.accessibilityId("support-tab-notifications");
@@ -47,7 +54,7 @@ public class HelpAndSupportPage extends BasePage {
 
     private final By androidHealthClaimReimbursement = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");
     private final By iosHealthClaimReimbursement = AppiumBy.accessibilityId("support-category-1");
-    private final By iosHealthClaimReimbursementBottomSheet = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");
+    private final By iosHealthClaimReimbursementBottomSheet = AppiumBy.accessibilityId("Claim Reimbursement Inquiries");// Claim Reimbursement Inquiries
 
     private final By androidHealthComplaint = AppiumBy.accessibilityId("Complaint");
     private final By iosHealthComplaint = AppiumBy.accessibilityId("support-category-2");
@@ -59,7 +66,7 @@ public class HelpAndSupportPage extends BasePage {
 
     private final By androidHealthInternationalDirectBilling = AppiumBy.accessibilityId("International Direct Billing");
     private final By iosHealthInternationalDirectBilling = AppiumBy.accessibilityId("support-category-4");
-    private final By iosHealthInternationalDirectBillingBottomSheet = AppiumBy.accessibilityId("International Direct Billing");
+    private final By iosHealthInternationalDirectBillingBottomSheet = AppiumBy.accessibilityId("International Direct Billing");//International Direct Billing
 
     private final By androidHealthEmployeeAssistant = AppiumBy.accessibilityId("Employee Assistant Program (EAP)");
     private final By iosHealthEmployeeAssistant = AppiumBy.accessibilityId("support-category-5");
@@ -87,7 +94,7 @@ public class HelpAndSupportPage extends BasePage {
     // ================================
     private final By androidMotorClaimIntimation = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");
     private final By iosMotorClaimIntimation = AppiumBy.accessibilityId("support-category-0");
-    private final By iosMotorClaimIntimationBottomosheet = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");
+    private final By iosMotorClaimIntimationBottomosheet = AppiumBy.accessibilityId("Claim Intimation & General Inquiries");// 
 
     private final By androidMotorRoadsideAssistance = AppiumBy.accessibilityId("Roadside Assistance (24/7)");
     private final By iosMotorRoadsideAssistance = AppiumBy.accessibilityId("support-category-1");
@@ -120,93 +127,13 @@ public class HelpAndSupportPage extends BasePage {
     // ================================
     // CONTACT BOTTOM SHEET
     // ================================
-    private final By androidSupportContactBottomSheetTitle = AppiumBy.id("support-contact-bottom-sheet-title");
+    private final By androidSupportContactBottomSheetTitle = AppiumBy.id("support-contact-bottom-sheet-title"); 
     //private final By iosSupportContactBottomSheetTitle = AppiumBy.accessibilityId("support-contact-bottom-sheet-title");
 
     private final By androidSupportContactBottomSheetCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
-    private final By iosSupportContactBottomSheetCloseButton = AppiumBy.accessibilityId("bottomSheetModal.closeButtonLabel");
-
-    // ================================
-    // SCREEN VALIDATIONS
-    // ================================
-   
+    private final By iosSupportContactBottomSheetCloseButton = AppiumBy.accessibilityId("support-contact-bottom-sheet-close-button");
 
    
-
-    // public boolean isHealthPreAuthorizationDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthPreAuthorizationBottomSheet));
-    // }
-
-    // public boolean isHealthClaimReimbursementDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthClaimReimbursementBottomSheet));
-    // }
-
-    // public boolean isHealthComplaintDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthComplaintBottomSheet));
-    // }
-
-    // public boolean isHealthGlobalEmergencyDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthGlobalEmergencyBottomSheet));
-    // }
-
-    // public boolean isHealthInternationalDirectBillingDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthInternationalDirectBillingBottomSheet));
-    // }
-
-    // public boolean isHealthEmployeeAssistantDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthEmployeeAssistantBottomSheet));
-    // }
-
-    // public boolean isHealthTelehealthDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthTelehealthBottomSheet));
-    // }
-
-    // public boolean isHealthWebsiteDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthWebsiteBottomSheet));
-    // }
-
-    // public boolean isHealthGlossaryDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthGlossaryBottomSheet));
-    // }
-
-    // public boolean isHealthFaqDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthFaqBottomosheet));
-    // }
-
-    // public boolean isMotorClaimIntimationDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorClaimIntimationBottomosheet));
-    // }
-
-    // public boolean isMotorRoadsideAssistanceDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorRoadsideAssistanceBottomosheet));
-    // }
-
-    // public boolean isMotorComplaintDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorComplaintBottomosheet));
-    // }
-
-    // public boolean isMotorPolicyCancellationDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorPolicyCancellationBottomosheet));
-    // }
-
-    // public boolean isMotorNoClaimLetterDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorNoClaimLetterBottomosheet));
-    // }
-
-    // public boolean isMotorGarageDetailsDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGarageDetailsBottomosheet));
-    // }
-
-    // public boolean isMotorWebsiteDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorWebsiteBottomosheet));
-    // }
-
-    // public boolean isMotorGlossaryDisplayed() {
-    //     return isVisible(locator(androidSupportContactBottomSheetTitle, iosMotorGlossaryBottomosheet));
-    // }
-
-    
-
     public boolean isPreAuthorizationVisible() {
         return isVisible(locator(androidSupportContactBottomSheetTitle, iosHealthPreAuthorizationBottomSheet));
     }
@@ -371,12 +298,47 @@ public class HelpAndSupportPage extends BasePage {
         isVisibleAndClick(locator(androidMotorGlossary, iosMotorGlossary));
     }
 
-    public void clickSupportContactBottomSheetCloseButton() {
-        isVisibleAndClick(locator(androidSupportContactBottomSheetCloseButton, iosSupportContactBottomSheetCloseButton));
+    public void closeBottomSheet() {
+        By closeButton = locator(androidSupportContactBottomSheetCloseButton, iosSupportContactBottomSheetCloseButton);
+        if (isVisible(closeButton)) {
+            int screenshotIndex = CLOSE_BOTTOM_SHEET_SCREENSHOT_COUNTER.getAndIncrement();
+            attachCloseBottomSheetScreenshot("HelpAndSupport_CloseBottomSheet_" + screenshotIndex);
+            isVisibleAndClick(closeButton);
+        }
     }
 
-    public void closeBottomSheet() {
-        clickSupportContactBottomSheetCloseButton();
+    private void attachCloseBottomSheetScreenshot(String screenshotName) {
+        try {
+            String screenshotPath = ScreenshotUtils.captureScreenshot(driver, screenshotName, true);
+            File imageFile = new File(screenshotPath);
+
+            if (!imageFile.exists()) {
+                if (ExtentTestManager.getTest() != null) {
+                    ExtentTestManager.getTest().info("Help and Support bottom sheet close button visible not found : " + screenshotPath);
+                }
+                return;
+            }
+
+            if (ExtentTestManager.getTest() != null) {
+                ExtentTestManager.getTest().info(
+                        "Help and Support bottom sheet close button visible",
+                        MediaEntityBuilder.createScreenCaptureFromPath(getRelativeReportPath(imageFile)).build());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to attach step screenshot", e);
+        }
+    }
+
+    private String getRelativeReportPath(File imageFile) {
+        String platform = System.getProperty("platform", "android").toLowerCase();
+        String reportRoot = new File(System.getProperty("user.dir") + "/reports/" + platform).getAbsolutePath();
+        String absolutePath = imageFile.getAbsolutePath();
+
+        if (absolutePath.startsWith(reportRoot)) {
+            return absolutePath.substring(reportRoot.length() + 1).replace("\\", "/");
+        }
+
+        return imageFile.getName();
     }
 
     // ================================

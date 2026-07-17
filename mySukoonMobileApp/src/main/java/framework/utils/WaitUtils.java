@@ -15,7 +15,7 @@ public class WaitUtils {
 
     private static final int DEFAULT_TIMEOUT_SECONDS = 20;
     private static final int FLUENT_TIMEOUT_SECONDS = 20;
-    private static final int POLLING_INTERVAL_SECONDS = 2;
+    private static final int POLLING_INTERVAL_SECONDS = 1;
 
     private final AppiumDriver driver;
 
