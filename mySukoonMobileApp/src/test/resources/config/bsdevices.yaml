@@ -6,34 +6,23 @@ browserstack:
   app:
     sit:
       android: "bs://7f58e9672ff7b2f8c08609b8f2b3a5158f4d2930"
-      ios: "bs://31a873065a071639aeef047c7112eeba86529b90"
+      ios: "bs://8e3f88d0f8bd923aed9274dfe9343b8b37e6bc8d"
     uat:
       android: ""
       ios: ""
 
   devices:
     android:
-      pixel_8_pro:
-        deviceName: "Google Pixel 8 Pro"
-        platformVersion: "14.0"
-        platformName: "android"
-    ios:
-      iphone_15:
-        deviceName: "iPhone 15"
-        platformVersion: "17"
-        platformName: "ios"
-    android:
       samsung25ultra:
         deviceName: "Samsung Galaxy S25 Ultra"
         platformVersion: "15.0"
+        platformName: "android"
+      samsungs21:
+        deviceName: "Samsung Galaxy S21"
+        platformVersion: "11.0"
         platformName: "android"
     ios:
       iphone17pro:
         deviceName: "iPhone 17 Pro"
         platformVersion: "26"
         platformName: "ios"
-    android:
-      samsung25ultra:
-        deviceName: "Samsung Galaxy S25 Ultra"
-        platformVersion: "15.0"
-        platformName: "android"
