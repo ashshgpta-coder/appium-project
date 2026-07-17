@@ -20,9 +20,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Default execution configs -->
-    <debug>true</debug>
+    <debug>false</debug>
     <video>true</video>
-    <networkLogs>true</networkLogs>
+    <networkLogs>false</networkLogs>
     <groups></groups>
   </properties>
 
